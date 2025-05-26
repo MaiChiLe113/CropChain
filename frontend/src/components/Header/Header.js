@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {ThemeProvider} from "@mui/material/styles";
 import theme from "../theme";
-import logo from '../images/Logo_1.png';
+import logo from '../../images/Logo_1.png';
 import {
   AppBar,
   Button,
