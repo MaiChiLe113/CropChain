@@ -20,6 +20,7 @@ const theme = createTheme({
     h3: { fontSize: "1.75rem", fontWeight: 500 }, // 28px
     h4: { fontSize: "1.25rem", fontWeight: 500 }, // 20px
     h5: { fontSize: "1rem", fontWeight: 400 }, // 16px
+    h6: { fontSize: "0.75rem", fontWeight: 300 }, // 12px
     body1: { fontSize: "1rem", fontWeight: 400 }, // 16px
     body2: { fontSize: "0.875rem", fontWeight: 400 }, // 14px
     caption: { fontSize: "0.75rem", fontWeight: 300 }, // 12px
