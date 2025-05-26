@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import {ThemeProvider} from "@mui/material/styles";
-import theme from "../theme";
 import logo from '../../images/Logo_1.png';
 import {
   AppBar,
@@ -8,7 +6,6 @@ import {
   Tab,
   Tabs,
   Toolbar,
-  Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
@@ -16,18 +13,11 @@ import {
 import DrawerComp from "./Drawer";
 const Header = () => {
   const [value, setValue] = useState();
-  const root = ReactDOM.createRoot(document.getElementById('root'));
-  root.render(
-    <React.StrictMode>
-    <ThemeProvider theme={theme}>
-      <App/>
-    </ThemeProvider>
-  </React.StrictMode>);
-
   const theme = useTheme();
   console.log(theme);
   const isMatch = useMediaQuery(theme.breakpoints.down("md"));
   console.log(isMatch);
+
 
   return (
     <React.Fragment>
@@ -53,12 +43,14 @@ const Header = () => {
                 <Tab label="Market" />
               </Tabs>
 
-              <Button sx={{ marginLeft: "auto" }} variant="contained">
-                Login
-              </Button>
-              <Button sx={{ marginLeft: "10px" }} variant="contained">
+              <Button sx={{ marginLeft: "10px", width: "45px" }} variant="contained" color="secondary">
                 SignUp
               </Button>
+
+              <Button sx={{ marginLeft: "10px", width: "45px" }} variant="contained">
+                Login
+              </Button>
+
             </>
           )}
         </Toolbar>

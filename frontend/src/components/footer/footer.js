@@ -1,5 +1,6 @@
 import React from 'react';
 import './footer.css';
+import logo from '../../images/Logo_1.png';
 
 const Footer = () => {
        return (
@@ -9,7 +10,7 @@ const Footer = () => {
                         <section className = "frame12">
 
 
-                              <img src="media/logo2.png" alt="logo" className="group5"/>
+                              <img src={logo} alt="logo" style={{ width: "100px" }} />   
 
 
                               <p className="description">An honest and secure solution for a good meal.</p>
