@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import {ThemeProvider} from "@mui/material/styles";
-import theme from "../theme";
+import theme from "./theme.js";
 import logo from '../images/Logo_1.png';
 import {
   AppBar,
@@ -15,14 +15,9 @@ import {
 
 import DrawerComp from "./Drawer";
 const Header = () => {
-  const [value, setValue] = useState();
-  const root = ReactDOM.createRoot(document.getElementById('root'));
-  root.render(
-    <React.StrictMode>
-    <ThemeProvider theme={theme}>
-      <App/>
-    </ThemeProvider>
-  </React.StrictMode>);
+const [value, setValue] = useState();
+  //const root = ReactDOM.createRoot(document.getElementById('root'));
+  
 
   const theme = useTheme();
   console.log(theme);

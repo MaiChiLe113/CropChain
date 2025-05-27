@@ -9,7 +9,7 @@ const Footer = () => {
                         <section className = "frame12">
 
 
-                              <img src="media/logo2.png" alt="logo" className="group5"/>
+                              <img src="/../images/Logo_1.png" alt="logo" className="group5"/>
 
 
                               <p className="description">An honest and secure solution for a good meal.</p>
