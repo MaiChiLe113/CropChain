@@ -38,7 +38,6 @@ export default function Header() {
                 <Tab label="About Us" value="2" />
                 <Tab label="Trace Products" value="3" />
                 <Tab label="Market" value="3" />
-                <Tab label="Wallet" value="3" />
               </Tabs>
             </Box>
             <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
