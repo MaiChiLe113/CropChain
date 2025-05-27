@@ -1,6 +1,5 @@
 import React from 'react';
 import { Box, Typography, useTheme } from '@mui/material';
-import Logo from "../images/Logo_1.png";
 import PhoneIcon from './icons/phone-icon';
 import MailIcon from './icons/mail-icon';
 import AddrIcon from './icons/addr-icon';
@@ -47,7 +46,7 @@ const Footer = () => {
         >
             <Box
             component="img"
-            src={Logo}
+            src={logo}
             alt="Logo"
             className="group5"
             sx={{
