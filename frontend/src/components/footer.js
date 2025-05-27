@@ -1,5 +1,6 @@
 import React from 'react';
 import './footer.css';
+import logo from "../images/Logo_2.png"; // t sửa chỗ này nhé
 
 const Footer = () => {
        return (
@@ -8,9 +9,9 @@ const Footer = () => {
 
                         <section className = "frame12">
 
-
-                              <img src="/../images/Logo_1.png" alt="logo" className="group5"/>
-
+                              <img src={logo} alt="logo" className="group5"/
+                              //t sửa chỗ src={logo} này nhé
+                              >
 
                               <p className="description">An honest and secure solution for a good meal.</p>
 
