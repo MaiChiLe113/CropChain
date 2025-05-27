@@ -17,6 +17,17 @@ import {
 export default function Header() {
   const isMatch = useMediaQuery(theme.breakpoints.down("md"));
   console.log(isMatch);
+
+const Header = () => {
+const [value, setValue] = useState();
+  //const root = ReactDOM.createRoot(document.getElementById('root'));
+  
+
+const theme = useTheme();
+console.log(theme);
+const isMatch = useMediaQuery(theme.breakpoints.down("md"));
+console.log(isMatch);
+
   return (
     <AppBar position="static" color="info" sx={{ borderRadius: 0 }}>
       <Toolbar>
@@ -58,4 +69,5 @@ export default function Header() {
       </Toolbar>
     </AppBar>
   );
+}
 }
