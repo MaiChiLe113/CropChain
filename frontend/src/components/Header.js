@@ -1,18 +1,22 @@
-import React, { useState } from "react";
-import {ThemeProvider} from "@mui/material/styles";
-import theme from "./theme.js";
-import logo from '../images/Logo_1.png';
+import React from "react";
+//import {ThemeProvider} from "@mui/material/styles";
+import theme from "../theme.js";
+import Box from "@mui/material/Box";
+import DrawerComp from "./Drawer";
+
+import logo from "../images/Logo_1.png";
 import {
   AppBar,
   Button,
   Tab,
   Tabs,
   Toolbar,
-  Typography,
   useMediaQuery,
-  useTheme,
 } from "@mui/material";
 
+export default function Header() {
+  const isMatch = useMediaQuery(theme.breakpoints.down("md"));
+  console.log(isMatch);
 import DrawerComp from "./Drawer";
 const Header = () => {
 const [value, setValue] = useState();
@@ -25,41 +29,45 @@ const isMatch = useMediaQuery(theme.breakpoints.down("md"));
 console.log(isMatch);
 
   return (
-    <React.Fragment>
-      <AppBar sx={{ background: "#386641" }}>
-        <Toolbar>
-          <img src={logo} alt="logo" style={{ width: "100px" }} />       
-          {isMatch ? (
-            <>
-              <DrawerComp />
-            </>
-          ) : (
-            <>
+    <AppBar position="static" color="info" sx={{ borderRadius: 0 }}>
+      <Toolbar>
+        <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
+        {isMatch ? (
+          <>
+          <Button sx={{ width: "auto" }}>
+                Sign In
+              </Button>
+              <Button sx={{ width: "auto" }} color="secondary">
+                Sign Up
+              </Button>
+            <DrawerComp/>
+          </>
+        ) : (
+          <>
+            <Box sx={{ ml: 4 }}>
               <Tabs
-                sx={{ marginLeft: "auto" }}
-                indicatorColor="secondary"
-                textColor="inherit"
-                value={value}
-                onChange={(e, value) => setValue(value)}
+              //value={value} onChange={handleChange}
+              //aria-label="secondary tabs example"
               >
-                <Tab label="Home" />
-                <Tab label="About Us" />
-                <Tab label="For Customer" />
-                <Tab label="Market" />
+                <Tab label="Home" value="1" />
+                <Tab label="About Us" value="2" />
+                <Tab label="Trace Products" value="3" />
+                <Tab label="Market" value="3" />
+                <Tab label="Wallet" value="3" />
               </Tabs>
-
-              <Button sx={{ marginLeft: "auto" }} variant="contained">
-                Login
+            </Box>
+            <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
+              <Button sx={{ width: "auto" }}>
+                Sign In
               </Button>
-              <Button sx={{ marginLeft: "10px" }} variant="contained">
-                SignUp
+              <Button sx={{ width: "auto" }} color="secondary">
+                Sign Up
               </Button>
-            </>
-          )}
-        </Toolbar>
-      </AppBar>
-    </React.Fragment>
+            </Box>
+          </>
+        )}
+      </Toolbar>
+    </AppBar>
   );
-};
-
-export default Header;
+}
+}

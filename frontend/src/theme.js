@@ -12,6 +12,9 @@ const theme = createTheme({
       dark: "#EBE4D0",
       contrastText: "#89B35C",
     },
+    info: {
+      main: "#386641",
+    },
   },
   typography: {
     fontFamily: `'Gabarito', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
@@ -59,6 +62,20 @@ const theme = createTheme({
           textTransform: "none",
           textAlign: "center",
           padding: "6px 16px",
+        },
+      },
+    },
+    MuiTabs: {
+      styleOverrides: {
+        indicator: {
+          color: "#FEFAE0",
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          color: "#FEFAE0", 
         },
       },
     },

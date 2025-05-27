@@ -1,18 +1,23 @@
 import React from 'react';
 import Header from './components/Header';
 import Footer from "./components/footer";
-import { ThemeProvider } from '@mui/material/styles';
-import theme from './components/theme'; 
+import Box from "@mui/material/Box";
 import './App.css';
 
-function App() {
-  return (
-    <ThemeProvider theme={theme}>
-      //
-      <Footer/>
-      {/* Add more pages/components here */}
-    </ThemeProvider>
-  );
+class App extends React.Component {
+  render() {
+    return (
+      <div>
+      <Box>
+        <Header/>
+        <Box>
+          {/*Content*/}
+        </Box>
+        <Footer/>
+      </Box>
+      </div>
+    );
+  }
 }
 
 export default App;

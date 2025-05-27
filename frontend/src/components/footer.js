@@ -7,6 +7,7 @@ import AddrIcon from './icons/addr-icon';
 import FbIcon from './icons/fb-icon';
 import TwtIcon from './icons/twt-icon';
 import InsIcon from './icons/ins-icon';
+import logo from "../images/Logo_2.png"; // t sửa chỗ này nhé
 
 const Footer = () => {
       const theme = useTheme();
