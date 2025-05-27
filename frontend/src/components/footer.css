@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+footer {
+      display: flex;
+      width: 100%;
+      height: 400px;
+      padding: 90px 100px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      flex-shrink: 0;
+      background: var(--Black-Green, #404A45);
+      margin: 0px;
+}
+
+.frame13{
+      display: flex;
+      align-items: flex-start;
+      gap: 50px;
+}
+
+.frame12{
+      display: flex;
+      width: 226px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+}
+
+.frame12 p {
+      width: 212px;
+      color: #FFF;
+      /* leading-trim: both;
+      text-edge: cap; */
+      font-family: Gabarito;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 20px; /* 125% */
+}
+
+.group5{
+      width: 226px;
+      height: 72px;
+      aspect-ratio: 113/36;
+}
+
+.frame9 {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+}
+
+.frame876 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+}
+
+.frame876 svg{
+      width: 40px;
+      height: 40px;
+      aspect-ratio: 1/1;
+}
+
+.frame345{
+      display: flex;
+      width: 195px;
+      flex-direction: column;
+      align-items: flex-start;
+}
+
+.label{
+      align-self: stretch;
+      color: var(--Bright-Green, #89B35C);
+      font-family: Gabarito;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 143%; /* 142.857% */
+      margin: 0px;
+}
+.value{
+      align-self: stretch;
+      color: var(--Cream, #FEFAE0);
+      font-family: Gabarito;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 125%; /* 20px */
+      margin: 0px;
+}
+
+.frame11{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+}
+.frame11 a {
+      display: flex;
+      width: 40px;
+      height: 40px;
+      padding: 10px;
+      justify-content: center;
+      align-items: center;
+
+      border-radius: 20px;
+      background: var(--Cream, #FEFAE0);
+
+      transition: transform 0.2s ease
+}
+.frame11 a svg{
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      aspect-ratio: 1/1;
+}
+
+.frame11 a:hover{
+      
+    transform: scale(1.10); /* Scale up by 10% */
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2); /* Add shadow */
+}
+
+

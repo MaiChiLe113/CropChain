@@ -1,11 +1,8 @@
 import "./App.css";
-import Header from "./components/Header/Header";
-import Footer from "./components/footer/footer";
+import Header from "./Header";
 
 function App() {
-  return <Header />,
-  <Footer />
-  ;
+  return <Header />;
 }
 
 export default App;
