@@ -1,7 +1,9 @@
-import './Header.css'
-import { Link } from 'react-router-dom';
-import React, { Component, useState } from "react";
-import logo from '../../images/Logo_1.png';
+import React from "react";
+import theme from "../../theme.js";
+import Box from "@mui/material/Box";
+import DrawerComp from "./Drawer";
+
+import logo from "../../images/Logo_1.png";
 import {
   AppBar,
   Button,
@@ -9,61 +11,45 @@ import {
   Tabs,
   Toolbar,
   useMediaQuery,
-  useTheme,
-  Typography
 } from "@mui/material";
 
-import DrawerComp from "./Drawer";
-const Header = () => {
-  const [value, setValue] = useState();
-  const theme = useTheme();
-  console.log(theme);
+export default function Header() {
   const isMatch = useMediaQuery(theme.breakpoints.down("md"));
-  console.log(isMatch);
-
-
   return (
-    <div className='header'>
-
-    <React.Fragment>
-      <AppBar sx={{ background: "#386641" }}>
-        <Toolbar>
-          <img src={logo} alt="logo" style={{ width: "100px" }} />       
-          {isMatch ? (
-            <>
-              <DrawerComp />
-            </>
-          ) : (
-            <>
+    <AppBar position="static" color="info" sx={{ borderRadius: 0 }}>
+      <Toolbar>
+        <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
+        {isMatch ? (
+          <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
+            <Button sx={{ width: "auto" }}>Sign In</Button>
+            <Button sx={{ width: "auto" }} color="secondary">
+              Sign Up
+            </Button>
+            <DrawerComp />
+          </Box>
+        ) : (
+          <>
+            <Box sx={{ ml: 4 }}>
               <Tabs
-              
-                sx={{ marginLeft: "auto" }}
-                indicatorColor="secondary"
-                textColor="inherit"
-                value={value}
-                onChange={(e, value) => setValue(value)}
+              //value={value} onChange={handleChange}
+              //aria-label="secondary tabs example"
               >
-                <Link to='/' ><Tab label="Home" /></Link>
-                <Link to='/About'><Tab label="About Us"/></Link> 
-                <Link to='/Trace'><Tab label="Trace Products" /></Link>
-                <Link to='/Market'><Tab label="Market" /></Link>
+                <Tab label="Home" value="1" />
+                <Tab label="About Us" value="2" />
+                <Tab label="Trace Products" value="3" />
+                <Tab label="Market" value="3" />
+                <Tab label="Wallet" value="3" />
               </Tabs>
-
-              <Button sx={{ marginLeft: "10px", width: "45px" }} variant="contained" color="secondary">
-                SignUp
+            </Box>
+            <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
+              <Button sx={{ width: "auto" }}>Sign In</Button>
+              <Button sx={{ width: "auto" }} color="secondary">
+                Sign Up
               </Button>
-
-              <Button sx={{ marginLeft: "10px", width: "45px" }} variant="contained">
-                SignIn
-              </Button>
-
-            </>
-          )}
-        </Toolbar>
-      </AppBar>
-    </React.Fragment>
-    </div>
+            </Box>
+          </>
+        )}
+      </Toolbar>
+    </AppBar>
   );
-};
-
-export default Header;
+}
