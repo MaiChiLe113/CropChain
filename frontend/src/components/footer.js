@@ -9,7 +9,28 @@ import InsIcon from './icons/ins-icon';
 import logo from "../images/Logo_2.png"; // t sửa chỗ này nhé
 
 const Footer = () => {
-      const theme = useTheme();
+const theme = useTheme();
+const iconStyle = {
+  width: 20,
+  height: 20,
+  flexShrink: 0,
+  aspectRatio: '1 / 1',
+};
+const linkStyle = {
+  display: "flex",
+  width: 40,
+  height: 40,
+  borderRadius: "50%",
+  justifyContent: "center",
+  alignItems: "center",
+  backgroundColor: theme.palette.secondary.main,
+  transition: "transform 0.2s ease",
+  "&:hover": {
+    transform: "scale(1.1)",
+    boxShadow: "0px 10px 20px rgba(0, 0, 0, 0.2)",
+  },
+              
+}
   return (
     <Box
       component="footer"
@@ -87,7 +108,7 @@ const Footer = () => {
               <Typography className="label" variant="subtitle2" sx={{ color: theme.palette.primary.main }}>
                 Tel.
               </Typography>
-              <Typography className="value" sx={{ color: '#FEFAE0', fontSize: '16px', fontWeight: 500 }}>
+              <Typography className="value" variant='body1' sx={{ color: theme.palette.secondary.main}}>
                 +98 (000) - 9630
               </Typography>
             </Box>
@@ -100,7 +121,7 @@ const Footer = () => {
               <Typography className="label" variant="subtitle2" sx={{ color: theme.palette.primary.main }}>
                 Email
               </Typography>
-              <Typography className="value" sx={{ color: '#FEFAE0', fontSize: '16px', fontWeight: 500 }}>
+              <Typography className="value" variant='body1' sx={{ color: theme.palette.secondary.main}}>
                 blockblast@swin.com
               </Typography>
             </Box>
@@ -113,45 +134,47 @@ const Footer = () => {
               <Typography className="label" variant="subtitle2" sx={{ color: theme.palette.primary.main }}>
                 Addr.
               </Typography>
-              <Typography className="value" sx={{ color: '#FEFAE0', fontSize: '16px', fontWeight: 500 }}>
+              <Typography className="value" variant='body1' sx={{ color: theme.palette.secondary.main }}>
                 80 Duy Tan, Hanoi, Vietnam
               </Typography>
             </Box>
           </Box>
 
           {/* Social Media */}
-          <Box className="frame11" sx={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            {[
-              { icon: <TwtIcon sx={{ width: 20, height: 20 }} />, url: 'https://x.com/' },
-              { icon: <FbIcon sx={{ width: 20, height: 20 }} />, url: 'https://www.facebook.com/' },
-              { icon: <InsIcon sx={{ width: 20, height: 20 }} />, url: 'https://www.instagram.com/' },
-            ].map((social, index) => (
-              <Box
-                key={index}
-                component="a"
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{
-                  display: 'flex',
-                  width: '20px',
-                  height: '20px',
-                  padding: '10px',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  borderRadius: '20px',
-                  backgroundColor: '#FEFAE0',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                  '&:hover': {
-                    transform: 'scale(1.10)',
-                    boxShadow: '0px 10px 20px rgba(0, 0, 0, 0.2)',
-                  },
-                }}
-              >
-                {social.icon}
-              </Box>
-            ))}
-          </Box>
+          <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
+            <Box
+              component="a"
+              href="https://x.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={linkStyle}
+            >
+              <TwtIcon sx={iconStyle} />
+            </Box>
+
+            <Box
+              component="a"
+              href="https://facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={linkStyle}
+            >
+              <FbIcon sx={iconStyle} />
+            </Box>
+
+            <Box
+              component="a"
+              href="https://instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={linkStyle}
+            >
+              <InsIcon sx={iconStyle} />
+            </Box>
+          
+        </Box>
+            
+          
         </Box>
       </Box>
     </Box>
