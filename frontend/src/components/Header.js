@@ -22,7 +22,7 @@ export default function Header() {
       <Toolbar>
         <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
         {isMatch ? (
-          <>
+          <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
           <Button sx={{ width: "auto" }}>
                 Sign In
               </Button>
@@ -30,7 +30,7 @@ export default function Header() {
                 Sign Up
               </Button>
             <DrawerComp/>
-          </>
+          </Box>
         ) : (
           <>
             <Box sx={{ ml: 4 }}>
