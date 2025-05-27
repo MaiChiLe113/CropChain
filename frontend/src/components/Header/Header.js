@@ -39,7 +39,7 @@ const Header = () => {
               >
                 <Tab label="Home" />
                 <Tab label="About Us" />
-                <Tab label="For Customer" />
+                <Tab label="Trace Products" />
                 <Tab label="Market" />
               </Tabs>
 

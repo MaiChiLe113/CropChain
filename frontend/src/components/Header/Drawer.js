@@ -8,7 +8,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-const pages = ["Home", "About Us", "Trace Products", "Market", "Wallet"];
+const pages = ["Home", "About Us", "Trace Products", "Market"];
 
 const DrawerComp = () => {
   const [openDrawer, setOpenDrawer] = useState(false);
