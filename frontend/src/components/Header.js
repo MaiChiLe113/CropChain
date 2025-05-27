@@ -19,10 +19,10 @@ const [value, setValue] = useState();
   //const root = ReactDOM.createRoot(document.getElementById('root'));
   
 
-  const theme = useTheme();
-  console.log(theme);
-  const isMatch = useMediaQuery(theme.breakpoints.down("md"));
-  console.log(isMatch);
+const theme = useTheme();
+console.log(theme);
+const isMatch = useMediaQuery(theme.breakpoints.down("md"));
+console.log(isMatch);
 
   return (
     <React.Fragment>
