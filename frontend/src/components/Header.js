@@ -17,7 +17,7 @@ import {
 export default function Header() {
   const isMatch = useMediaQuery(theme.breakpoints.down("md"));
   console.log(isMatch);
-import DrawerComp from "./Drawer";
+
 const Header = () => {
 const [value, setValue] = useState();
   //const root = ReactDOM.createRoot(document.getElementById('root'));
