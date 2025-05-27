@@ -11,7 +11,7 @@ function App() {
   <BrowserRouter>
   <Header />
     <Routes>
-    <Route exact path="/" element={<Home />} /> 
+    {/*<Route exact path="/" element={<Home />} /> 
 
     {/* <Route path="/aboutus" element={<Dashboard />} />
     <Route path="/create" element={<Create />} />
@@ -19,7 +19,7 @@ function App() {
     <Route path="/details/:id" element={<Details />} /> */}
 
   </Routes>
-  <Footer />;
+  <Footer />
 </BrowserRouter>
   ); 
 }

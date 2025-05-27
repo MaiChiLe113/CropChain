@@ -2,7 +2,7 @@ import React from "react";
 import theme from "../../theme.js";
 import Box from "@mui/material/Box";
 import DrawerComp from "./Drawer";
-
+import { Link } from "react-router-dom";
 import logo from "../../images/Logo_1.png";
 import {
   AppBar,
@@ -34,11 +34,18 @@ export default function Header() {
               //value={value} onChange={handleChange}
               //aria-label="secondary tabs example"
               >
-                <Tab label="Home" value="1" />
-                <Tab label="About Us" value="2" />
-                <Tab label="Trace Products" value="3" />
-                <Tab label="Market" value="3" />
-                <Tab label="Wallet" value="3" />
+                <Link to="/">
+                  <Tab label="Home" value="1" />
+                </Link>
+                <Link to="/About">
+                  <Tab label="About Us" value="2" />
+                </Link>
+                <Link to="/Trace">
+                  <Tab label="Trace Products" value="3" />
+                </Link>
+                <Link to="/Market">
+                  <Tab label="Market" value="4" />
+                </Link>
               </Tabs>
             </Box>
             <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
