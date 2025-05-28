@@ -16,7 +16,7 @@ import {
 export default function Header() {
   const isMatch = useMediaQuery(theme.breakpoints.down("md"));
   return (
-    <AppBar position="static" color="info" sx={{ borderRadius: 0 }}>
+    <AppBar position="static" color="info" sx={{ borderRadius: 0, width: '100vw' }}>
       <Toolbar>
         <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
         {isMatch ? (

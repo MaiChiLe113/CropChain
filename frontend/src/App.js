@@ -19,7 +19,7 @@ function App() {
     <Route path="/details/:id" element={<Details />} /> */}
 
   </Routes>
-  <Footer />
+
 </BrowserRouter>
   ); 
 }
