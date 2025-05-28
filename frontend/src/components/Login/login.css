@@ -18,19 +18,19 @@
 
 .chains{
    display: flex;
-width: 421.097px;
-height: 421.097px;
-transform: rotate(7deg);
-padding: 53.346px 44.301px 45.743px 53.344px;
-justify-content: flex-end;
-align-items: center;
-flex-shrink: 0;
-aspect-ratio: 421.10/421.10;
-position: absolute;
-left:46.5%;
-bottom: 55.8%;
-z-index: 5;
-overflow: hidden;
+   width: 421.097px;
+   height: 421.097px;
+   transform: rotate(7deg);
+   padding: 53.346px 44.301px 45.743px 53.344px;
+   justify-content: flex-end;
+   align-items: center;
+   flex-shrink: 0;
+   aspect-ratio: 421.10/421.10;
+   position: absolute;
+   left:46.5%;
+   bottom: 55.8%;
+   z-index: 4;
+   overflow: hidden;
 }
 .group{
    width: 323px;
@@ -41,19 +41,19 @@ overflow: hidden;
 
 .basket{
    display: inline-flex;
-width: 500px;
+   width: 500px;
   height: 500px;
   object-fit: cover; /* or contain */
   display: block;
-padding: 0px;
-align-items: center;
-flex-shrink: 0;
-aspect-ratio: 582.24/582.24;
-position: absolute;
-overflow: hidden;
-right:0%;
-bottom: 0%;
-z-index: 5;
+   padding: 0px;
+   align-items: center;
+   flex-shrink: 0;
+   aspect-ratio: 582.24/582.24;
+   position: absolute;
+   overflow: hidden;
+   right:0%;
+   bottom: 0%;
+   z-index: 5;
 }
 
 .basket svg{
@@ -61,6 +61,16 @@ z-index: 5;
    transform: translate(13%, 20%);
 }
 
+.welcome{
+   
+   text-align: right;
+   font-feature-settings: 'liga' off, 'clig' off;
+   font-style: normal;
+   z-index: 5;
+   position: relative;
+   top: 21%;
+   right: 12%;
+}
 .formcontainer{
    
    position: absolute;
@@ -71,5 +81,36 @@ z-index: 5;
     color: #ffffff;
     text-align: center;
     z-index: 7;
+    align-content: center;
 
+}
+
+.form{
+   display: flex;
+   width: 100%;
+   top: 50%;
+   flex-direction: column;
+
+   gap: 40px;
+   justify-content: center;
+   align-items: center;
+   color: #ffffff;
+   text-align: center;
+   align-self: center;
+}
+
+.input{
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 20px;
+   align-self: stretch;
+}
+
+.remember{
+   display: flex;
+   justify-content: flex-start;
+   align-items: center;
+   align-self: stretch;
+   gap: 0px;
 }

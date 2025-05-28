@@ -7,6 +7,8 @@ import BasketIcon from "../icons/basket-icon";
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Box from '@mui/material/Box';
+import Checkbox from '@mui/material/Checkbox';
+const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 export default function Login(){
       return(
             <box className="login">
@@ -20,46 +22,38 @@ export default function Login(){
                         <div className="basket">
                               <BasketIcon style={{top:'50%', left:'50%'}}/>
                         </div>
-                        <Typography>Welcome back!</Typography>
+                        <Typography className="welcome" variant="h1" fontSize={'6rem'} color="primary.contrastText">Welcome <br></br> back!</Typography>
 
                   </box>
 
                   <box className="formcontainer">
-                        <Button variant="text"> &lt; Back</Button>
-                        <Typography variant="h1" sx={(theme.palette.info.main)} >Log In</Typography>
-
-                        <Box
-                              component="form"
-                              sx={{ '& > :not(style)': { m: 1, width: '25ch' } }}
-                              noValidate
-                              autoComplete="off"
-                        >
-                              <TextField id="outlined-basic" label="Email" variant="outlined" />
-                              <TextField id="filled-basic" label="Password" variant="outlined" />
-                              
-                        </Box>
                         <box className="form">
                               <form>
-                                    <div class="input-group">
-                                          <span class="icon">✉️</span>
-                                          <input type="email" placeholder="Email" required />
-                                    </div>
+                                    <Button variant="text"> &lt; Back</Button>
+                                    <Typography variant="h1" sx={(theme.palette.info.main)} >Log In</Typography>
 
-                                    <div class="input-group">
-                                          <span class="icon">🔒</span>
-                                          <input type="password" placeholder="Password" required />
-                                          <span class="toggle">👁️</span>
-                                    </div>
+                                    <Box
+                                          className="input"
+                                          component="form"
+                                          sx={{ '& > :not(style)': { m: 1, width: '25ch' } }}
+                                          noValidate
+                                          autoComplete="off"
+                                    >
+                                          <TextField id="outlined-basic" label="Email" variant="outlined" />
+                                          <TextField id="filled-basic" label="Password" variant="outlined" />
+                                          
+                                    </Box>
+                                    
 
                                     <div class="options">
-                                          <label class="remember">
-                                                <input type="checkbox" />
-                                                Remember me
-                                          </label>
+                                          <div className="remember">
+                                                <Checkbox {...label} defaultChecked />
+                                                <Typography variant="body1">Remember me!</Typography>
+                                          </div>
                                       <a href="#">Forgot Password?</a>
                                     </div>
 
-                                    <button type="submit">Log In</button>
+                                    <Button type="submit" xs={{}}>Log In</Button>
                               </form>
                         </box>
                   </box>
