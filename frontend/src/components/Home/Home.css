@@ -7,11 +7,11 @@ body{
   align-items: center;
 }
 section{
-  width: 100vw;
-  height: 100vh;
   align-items: center;
   justify-content: center;
   display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
 .cover{
   width: 100vw;
@@ -54,32 +54,9 @@ font-style: normal;
 font-weight: 400;
 line-height: 40px; /* 111.111% */
 }
-.img1{
-  border-radius: 100px;
-  background: url('../../images/homeimg4.jpg') lightgray 50% / cover no-repeat;
-  width: 200px;
-  height: 200px;
-  transform: rotate(-8.303deg);
-  flex-shrink: 0;
-  aspect-ratio: 26/26;
-  top: 107%;
-  position: absolute;
-  right: -100px;
-}
-.textbox2 {
-  display: flex;
-width: 70vw;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-gap: 3px;
-margin-top: 5%;
-}
 .textbox2 h2{
-  color: var(--Dark-Green, #386641);
+color: var(--Dark-Green, #386641);
 text-align: center;
-leading-trim: both;
-text-edge: cap;
 font-family: "Covered By Your Grace";
 font-size: 80px;
 font-style: normal;
@@ -97,25 +74,6 @@ font-weight: 500;
 line-height:  111.111%;
 
 }
-.img0 {
-    border-radius: 100px;
-  background: url('../../images/homeimg5.jpg') lightgray 50% / cover no-repeat;
-  width: 200px;
-  height: 200px;
-  transform: rotate(-8.303deg);
-  flex-shrink: 0;
-  aspect-ratio: 26/26;
-  margin-top: 30%;
-  position: absolute;
-  left:0;
-}
-.img2{
-    background: url('../../images/homeimg3.jpg') lightgray 50% / cover no-repeat;
-    position: absolute;
-   left:0;
-
-}
-
 .textbox3{
   display: flex;
 width: 717px;
@@ -150,4 +108,22 @@ margin-top: 1%;
   justify-content: center;
   display: flex;
   width: 100vw;
+}
+.item1{
+  display: flex;
+width: 370px;
+height: 370px;
+padding: 45px;
+flex-direction: column;
+align-items: center;
+flex-shrink: 0;
+border-radius: 20px;
+background: var(--Cream, #FEFAE0);
+}
+.Homeicon1{
+   background: url('../../images/Homeicon1.png') ;
+}
+.contain3{
+  gap:0px;
+  
 }
