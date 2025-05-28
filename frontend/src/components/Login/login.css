@@ -1,0 +1,75 @@
+.rightbox{
+   position: absolute;
+   width: 100%;
+   height: 100%;
+}
+.rightbox::before{
+   content: '';
+    position: absolute;
+   width: 45%;
+   height: 100%;
+   flex-shrink: 0;
+   background: var(--Dark-Green, #386641);
+   left: 55%;
+   z-index: 4;
+   overflow: hidden;
+}
+
+
+.chains{
+   display: flex;
+width: 421.097px;
+height: 421.097px;
+transform: rotate(7deg);
+padding: 53.346px 44.301px 45.743px 53.344px;
+justify-content: flex-end;
+align-items: center;
+flex-shrink: 0;
+aspect-ratio: 421.10/421.10;
+position: absolute;
+left:46.5%;
+bottom: 55.8%;
+z-index: 5;
+overflow: hidden;
+}
+.group{
+   width: 323px;
+   height: 323px;
+   flex-shrink: 0;
+   position: relative;
+}
+
+.basket{
+   display: inline-flex;
+width: 500px;
+  height: 500px;
+  object-fit: cover; /* or contain */
+  display: block;
+padding: 0px;
+align-items: center;
+flex-shrink: 0;
+aspect-ratio: 582.24/582.24;
+position: absolute;
+overflow: hidden;
+right:0%;
+bottom: 0%;
+z-index: 5;
+}
+
+.basket svg{
+   
+   transform: translate(13%, 20%);
+}
+
+.formcontainer{
+   
+   position: absolute;
+    left: 0;
+    width: 55%;
+    height: 100%;
+    
+    color: #ffffff;
+    text-align: center;
+    z-index: 7;
+
+}
