@@ -9,49 +9,33 @@ import {
   useTheme,
   Typography
 } from "@mui/material";
-import { Container, Row, Col } from "reactstrap";
+
 import "./Home.css";
 
 
 const Home = () => {
   return (
- <section className="home__section">
-      <Container>
-        <Row>
-          <Col lg="12" md="12" sm="6">
-            <div className="home__content">
-              {/* the heading of the content  */}
-              <h2>
-                <span>Coinmiya - Decentralized Trading System</span> 
-              </h2>
-              {/* the introduction of the website */}
-              <p>
-                Coinmiya is a decentralized NFT trading system, offering users a secure 
-                and transparent platform to trade Non-Fungible Tokens (NFT). Through 
-                smart contracts, it automates transactions, empowering users 
-                with direct control over their digital assets. Coinmiya's commitment 
-                to decentralization ensures a trustworthy environment, making NFT 
-                trading seamless and user-friendly.
-              </p>
+      
+<section>
+  <div className="cover">
+    <div class="cover2">
+      <div class="textbox">
+        <h1>
+        Welcome to CropChain!
+        </h1>
+        <h3>
+          A project using blockchain technology to trace the origin of agricultural products for businesses.
+        </h3>
+        <Button sx={{ marginLeft: "10px" }} variant="contained">
+          Discover Now
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
 
-              <div className="home__btns d-flex align-items-center gap-4">
-                {/* the Explore button link to dashboard page */}
-                <button className="explore__btn d-flex align-items-center gap-2">
-                  <i className="ri-rocket-line"></i>{" "}
-                  <Link to="/dashboard">Explore</Link>
-                </button>
 
-                {/* the Create button link to create new product page */}
-                <button className="create__btn d-flex align-items-center gap-2">
-                  <i className="ri-ball-pen-line"></i>
-                  <Link to="/create">Create</Link>
-                </button>
-              </div>
-            </div>
-          </Col>
-        </Row>
-      </Container>
-    </section>
+
 
   );
 };
