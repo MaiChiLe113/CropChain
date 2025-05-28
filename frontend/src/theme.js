@@ -18,9 +18,9 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: `'Gabarito', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
-    h1: { fontSize: "3rem", fontWeight: 600 }, // 48px
-    h2: { fontSize: "2.25rem", fontWeight: 600 }, // 36px
-    h3: { fontSize: "1.75rem", fontWeight: 500 }, // 28px
+    h1: { fontSize: "3rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 48px
+    h2: { fontSize: "2.25rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 36px
+    h3: { fontSize: "1.75rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 28px
     h4: { fontSize: "1.25rem", fontWeight: 500 }, // 20px
     h5: { fontSize: "1rem", fontWeight: 400 }, // 16px
     h6: { fontSize: "0.75rem", fontWeight: 300 }, // 12px
