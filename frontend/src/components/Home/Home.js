@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   AppBar,
   Button,
@@ -8,7 +7,6 @@ import {
   useMediaQuery,
   Typography,
   useTheme,
-  Container,
 } from "@mui/material";
 import theme from "../../theme.js";
 import Box from '@mui/material/Box';
@@ -36,7 +34,7 @@ const Home = () => {
     const isMatch = useMediaQuery(theme.breakpoints.down("md"));
     
   return (
-<Container style ={{ width: '100vw', alignItems: 'center', justifyContent: 'center',left:'0', margin:0 }}>
+<>
     <head>
     <link href='https://fonts.googleapis.com/css?family=Covered By Your Grace' rel='stylesheet'></link>
     <link href='https://fonts.googleapis.com/css?family=Gabarito' rel='stylesheet'></link>
@@ -170,7 +168,7 @@ const Home = () => {
 
 
 
-</Container>
+</>
 
 
   );

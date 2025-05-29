@@ -1,21 +1,68 @@
+import React from "react";
+import theme from "../../theme.js";
+import Box from "@mui/material/Box";
+import DrawerComp from "./Drawer";
 import { NavLink } from "react-router-dom";
+import logo from "../../images/Logo_1.png";
+import {
+  AppBar,
+  Button,
+  Tab,
+  Tabs,
+  Toolbar,
+  useMediaQuery,
+} from "@mui/material";
 
-export const Navbar = () => {
-
-    const NavLinkStyles = ({isActive}) => {
-        return{
-            fontWeight: isActive ? 'bold' : 'normal',
-            textDecoration: isActive ? 'underline' : 'none',
-        }
-
+export default function Header() {
+  const LinkStyles = ({isActive}) => {
+    return {
+    background: isActive ? '#89B35C' : 'transparent',
+    borderRadius: 5,
     }
-
-
-    return (
-        <nav >
-            <NavLink style={NavLinkStyles} to='/'>Home</NavLink>
-            <NavLink style={NavLinkStyles} to='/about'>About Us</NavLink>
-        </nav>
-        
-    )
+  }
+  const isMatch = useMediaQuery(theme.breakpoints.down("md"));
+  return (
+    <AppBar position="static" color="info" sx={{ borderRadius: 0, width: '100vw' }}>
+      <Toolbar>
+        <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
+        {isMatch ? (
+          <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
+            <Button sx={{ width: "auto" }}>Sign In</Button>
+            <Button sx={{ width: "auto" }} color="secondary">
+              Sign Up
+            </Button>
+            <DrawerComp />
+          </Box>
+        ) : (
+          <>
+            <Box sx={{ ml: 4 }}>
+              <Tabs
+              //value={value} onChange={handleChange}
+              //aria-label="secondary tabs example"
+              >
+                <NavLink to="/Home" style={LinkStyles}>
+                  <Tab label="Home" value="1" />
+                </NavLink>
+                <NavLink to="/about" style={LinkStyles}>
+                  <Tab label="About Us" value="2" />
+                </NavLink>
+                <NavLink to="/trace" style={LinkStyles}>
+                  <Tab label="Trace Products" value="3" />
+                </NavLink>
+                <NavLink to="/market" style={LinkStyles}>
+                  <Tab label="Market" value="4" />
+                </NavLink>
+              </Tabs>
+            </Box>
+            <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
+              <Button sx={{ width: "auto" }}>Sign In</Button>
+              <Button sx={{ width: "auto" }} color="secondary">
+                Sign Up
+              </Button>
+            </Box>
+          </>
+        )}
+      </Toolbar>
+    </AppBar>
+  );
 }
