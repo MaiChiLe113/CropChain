@@ -37,13 +37,13 @@ export default function Header() {
                 <Link to="/Home">
                   <Tab label="Home" value="1" />
                 </Link>
-                <Link to="/About">
+                <Link to="/about">
                   <Tab label="About Us" value="2" />
                 </Link>
-                <Link to="/Trace">
+                <Link to="/trace">
                   <Tab label="Trace Products" value="3" />
                 </Link>
-                <Link to="/Market">
+                <Link to="/market">
                   <Tab label="Market" value="4" />
                 </Link>
               </Tabs>
