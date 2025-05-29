@@ -2,8 +2,10 @@
    position: absolute;
    width: 100%;
    height: 100%;
+   overflow: hidden;
+   
 }
-.rightbox::before{
+/* .rightbox::before{
    content: '';
     position: absolute;
    width: 45%;
@@ -13,8 +15,17 @@
    left: 55%;
    z-index: 4;
    overflow: hidden;
-}
+} */
 
+.greenbox {
+  position: absolute;
+  left: 55%;
+  width: 45%;
+  height: 100%;
+  background: var(--Dark-Green, #386641);
+  overflow: hidden; /* ✅ This is now your clipping box */
+  z-index: 5; /* Must be higher than ::before */
+}
 
 .chains{
    display: flex;
@@ -27,8 +38,8 @@
    flex-shrink: 0;
    aspect-ratio: 421.10/421.10;
    position: absolute;
-   left:46.5%;
-   bottom: 55.8%;
+   left:-17%;
+   bottom: 55.9%;
    z-index: 4;
    overflow: hidden;
 }
@@ -37,6 +48,7 @@
    height: 323px;
    flex-shrink: 0;
    position: relative;
+   z-index: 4;
 }
 
 .basket{
@@ -64,10 +76,10 @@
 .welcome{
    
    text-align: right;
-   font-feature-settings: 'liga' off, 'clig' off;
+   /* font-feature-settings: 'liga' off, 'clig' off; */
    font-style: normal;
    z-index: 5;
-   position: relative;
+   position: absolute;
    top: 21%;
    right: 12%;
 }
@@ -78,9 +90,9 @@
     width: 55%;
     height: 100%;
     
-    color: #ffffff;
+    /* color: #ffffff; */
     text-align: center;
-    z-index: 7;
+    z-index: 0;
     align-content: center;
 
 }
@@ -94,17 +106,24 @@
    gap: 40px;
    justify-content: center;
    align-items: center;
-   color: #ffffff;
+   background-color: #ffffff;
    text-align: center;
    align-self: center;
 }
 
 .input{
-   display: flex;
+   
    flex-direction: column;
    align-items: flex-start;
    gap: 20px;
    align-self: stretch;
+}
+
+.options{
+   display: flex;
+justify-content: space-between;
+align-items: center;
+align-self: stretch;
 }
 
 .remember{
