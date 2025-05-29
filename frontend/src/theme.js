@@ -16,7 +16,7 @@ const theme = createTheme({
       main: "#386641",
     },
   },
-  typography: {
+  Typography: {
     fontFamily: `'Gabarito', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
     h1: { fontSize: "3rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 48px
     h2: { fontSize: "2.25rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 36px
