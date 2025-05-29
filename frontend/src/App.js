@@ -13,10 +13,9 @@ function App() {
     <Routes>
     <Route exact path="/" element={<Home />} /> 
 
-    {/* <Route path="/aboutus" element={<Dashboard />} />
-    <Route path="/create" element={<Create />} />
-    <Route path="/history" element={<History />} />
-    <Route path="/details/:id" element={<Details />} /> */}
+    {/* <Route path="/about" element={<Dashboard />} />
+    <Route path="/trace" element={<Create />} />
+    <Route path="/market" element={<History />} /> */}
 
   </Routes>
 
