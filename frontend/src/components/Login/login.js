@@ -12,18 +12,21 @@ const label = { inputProps: { 'aria-label': 'Checkbox demo' } };
 export default function Login(){
       return(
             <box className="login">
-                  <box className="rightbox">
-                        <div className="chains">
-                              <box className="group" sx={{ position: 'relative', width: 323, height: 323 }}>
-                                    <ChainIcon style={{ position: 'absolute', top: '2%', left: '35%' }}/>
-                                    <ChainIcon style={{ position: 'absolute', top: '20%', left:0 }}/>
-                              </box>
-                        </div>
-                        <div className="basket">
-                              <BasketIcon style={{top:'50%', left:'50%'}}/>
-                        </div>
-                        <Typography className="welcome" variant="h1" fontSize={'6rem'} color="primary.contrastText">Welcome <br></br> back!</Typography>
+                  <box className="rightbox" sx={{position: 'relative', overflow: 'hidden'}}>
+                        <box className="greenbox">
 
+                              <div className="chains">
+                                    <box className="group" sx={{ position: 'relative', width: 323, height: 323, overflow: 'hidden' }}>
+                                          <ChainIcon style={{ position: 'absolute', top: '2%', left: '35%', zIndex: 5 }}/>
+                                          <ChainIcon style={{ position: 'absolute', top: '20%', left:0 }}/>
+                                    </box>
+                              </div>
+                              <div className="basket">
+                                    <BasketIcon style={{top:'50%', left:'50%'}}/>
+                              </div>
+                              <Typography className="welcome" variant="h1" fontSize={'6rem'} color="primary.contrastText">Welcome <br></br> back!</Typography>
+
+                        </box>
                   </box>
 
                   <box className="formcontainer">
@@ -38,6 +41,7 @@ export default function Login(){
                                           sx={{ '& > :not(style)': { m: 1, width: '25ch' } }}
                                           noValidate
                                           autoComplete="off"
+                                          
                                     >
                                           <TextField id="outlined-basic" label="Email" variant="outlined" />
                                           <TextField id="filled-basic" label="Password" variant="outlined" />
@@ -50,10 +54,10 @@ export default function Login(){
                                                 <Checkbox {...label} defaultChecked />
                                                 <Typography variant="body1">Remember me!</Typography>
                                           </div>
-                                      <a href="#">Forgot Password?</a>
+                                          <Button variant="text">Forgot Password?</Button>
                                     </div>
 
-                                    <Button type="submit" xs={{}}>Log In</Button>
+                                    <Button type="submit" xs={{width: '10%'}}>Log In</Button>
                               </form>
                         </box>
                   </box>
