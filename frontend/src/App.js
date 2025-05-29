@@ -15,7 +15,7 @@ function App() {
   <Header />
 
   <Routes>
-    <Route exact path="/home" element={<Home />} /> 
+    <Route exact path="/" element={<Home />} /> 
     <Route path="/about" element={<About />} />
     <Route path="/trace" element={<Trace />} />
     <Route path="/market" element={<Market />} /> 

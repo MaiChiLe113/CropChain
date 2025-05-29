@@ -34,7 +34,7 @@ export default function Header() {
               //value={value} onChange={handleChange}
               //aria-label="secondary tabs example"
               >
-                <Link to="/home">
+                <Link to="/">
                   <Tab label="Home" value="1" />
                 </Link>
                 <Link to="/about">
