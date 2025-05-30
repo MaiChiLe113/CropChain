@@ -120,7 +120,13 @@ const Home = () => {
 </Grid>
 
 <div style={{height: '100px', width: '100%'}}></div> 
+
+
+
+
+<div style={{height: '100px', width: '100%'}}></div> 
 {/* Page 5 */}
+<section style={{width: '100%', height: '100vh', display: 'flex'}}>
 <div style={{width: '100vw',display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around'}}>
 <div style={{width: '100%', height: '100%', position: 'relative'}}>
     <div style={{width: '40vw', height:'700px', padding: 45, left: '50vw', position: 'absolute', borderRadius: 20, outline: '2px #386641 solid', outlineOffset: '-1px', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
@@ -147,15 +153,66 @@ const Home = () => {
             <div style={{alignSelf: 'stretch', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#89B35C', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word'}}>Know what you eat</div>
         </div>
         <div style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
-            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word'}}>Scan the QR code on any product.</div>
-            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word'}}>Explore its origin, cultivation process, and journey.</div>
-            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word'}}>Make smarter, more confident choices with verified info.</div>
+            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 14, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word'}}>Scan the QR code on any product.</div>
+            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 14, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word'}}>Explore its origin, cultivation process, and journey.</div>
+            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 14, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word'}}>Make smarter, more confident choices with verified info.</div>
         </div>
         <div style={{width: 340, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
             <Button sx={{ width: "auto" }}>Try CropChain Now</Button>
         </div>
     </div>
 </div>
+</div>
+</section>
+
+
+{/* Page 4 */}
+
+
+<div style={{marginTop:'7%',height: '120%', position: 'relative'}}>
+    <div style={{width: '120vw', height:'80vh', left: 0, top: '8vh', position: 'absolute', background: '#89B35C'}} />
+    <img style={{width: '34vw', height: '46vh', left:0, top: 0, position: 'absolute', borderRadius: 20}} src= {image7}/>
+    <img style={{width: '34vw', height: '46vh', left:0, top: '48vh', position: 'absolute', borderRadius: 20}} src={image2} />
+    <div style={{width: '48vw', left:'50vw', top: '13vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 40, display: 'inline-flex'}}>
+        <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 50, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Let CropChain Help</div>
+        <div style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} />
+                </div>
+
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Contribute to control agricultural product quality.</div>
+            </div>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Prevent the risk of fake and illegal agricultural products.</div>
+            </div>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Build reputation for brands and businesses.</div>
+            </div>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Give customers full access to where, when, and how their food was produced.</div>
+            </div>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Build a transparent future for agriculture with secure, traceable data.</div>
+            </div>
+        </div>
+    </div>
+    <div style={{width: 210, height: 210, left: '90vw', top: '80vh', position: 'absolute', transform: 'rotate(-5deg)', transformOrigin: 'top left'}}>
+        <img src ={brocoli}/>
+    </div>
 </div>
 
 </>
