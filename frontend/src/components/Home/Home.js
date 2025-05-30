@@ -81,7 +81,6 @@ const Home = () => {
 
 
 <Grid container spacing={1} sx={{ marginTop: '20px', marginBottom: '20px', alignItems: 'center', justifyContent: 'center' }}>
-
 <Grid item xs={12} md={4} lg={4} xl={4} >
   <Item>
 <div style={{width: '400px', height: '520px', padding: 45, background: '#FEFAE0', borderRadius: 20, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 46, display: 'inline-flex'}} > 
@@ -121,85 +120,57 @@ const Home = () => {
 
 <div style={{height: '100px', width: '100%'}}></div> 
 
-
-
-
-<div style={{height: '100px', width: '100%'}}></div> 
 {/* Page 4 */}
-<section style={{width: '100%', height: '100vh', display: 'flex'}}>
-<div style={{width: '100vw',display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-around'}}>
-<div style={{width: '100%', height: '100%', position: 'relative'}}>
-
-  <Grid container spacing={1}>
-
-<Grid item xs={12} md={12} lg={8} xl={8} >
-  <Item style={{justifyContent: 'flex-start', alignItems: 'flex-start'}}>
-    <div style={{width: '580px', height:'630px', padding: 45, left: '50vw', position: 'absolute', borderRadius: 20, outline: '2px #386641 solid', outlineOffset: '-1px', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
-        <div style={{width: 435, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 10, display: 'flex'}}>
-            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#386641', fontSize: 60, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word',textAlign: 'left'}}>For Businesses</div>
-            <div style={{alignSelf: 'stretch', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#89B35C', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word',textAlign: 'left'}}>Empower your brand with trust</div>
-        </div>
-        <div style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
-          <ul style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word', textAlign: 'left'}}>
-            <li>
-              Manage your agricultural supply chain with ease.
-            </li>
-            <li>
-              Join the CropChain network in just a few steps.
-            </li>
-            <li>
-              Create crop profiles and organize data securely on the blockchain.
-            </li>                       
-          </ul>
-        </div>
-        <div style={{width: 340, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
-            <Button sx={{ width: "auto" }}>Create Business Account</Button>
-            <div style={{alignSelf: 'stretch', opacity: 0.60, textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word',textAlign: 'left'}}>Already have an account?</div>
-              <Button sx={{ width: "auto" }} color="secondary">
-                Sign In
-              </Button>
-        </div>
-    </div>
-    </Item>
+<div style={{ width: '100%', minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '5vh', marginBottom: '5vh' }}>
+  <Grid container spacing={2} justifyContent="center" alignItems="stretch" sx={{ maxWidth: '1300px' }}>
+    <Grid item xs={12} md={6}>
+      <Item sx={{width:'530px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #386641', borderRadius: 2, position: 'relative', p: 4 }}>
+        <Typography variant="h3" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
+          For Businesses
+        </Typography>
+        <Typography variant="h6" sx={{ color: '#89B35C', fontFamily: 'Gabarito', mb: 2, textAlign: 'left' }}>
+          Empower your brand with trust
+        </Typography>
+        <ul style={{ color: '#404A45', fontSize: 22, fontFamily: 'Gabarito', marginBottom: 24, paddingLeft: 20, textAlign: 'left' }}>
+          <li>Manage your agricultural supply chain with ease.</li>
+          <li>Join the CropChain network in just a few steps.</li>
+          <li>Create crop profiles and organize data securely on the blockchain.</li>
+        </ul>
+        <Button variant="contained" sx={{ mb: 1, background: '#386641', color: '#FEFAE0', fontFamily: 'Gabarito' }}>
+          Create Business Account
+        </Button>
+        <Typography sx={{ opacity: 0.6, fontSize: 18, fontFamily: 'Gabarito', mt: 1, mb: 1 }}>
+          Already have an account?
+        </Typography>
+        <Button color="secondary" sx={{ fontFamily: 'Gabarito' }}>
+          Sign In
+        </Button>
+      </Item>
     </Grid>
-
-<Grid item xs={12} md={12} lg={8} xl={8} >
-  <Item style={{justifyContent: 'flex-start', alignItems: 'flex-start'}}>
-    <div style={{width: '580px', height:'630px', padding: 45, left: '2vw', position: 'absolute', borderRadius: 20, outline: '2px #89B35C solid', outlineOffset: '-1px', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
-        <div style={{width: 435, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 10, display: 'flex'}}>
-            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#386641', fontSize: 60, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word',textAlign: 'left'}}>For Customers</div>
-            <div style={{alignSelf: 'stretch', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#89B35C', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word',textAlign: 'left'}}>Know what you eat</div>
-        </div>
-        <div style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
-          <ul style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',   wordWrap: 'break-word', textAlign: 'left'}}>
-            <li>
-              Scan the QR code on any product.
-            </li>
-            <li>
-              Explore its origin, cultivation process, and journey.
-            </li>
-            <li>
-              Make smarter, more confident choices with verified info
-            </li>
-            
-          </ul>
-        </div>
-        <div style={{width: 340, flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
-            <Button sx={{ width: "auto" }}>Try CropChain Now</Button>
-        </div>
-    </div>
-
-    </Item>
+    <Grid item xs={12} md={6}>
+      <Item sx={{ width:'530px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #89B35C', borderRadius: 2, position: 'relative', p: 4 }}>
+        <Typography variant="h3" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
+          For Customers
+        </Typography>
+        <Typography variant="h6" sx={{ color: '#89B35C', fontFamily: 'Gabarito', mb: 2, textAlign: 'left' }}>
+          Know what you eat
+        </Typography>
+        <ul style={{ color: '#404A45', fontSize: 22, fontFamily: 'Gabarito', marginBottom: 24, paddingLeft: 20, textAlign: 'left' }}>
+          <li>Scan the QR code on any product.</li>
+          <li>Explore its origin, cultivation process, and journey.</li>
+          <li>Make smarter, more confident choices with verified info.</li>
+        </ul>
+        <Button variant="contained" sx={{ background: '#89B35C', color: '#FEFAE0', fontFamily: 'Gabarito' }}>
+          Try CropChain Now
+        </Button>
+      </Item>
     </Grid>
-    </Grid>
+  </Grid>
 </div>
-</div>
-</section>
+
 
 
 {/* Page 5 */}
-
-
 <div style={{marginTop:'7%',height: '120%', position: 'relative'}}>
     <div style={{width: '100vw', height:'80vh', left: 0, top: '8vh', position: 'absolute', background: '#89B35C'}} />
     <img style={{width: '34vw', height: '46vh', left:'5vw', top: 0, position: 'absolute', borderRadius: 20}} src= {image7}/>
