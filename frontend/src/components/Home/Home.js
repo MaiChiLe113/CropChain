@@ -125,10 +125,10 @@ const Home = () => {
   <Grid container spacing={2} justifyContent="center" alignItems="stretch" sx={{ maxWidth: '1300px' }}>
     <Grid item xs={12} md={6}>
       <Item sx={{width:'530px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #386641', borderRadius: 2, position: 'relative', p: 4 }}>
-        <Typography variant="h3" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
+        <Typography variant="h2" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
           For Businesses
         </Typography>
-        <Typography variant="h6" sx={{ color: '#89B35C', fontFamily: 'Gabarito', mb: 2, textAlign: 'left' }}>
+        <Typography variant="h4" sx={{ color: '#89B35C', fontFamily: 'Gabarito', mb: 2, textAlign: 'left' }}>
           Empower your brand with trust
         </Typography>
         <ul style={{ color: '#404A45', fontSize: 22, fontFamily: 'Gabarito', marginBottom: 24, paddingLeft: 20, textAlign: 'left' }}>
@@ -149,10 +149,10 @@ const Home = () => {
     </Grid>
     <Grid item xs={12} md={6}>
       <Item sx={{ width:'530px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #89B35C', borderRadius: 2, position: 'relative', p: 4 }}>
-        <Typography variant="h3" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
+        <Typography variant="h2" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
           For Customers
         </Typography>
-        <Typography variant="h6" sx={{ color: '#89B35C', fontFamily: 'Gabarito', mb: 2, textAlign: 'left' }}>
+        <Typography variant="h4" sx={{ color: '#89B35C', fontFamily: 'Gabarito', mb: 2, textAlign: 'left' }}>
           Know what you eat
         </Typography>
         <ul style={{ color: '#404A45', fontSize: 22, fontFamily: 'Gabarito', marginBottom: 24, paddingLeft: 20, textAlign: 'left' }}>

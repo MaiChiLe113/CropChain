@@ -13,13 +13,13 @@ function App() {
   return (
     <>
     <Navbar/>
-    <Routes>
+  <Routes>
     <Route exact path="home" element={<Home />} /> 
     <Route path="about" element={<About />} />
     <Route path="trace" element={<Trace />} />
     <Route path="market" element={<Market />} /> 
-
   </Routes>
+
 
 </>
   ); 
