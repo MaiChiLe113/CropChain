@@ -1,29 +1,40 @@
+import Box from "@mui/material/Box";
+import * as React from "react";
+import { styled } from "@mui/material/styles";
+import ReactDOM from 'react-dom/client';
+import { Button } from "@mui/material";
 
 
-const Trace = () => {
-<div style={{width: '100%', height: '100%', position: 'relative'}}>
-    <div style={{width: 70, height: 70, left: 1196.82, top: 177, position: 'absolute', transform: 'rotate(3deg)', transformOrigin: 'top left'}}>
-        <div style={{width: 2.53, height: 2.07, left: 35.64, top: 59.94, position: 'absolute'}} />
-        <div style={{width: 60.48, height: 49.38, left: 6.53, top: 12.27, position: 'absolute', background: '#89B35C'}} />
-    </div>
-    <div style={{width: 1185.50, height: 253.50, left: 0, top: 0, position: 'absolute', outline: '5px #89B35C solid', outlineOffset: '-2.50px'}} />
-    <div style={{width: 500, left: 389.50, top: 32, position: 'absolute', background: 'white', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 80, display: 'inline-flex'}}>
-        <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#386641', fontSize: 48, fontFamily: 'Gabarito', fontWeight: '700', lineHeight: 80, wordWrap: 'break-word'}}>Product Traceability</div>
+const Img = styled("img")({
+margin: "auto",
+display: "block",
+maxWidth: "100%",
+maxHeight: "100%"
+});
+export default function Trace() {
+
+return (
+<Box>
+<div style={{width: '100%', height: '100%', position: 'relative',display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+
+    <div style={{top: 32, position: 'absolute', background: 'white', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 80, display: 'inline-flex'}}>
+        <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#386641', fontSize: 35, fontFamily: 'Gabarito', fontWeight: '700', wordWrap: 'break-word'}}>Product Traceability</div>
         <div style={{alignSelf: 'stretch', background: 'white', outline: '15px white solid', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 20, display: 'flex'}}>
-            <div style={{alignSelf: 'stretch', height: 64, padding: 20, background: 'rgba(255, 255, 255, 0)', borderRadius: 20, outline: '1px rgba(64, 74, 69, 0.50) solid', outlineOffset: '-1px', justifyContent: 'flex-start', alignItems: 'center', gap: 20, display: 'inline-flex'}}>
-                <div style={{width: 24, height: 24, position: 'relative'}}>
-                    <div style={{width: 13.31, height: 13.25, left: 5.35, top: 5.40, position: 'absolute', background: '#404A45'}} />
-                    <div style={{width: 20, height: 20, left: 2, top: 2, position: 'absolute', background: '#404A45'}} />
-                </div>
-                <div style={{justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'rgba(64, 74, 69, 0.50)', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '400', lineHeight: 22, wordWrap: 'break-word'}}>Enter number on the QR code to scan</div>
+            <div style={{ width: '40vw',height: '64px',display: 'flex', flexDirection: 'row', justifyContent: 'center', alignItems: 'center'  }}>
+
+             <input placeholder="Enter product code" style={{width: '30vw', height: '100%', padding: 20, borderRadius: 20, outline: '1px rgba(64, 74, 69, 0.50) solid', outlineOffset: '-1px', justifyContent: 'flex-start', alignItems: 'center', gap: 20, display: 'inline-flex'}} />
+                        <div style={{width: '43px',height: '43px',flexshrink: 0, aspectratio: 1/1, marginLeft: '1vw'}}> 
+                <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 43 43" fill="none">
+                <path d="M19.9229 12.4701V17.1194C19.9351 17.6857 19.7761 18.2425 19.4666 18.7169C19.1572 19.1913 18.7117 19.5612 18.1885 19.7783C17.8411 19.923 17.4685 19.9979 17.092 19.9986H12.4337C11.6822 19.9987 10.9611 19.7017 10.4275 19.1725C9.89395 18.6433 9.59111 17.9247 9.58496 17.1732V12.5238C9.58449 12.1498 9.65789 11.7794 9.80095 11.4339C9.94401 11.0884 10.1539 10.7745 10.4186 10.5103C10.6833 10.2461 10.9976 10.0368 11.3434 9.89436C11.6892 9.75196 12.0597 9.67925 12.4337 9.68043H17.092C17.8343 9.68494 18.5456 9.97902 19.0743 10.5C19.603 11.0211 19.9075 11.7279 19.9229 12.4701ZM19.9229 25.8986V30.548C19.9238 31.3002 19.6263 32.0221 19.0956 32.5552C18.5648 33.0882 17.8443 33.389 17.092 33.3913H12.4337C11.6791 33.3913 10.9553 33.092 10.4212 32.5589C9.88715 32.0258 9.58639 31.3026 9.58496 30.548V25.8986C9.58876 25.1464 9.89085 24.4264 10.4249 23.8967C10.959 23.3669 11.6815 23.0708 12.4337 23.0731H17.092C17.8419 23.0731 18.5611 23.3707 19.0918 23.9004C19.6226 24.4301 19.9215 25.1487 19.9229 25.8986ZM33.432 12.4701V17.1194C33.4427 17.8656 33.1592 18.586 32.6429 19.1248C32.1265 19.6636 31.4188 19.9775 30.6729 19.9986H26.0325C25.2809 19.9987 24.5599 19.7017 24.0263 19.1725C23.4927 18.6433 23.1899 17.9247 23.1837 17.1732V12.5238C23.1832 12.1498 23.2566 11.7794 23.3997 11.4339C23.5428 11.0884 23.7527 10.7745 24.0174 10.5103C24.2821 10.2461 24.5963 10.0368 24.9421 9.89436C25.2879 9.75196 25.6585 9.67925 26.0325 9.68043H30.6729C31.4027 9.70324 32.0958 10.0054 32.6093 10.5245C33.1227 11.0436 33.4172 11.7401 33.432 12.4701ZM33.432 25.9344V30.5838C33.4333 31.3238 33.1456 32.0351 32.6302 32.5662C32.1149 33.0972 31.4126 33.4062 30.6729 33.4272H26.0325C25.2779 33.4272 24.5541 33.1278 24.02 32.5947C23.4859 32.0616 23.1851 31.3384 23.1837 30.5838V25.9344C23.188 25.1824 23.4902 24.4626 24.0242 23.933C24.5582 23.4034 25.2804 23.1071 26.0325 23.109H30.6729C31.4088 23.1321 32.1071 23.4392 32.6215 23.966C33.1359 24.4928 33.4264 25.1982 33.432 25.9344Z" fill="#404A45"/>
+                <path d="M38.0727 17.3702C37.718 17.3656 37.3792 17.2228 37.1282 16.9722C36.8773 16.7216 36.734 16.3829 36.7289 16.0283V10.5028C36.7417 9.94292 36.6403 9.3863 36.4309 8.86693C36.2214 8.34757 35.9082 7.87634 35.5106 7.48204C34.7234 6.70366 33.6613 6.26661 32.5543 6.2655H27.0897C26.734 6.2655 26.3927 6.12442 26.1408 5.87319C25.8889 5.62196 25.7469 5.2811 25.746 4.92533C25.7465 4.56926 25.8882 4.22793 26.1402 3.97632C26.3921 3.7247 26.7337 3.58337 27.0897 3.58337H32.6081C34.4237 3.62913 36.1484 4.38724 37.4097 5.69396C38.0478 6.32875 38.5538 7.08378 38.8982 7.91535C39.2426 8.74692 39.4188 9.63854 39.4164 10.5386V16.0641C39.4066 16.4139 39.2607 16.7461 39.0098 16.9901C38.7588 17.234 38.4226 17.3704 38.0727 17.3702ZM32.5543 39.4167H27.0897C26.734 39.4167 26.3927 39.2756 26.1408 39.0244C25.8889 38.7732 25.7469 38.4323 25.746 38.0765C25.7465 37.7205 25.8882 37.3791 26.1402 37.1275C26.3921 36.8759 26.7337 36.7346 27.0897 36.7346H32.6081C33.4343 36.728 34.2399 36.4753 34.9219 36.0087C35.6039 35.5421 36.1313 34.8829 36.4369 34.1152C36.6395 33.6065 36.7388 33.0626 36.7289 32.5152V27.0435C36.7294 26.6874 36.8712 26.3461 37.1231 26.0944C37.3751 25.8428 37.7166 25.7015 38.0727 25.7015C38.4287 25.7015 38.7702 25.8428 39.0222 26.0944C39.2741 26.3461 39.4159 26.6874 39.4164 27.0435V32.5152C39.4198 33.8718 39.0188 35.1987 38.2648 36.3265C37.5107 37.4542 36.4377 38.3317 35.1827 38.847C34.3496 39.1892 33.4555 39.3665 32.5543 39.363V39.4167ZM15.9814 39.4167H10.4631C9.55704 39.4161 8.66001 39.2369 7.82321 38.8896C6.98642 38.5422 6.22626 38.0333 5.58615 37.3921C4.94744 36.7516 4.44166 35.9912 4.09789 35.1545C3.75413 34.3179 3.57917 33.4215 3.58307 32.517V27.0453C3.58355 26.6892 3.72533 26.3478 3.97728 26.0962C4.22923 25.8446 4.57075 25.7033 4.92682 25.7033C5.2829 25.7033 5.62441 25.8446 5.87636 26.0962C6.12831 26.3478 6.2701 26.6892 6.27057 27.0453V32.517C6.27484 33.6251 6.71878 34.6863 7.50487 35.4673C8.29096 36.2484 9.35493 36.6855 10.4631 36.6826H15.9814C16.3375 36.6826 16.679 36.824 16.9309 37.0756C17.1829 37.3272 17.3247 37.6685 17.3252 38.0246C17.3254 38.2009 17.2908 38.3756 17.2233 38.5386C17.1558 38.7015 17.0568 38.8495 16.9319 38.974C16.807 39.0986 16.6588 39.1972 16.4956 39.2643C16.3325 39.3313 16.1578 39.3655 15.9814 39.3648V39.4167ZM4.92682 17.3702C4.57219 17.3656 4.23335 17.2228 3.9824 16.9722C3.73144 16.7216 3.58817 16.3829 3.58307 16.0283V10.5028C3.58783 8.69717 4.30964 6.96739 5.58974 5.69396C6.88182 4.41374 8.62624 3.69408 10.4452 3.69087H15.9635C16.3196 3.69087 16.6611 3.8322 16.913 4.08382C17.165 4.33543 17.3068 4.67676 17.3072 5.03283C17.3063 5.3886 17.1643 5.72946 16.9124 5.98069C16.6605 6.23192 16.3193 6.373 15.9635 6.373H10.4452C9.33687 6.36967 8.27263 6.80662 7.48643 7.58777C6.70023 8.36893 6.25645 9.43034 6.25265 10.5386V16.0641C6.24297 16.4109 6.09957 16.7404 5.85246 16.9839C5.60535 17.2273 5.27367 17.3658 4.92682 17.3702Z" fill="#404A45"/>
+                </svg>
             </div>
-            <div data-property-1="Frame 15" style={{alignSelf: 'stretch', paddingLeft: 40, paddingRight: 40, paddingTop: 30, paddingBottom: 30, background: '#89B35C', borderRadius: 40, justifyContent: 'center', alignItems: 'center', gap: 24, display: 'inline-flex'}}>
-                <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Scan</div>
-            </div>
-            <div style={{alignSelf: 'stretch', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', textAlign: 'right', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '400', lineHeight: 80, wordWrap: 'break-word'}}>Terms of service</div>
+             </div>
+                <Button style={{width:'35vw'}}>Trace</Button>
         </div>
     </div>
 </div>
-}
 
-export default Trace;
+</Box>
+);
+}

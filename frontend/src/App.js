@@ -19,7 +19,7 @@ function App() {
         <Route path="/Trace" element={<Trace />} />
         <Route path="/market" element={<Market />} />
       </Routes>
-      <Footer />
+
     </>
   );
 }
