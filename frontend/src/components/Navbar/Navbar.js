@@ -2,7 +2,9 @@ import React from "react";
 import theme from "../../theme.js";
 import Box from "@mui/material/Box";
 import DrawerComp from "./Drawer";
-import { NavLink } from "react-router-dom";
+import { NavLink, Routes, Route } from "react-router-dom";
+import Login from "../Login/login";
+
 import logo from "../../images/Logo_1.png";
 import {
   AppBar,
@@ -55,10 +57,13 @@ export default function Header() {
               </Tabs>
             </Box>
             <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
-              <Button sx={{ width: "auto" }}>Sign In</Button>
+              <Button sx={{ width: "auto" }}><NavLink to ='/login'>Sign In</NavLink></Button>
               <Button sx={{ width: "auto" }} color="secondary">
                 Sign Up
               </Button>
+              <Routes>
+                <Route path="/login" element={<Login />} />
+              </Routes>
             </Box>
           </>
         )}

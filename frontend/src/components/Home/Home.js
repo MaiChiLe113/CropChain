@@ -35,11 +35,8 @@ const Home = () => {
     const isMatch = useMediaQuery(theme.breakpoints.down("md"));
     
   return (
-<>
-    <head>
-    <link href='https://fonts.googleapis.com/css?family=Covered By Your Grace' rel='stylesheet'></link>
-    <link href='https://fonts.googleapis.com/css?family=Gabarito' rel='stylesheet'></link>
-    </head>
+<body style={{overflowX: 'hidden'}}>
+
       {/* Page 1 */}
 <section style={{width: '100%', height: '100vh'}}>
 <div style={{width: '100%', height: '100%', position: 'relative'}}>
@@ -216,7 +213,7 @@ const Home = () => {
         <img src ={brocoli}/>
     </div>
 </div>
-</>
+</body>
 
 
   );
