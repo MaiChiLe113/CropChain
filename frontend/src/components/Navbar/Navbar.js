@@ -42,13 +42,13 @@ export default function Header() {
               //value={value} onChange={handleChange}
               //aria-label="secondary tabs example"
               >
-                <NavLink to="/Home" style={LinkStyles}>
+                <NavLink to="/" style={LinkStyles}>
                   <Tab label="Home" value="1" />
                 </NavLink>
                 <NavLink to="/about" style={LinkStyles}>
                   <Tab label="About Us" value="2" />
                 </NavLink>
-                <NavLink to="/trace" style={LinkStyles}>
+                <NavLink to="/Trace" style={LinkStyles}>
                   <Tab label="Trace Products" value="3" />
                 </NavLink>
                 <NavLink to="/market" style={LinkStyles}>
@@ -57,7 +57,7 @@ export default function Header() {
               </Tabs>
             </Box>
             <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
-              <Button sx={{ width: "auto" }}><NavLink to ='/login'>Sign In</NavLink></Button>
+              <Button sx={{ width: "auto" }}><a href="../Login/login.js" style={{textDecoration:'none', color:'#FEFAE0'}}>Sign In</a></Button>
               <Button sx={{ width: "auto" }} color="secondary">
                 Sign Up
               </Button>

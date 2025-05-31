@@ -1,12 +1,6 @@
 import {
-  AppBar,
   Button,
-  Tab,
-  Tabs,
-  Toolbar,
-  useMediaQuery,
   Typography,
-  useTheme,
 } from "@mui/material";
 import theme from "../../theme.js";
 import Box from '@mui/material/Box';
@@ -32,7 +26,6 @@ textAlign: 'center',
   }),
 );
 const Home = () => {
-    const isMatch = useMediaQuery(theme.breakpoints.down("md"));
     
   return (
 <body style={{overflowX: 'hidden'}}>
@@ -40,7 +33,7 @@ const Home = () => {
       {/* Page 1 */}
 <section style={{width: '100%', height: '100vh'}}>
 <div style={{width: '100%', height: '100%', position: 'relative'}}>
-    <img style={{width: '100vw', height: '88vh', left: 0, top: 0, position: 'absolute'}} src={background}/>
+    <img style={{width: '100vw', height: '88vh', left: 0, top: 0, position: 'absolute'}} alt="img" src={background}/>
     <div style={{width: '100vw', height: '88vh', left: 0, top: 0, position: 'absolute', background: 'rgba(31, 30, 23, 0.60)'}} />
     <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
 
@@ -85,7 +78,7 @@ const Home = () => {
         <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#89B35C', fontSize: 80, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Collect</div>
         <div style={{alignSelf: 'stretch', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontFamily: 'Gabarito', fontWeight: '500', wordWrap: 'break-word'}}>Key data is gathered directly from farms — including harvesting time, location, and production methods</div>
     </div>
-    <img src={iconitem1}/>
+    <img src={iconitem1} alt="img"/>
 </div>
 </Item>
 </Grid>
@@ -98,7 +91,7 @@ const Home = () => {
       
         <div style={{alignSelf: 'stretch', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontFamily: 'Gabarito', fontWeight: '500', wordWrap: 'break-word'}}>This information is securely verified and stored on the blockchain, ensuring transparency and trust</div>
     </div>
-    <img src={iconitem2}/>
+    <img src={iconitem2} alt="img"/>
 </div>
 </Item>
 </Grid>
@@ -109,7 +102,7 @@ const Home = () => {
         <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#89B35C', fontSize: 80, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Scan&Buy</div>
         <div style={{alignSelf: 'stretch', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#404A45', fontFamily: 'Gabarito', fontWeight: '500', wordWrap: 'break-word', marginLeft:'25px',marginRight:'25px'}}>Customers can scan the product's unique QR code to view its full origin and supply chain journey in real time and buy</div>
     </div>
-    <img src={iconitem3}/>
+    <img src={iconitem3} alt="img"/>
 </div>
         </Item>
       </Grid>
@@ -170,22 +163,22 @@ const Home = () => {
 {/* Page 5 */}
 <div style={{marginTop:'7%',height: '120%', position: 'relative'}}>
     <div style={{width: '100%', height:'80vh', left: 0, top: '8vh', position: 'relative', background: '#89B35C'}} />
-    <img style={{width: '34vw', height: '46vh', left:'5vw', top: 0, position: 'absolute', borderRadius: 20}} src= {image7}/>
-    <img style={{width: '34vw', height: '46vh', left:'5vw', top: '48vh', position: 'absolute', borderRadius: 20}} src={image2} />
+    <img alt="img" style={{width: '34vw', height: '46vh', left:'5vw', top: 0, position: 'absolute', borderRadius: 20}} src= {image7}/>
+    <img alt="img" style={{width: '34vw', height: '46vh', left:'5vw', top: '48vh', position: 'absolute', borderRadius: 20}} src={image2} />
     <div style={{width: '48vw', left:'50vw', top: '13vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 40, display: 'inline-flex'}}>
         <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 50, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Let CropChain Help</div>
         <div style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
             <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
 
                 <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-<img src = {tick_icon} />
+<img src = {tick_icon} alt="img" />
                 </div>
 
                 <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Contribute to control agricultural product quality.</div>
             </div>
             <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
                 <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-<img src = {tick_icon} />
+<img src = {tick_icon} alt="img" />
                 </div>
                 <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Prevent the risk of fake and illegal agricultural products.</div>
             </div>
@@ -197,22 +190,23 @@ const Home = () => {
             </div>
             <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
                 <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-<img src = {tick_icon} />
+<img src = {tick_icon} alt="img" />
                 </div>
                 <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Give customers full access to where, when, and how their food was produced.</div>
             </div>
             <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
                 <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-<img src = {tick_icon} />
+<img src = {tick_icon} alt="img" />
                 </div>
                 <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Build a transparent future for agriculture with secure, traceable data.</div>
             </div>
         </div>
     </div>
     <div style={{width: 210, height: 210, left: '85vw', top: '80vh', position: 'absolute', transform: 'rotate(-5deg)', transformOrigin: 'top left'}}>
-        <img src ={brocoli}/>
+        <img src ={brocoli} alt="img"/>
     </div>
 </div>
+<div style={{height: '150px', width: '100%'}}></div> 
 </body>
 
 

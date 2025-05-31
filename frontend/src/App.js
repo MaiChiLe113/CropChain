@@ -12,18 +12,16 @@ import Market from "./components/Market/Market";
 function App() {
   return (
     <>
-    <Navbar/>
-  <Routes>
-    <Route exact path="home" element={<Home />} /> 
-    <Route path="about" element={<About />} />
-    <Route path="trace" element={<Trace />} />
-    <Route path="market" element={<Market />} /> 
-  </Routes>
-  <Footer/>
-
-
-</>
-  ); 
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/Trace" element={<Trace />} />
+        <Route path="/market" element={<Market />} />
+      </Routes>
+      <Footer />
+    </>
+  );
 }
 
 export default App;
