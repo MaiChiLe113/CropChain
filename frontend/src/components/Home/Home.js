@@ -172,7 +172,7 @@ const Home = () => {
 
 {/* Page 5 */}
 <div style={{marginTop:'7%',height: '120%', position: 'relative'}}>
-    <div style={{width: '100vw', height:'80vh', left: 0, top: '8vh', position: 'absolute', background: '#89B35C'}} />
+    <div style={{width: '100%', height:'80vh', left: 0, top: '8vh', position: 'relative', background: '#89B35C'}} />
     <img style={{width: '34vw', height: '46vh', left:'5vw', top: 0, position: 'absolute', borderRadius: 20}} src= {image7}/>
     <img style={{width: '34vw', height: '46vh', left:'5vw', top: '48vh', position: 'absolute', borderRadius: 20}} src={image2} />
     <div style={{width: '48vw', left:'50vw', top: '13vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 40, display: 'inline-flex'}}>
