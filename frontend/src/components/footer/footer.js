@@ -43,8 +43,8 @@ const linkStyle = {
         backgroundColor: '#404A45', // Black-Green
         display: 'flex',
         gap: '10px',
-        position: 'relative',
-        bottom: 0,
+        flex:'1'
+
       }}
     >
       {/* Top frame */}

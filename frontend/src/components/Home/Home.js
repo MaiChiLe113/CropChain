@@ -11,7 +11,7 @@ import { styled } from '@mui/material/styles';
 import iconitem1 from "../../images/Homeicon1.png";
 import iconitem2 from "../../images/Homeicon2.png";
 import iconitem3 from "../../images/Homeicon3.png";
-import background from "../../images/homeimg1.jpg";
+import background from "../../images/homeimg1.png";
 
 import image7 from "../../images/homeimg7.jpg";
 import image2 from "../../images/homeimg2.jpg";
@@ -33,8 +33,15 @@ const Home = () => {
       {/* Page 1 */}
 <section style={{width: '100%', height: '100vh'}}>
 <div style={{width: '100%', height: '100%', position: 'relative'}}>
-    <img style={{width: '100vw', height: '88vh', left: 0, top: 0, position: 'absolute'}} alt="img" src={background}/>
-    <div style={{width: '100vw', height: '88vh', left: 0, top: 0, position: 'absolute', background: 'rgba(31, 30, 23, 0.60)'}} />
+
+      <Grid container spacing={2} style={{background:'transparent', position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}>
+    <Grid item xs={12}>
+    <Item>
+    <img alt="img" src={background}/>
+    </Item>
+    </Grid>
+    </Grid>
+
     <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
 
         <div style={{width: '53vw', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 76, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Welcome To CropChain!</div>

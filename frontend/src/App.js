@@ -15,9 +15,9 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/About" element={<About />} />
         <Route path="/Trace" element={<Trace />} />
-        <Route path="/market" element={<Market />} />
+       <Route path="/Market" element={<Market />} />
       </Routes>
 
     </>

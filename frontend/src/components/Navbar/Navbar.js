@@ -41,7 +41,7 @@ export default function Header() {
                 <NavLink to="/" style={LinkStyles}>
                   <Tab label="Home" value="1" />
                 </NavLink>
-                <NavLink to="/about" style={LinkStyles}>
+                <NavLink to="/About" style={LinkStyles}>
                   <Tab label="About Us" value="2" />
                 </NavLink>
                 <NavLink to="/Trace" style={LinkStyles}>
