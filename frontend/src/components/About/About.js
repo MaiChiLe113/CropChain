@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   AppBar,
   Button,
@@ -15,7 +14,9 @@ import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import { styled } from '@mui/material/styles';
-import background from '../../images/about1.jpg';
+import background from '../../images/about2.png';
+
+import './About.css';
 
 export default function About () {
 
@@ -25,36 +26,48 @@ textAlign: 'center',
   }),
 );
 return(
+  <>
+
 <body style={{overflowX: 'hidden'}}>
 
       {/* Page 1 */}
 
 
-    <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#386641', fontSize: 80, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Meet our Developers</div>
+    <div className="title" style={{fontFamily: "Covered By Your Grace"}}>Meet our Developers</div>
 
-    <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#89B35C', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400',  wordWrap: 'break-word', marginBottom:'3%'}}>People behind ideas of CropChain</div>
-
-    <Box sx={{ flexGrow: 1 }}>
-    <Grid container spacing={2}>
-    <Grid item xs={12} md={3} xl={3}>
+    <Box sx={{ flexGrow: 1 }} style={{display: 'flex', justifyContent: 'center', alignItems: 'center', }}>
+    <Grid container spacing={2} marginLeft={'5%'} marginRight={'5%'} >
+    <Grid item xs={12} md={2} xl={2}>
     <Item>
-    <img src={background} alt="Developer" style={{width: '100%', height: '100%'}}/>
+    <img src={background} alt="Developer" style={{width:'350px'}}/>
+    <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
+    <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
     </Item>
     </Grid>
-    <Grid item xs={12} md={3} xl={3}>
-    <Item> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo 
+    <Grid item xs={12} md={2} xl={2}>
+    <Item>     <img src={background} alt="Developer" style={{width:'350px'}} />
+        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
+    <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
     </Item>
     </Grid>
-    <Grid item xs={12} md={3} xl={3}>
-    <Item>xs=4</Item>
+    <Grid item xs={12} md={2} xl={2}>
+    <Item>    <img src={background} alt="Developer" style={{width:'350px'}}/>
+        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
+    <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
+    </Item>
+    
     </Grid>
-    <Grid item xs={12} md={3} xl={3}>
-    <Item>xs=8</Item>
+    <Grid item xs={12} md={2} xl={2}>
+    <Item>    <img src={background} alt="Developer" style={{width:'350px'}} />
+        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
+    <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
+    </Item>
     </Grid>
     </Grid>
     </Box>
 
 </body>
+</>
 );
 }
 
