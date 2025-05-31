@@ -19,6 +19,7 @@ function App() {
     <Route path="trace" element={<Trace />} />
     <Route path="market" element={<Market />} /> 
   </Routes>
+  <Footer/>
 
 
 </>

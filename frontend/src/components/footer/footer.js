@@ -43,7 +43,7 @@ const linkStyle = {
         backgroundColor: '#404A45', // Black-Green
         display: 'flex',
         gap: '10px',
-        position: 'absolute',
+        position: 'relative',
         bottom: 0,
       }}
     >
@@ -56,7 +56,7 @@ const linkStyle = {
           gap: '50px',
         }}
       >
-        {/* Left Logo and Motto */}
+        {/*  Logo and Motto */}
         <Box
           className="frame12"
           sx={{
@@ -142,7 +142,7 @@ const linkStyle = {
             </Box>
           </Box>
 
-          {/* Social Media */}
+          {/* Social Medias */}
           <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
             <Box
               component="a"
