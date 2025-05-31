@@ -39,32 +39,69 @@ return(
     <Grid container spacing={2} marginLeft={'5%'} marginRight={'5%'} >
     <Grid item xs={12} md={2} xl={2}>
     <Item>
-    <img src={background} alt="Developer" style={{width:'350px'}}/>
+    <img src={background} alt="Developer" style={{width:'250px'}}/>
     <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
     <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
     </Item>
     </Grid>
     <Grid item xs={12} md={2} xl={2}>
-    <Item>     <img src={background} alt="Developer" style={{width:'350px'}} />
+    <Item>     <img src={background} alt="Developer" style={{width:'250px'}} />
         <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
     <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
     </Item>
     </Grid>
     <Grid item xs={12} md={2} xl={2}>
-    <Item>    <img src={background} alt="Developer" style={{width:'350px'}}/>
+    <Item>    <img src={background} alt="Developer" style={{width:'250px'}}/>
         <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
     <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
     </Item>
     
     </Grid>
     <Grid item xs={12} md={2} xl={2}>
-    <Item>    <img src={background} alt="Developer" style={{width:'350px'}} />
+    <Item>    <img src={background} alt="Developer" style={{width:'250px'}} />
         <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
     <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
     </Item>
     </Grid>
     </Grid>
     </Box>
+
+      {/* Page 2 */}
+<div style={{width: '100%', height: '100%', position: 'relative', overflow: 'hidden'}}>
+    <div style={{width: 1277, height: 603.19, left: 82, top: 118, position: 'absolute'}}>
+        <div style={{width: 570, height: 184.19, left: 0, top: 0, position: 'absolute'}}>
+            <div style={{width: 570, height: 36, left: 0, top: 0, position: 'absolute'}} />
+            <div style={{width: 570, height: 89, left: 0, top: 36, position: 'absolute'}}>
+                <div style={{width: 485.48, height: 115.20, left: 0, top: -0.31, position: 'absolute', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#1F1E17', fontSize: 48, fontFamily: 'Gabarito', fontWeight: '400', lineHeight: 20, wordWrap: 'break-word'}}>CropChain</div>
+                <div style={{width: 142.84, height: 36, left: 0, top: 0, position: 'absolute', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#EEC044', fontSize: 24, fontFamily: 'Covered By Your Grace', fontWeight: '400', lineHeight: 36, wordWrap: 'break-word'}}>Get to Know Us</div>
+            </div>
+            <div style={{width: 570, height: 59, left: 0, top: 125, position: 'absolute'}}>
+                <div style={{width: 551.20, height: 60, left: 0, top: -0.50, position: 'absolute', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#4BAF47', fontSize: 20, fontFamily: 'Manrope', fontWeight: '700', lineHeight: 30, wordWrap: 'break-word'}}>Find more about how we - the development team, how we get the idea of CropChain and how we build it</div>
+            </div>
+        </div>
+        <div style={{width: 526.62, height: 90, left: 0, top: 177.19, position: 'absolute', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#878680', fontSize: 16, fontFamily: 'Manrope', fontWeight: '500', lineHeight: 30, wordWrap: 'break-word'}}>Meet CropChain developers (Only 3 PEOPLE!!!!), their resources and their guidance</div>
+        <div style={{width: 570, height: 84, left: 0, top: 318.19, position: 'absolute'}}>
+            <div style={{width: 16, height: 16, left: 0, top: 11, position: 'absolute', overflow: 'hidden'}}>
+                <div style={{width: 16, height: 11.94, left: 0, top: 2.03, position: 'absolute', background: '#C5CE38'}} />
+            </div>
+            <div style={{width: 289.47, height: 36, left: 31, top: 0, position: 'absolute', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#1F1E17', fontSize: 18, fontFamily: 'Manrope', fontWeight: '700', lineHeight: 36, wordWrap: 'break-word'}}>First Year Student</div>
+            <div style={{width: 16, height: 16, left: 0, top: 43, position: 'absolute', overflow: 'hidden'}}>
+                <div style={{width: 16, height: 11.94, left: 0, top: 2.03, position: 'absolute', background: '#C5CE38'}} />
+            </div>
+            <div style={{width: 322.11, height: 36, left: 31, top: 32, position: 'absolute', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#1F1E17', fontSize: 18, fontFamily: 'Manrope', fontWeight: '700', lineHeight: 36, wordWrap: 'break-word'}}>First Big Project</div>
+            <div style={{width: 16, height: 16, left: 0, top: 75, position: 'absolute', overflow: 'hidden'}}>
+                <div style={{width: 16, height: 11.94, left: 0, top: 2.03, position: 'absolute', background: '#C5CE38'}} />
+            </div>
+            <div style={{width: 297.76, height: 36, left: 31, top: 64, position: 'absolute', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#1F1E17', fontSize: 18, fontFamily: 'Manrope', fontWeight: '700', lineHeight: 36, wordWrap: 'break-word'}}>The only E-Agriculture Group</div>
+        </div>
+        <div style={{width: 196.31, height: 60, left: 0, top: 543.19, position: 'absolute', background: '#4BAF47', overflow: 'hidden', borderRadius: 10}}>
+            <div style={{width: 96.66, height: 30, left: 50, top: 15, position: 'absolute', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: 'white', fontSize: 14, fontFamily: 'Manrope', fontWeight: '700', lineHeight: 30, wordWrap: 'break-word'}}>Read Now</div>
+        </div>
+        <img style={{width: 450, height: 601, left: 827, top: 2, position: 'absolute'}} src="https://placehold.co/450x601" />
+        <img style={{width: 290, height: 321, left: 707, top: 282, position: 'absolute'}} src="https://placehold.co/290x321" />
+        <div style={{width: 100, height: 100, left: 767, top: 223, position: 'absolute', background: '#C5CE38', borderRadius: 10}} />
+    </div>
+</div>
 
 </body>
 </>
