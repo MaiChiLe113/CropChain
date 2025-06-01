@@ -1,5 +1,6 @@
 import "./App.css";
-import {Route, Routes } from "react-router-dom";
+import React, { useState } from "react";
+import { Route, Routes } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/footer/footer";
@@ -10,16 +11,23 @@ import Trace from "./components/Trace/Trace";
 import Market from "./components/Market/Market";
 
 function App() {
+  const [user, setUser] = useState(null);
+
+  const handleLogin = (email) => {
+    setUser(email);
+  };
+
   return (
     <>
-      <Navbar />
+      <Navbar user={user} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/About" element={<About />} />
         <Route path="/Trace" element={<Trace />} />
-       <Route path="/Market" element={<Market />} />
+        <Route path="/Market" element={<Market />} />
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
       </Routes>
-    <Footer/>
+      <Footer />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"; // <-- Add this import
 import ChainIcon from "../icons/chain-icon";
 import "./login.css";
 import BasketIcon from "../icons/basket-icon";
@@ -8,7 +9,21 @@ import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 const label = { inputProps: { "aria-label": "Checkbox demo" } };
-export default function Login() {
+export default function Login({ onLogin }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loggedIn, setLoggedIn] = useState(false);
+  const navigate = useNavigate(); // <-- Add this line
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setLoggedIn(true);
+    if (onLogin) {
+      onLogin(email);
+    }
+    navigate("/"); // <-- Redirect to home after login
+  };
+
   return (
     <box className="login">
       <box
@@ -55,7 +70,7 @@ export default function Login() {
 
       <box className="formcontainer">
         <Box className="form">
-          <form>
+          <form onSubmit={handleSubmit}>
             <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
               <Button variant="text" sx={{ width: "auto" }}>
                 {" "}
@@ -73,11 +88,20 @@ export default function Login() {
               noValidate
               autoComplete="off"
             >
-              <TextField id="outlined-basic" label="Email" variant="outlined" />
+              <TextField
+                id="outlined-basic"
+                label="Email"
+                variant="outlined"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
               <TextField
                 id="filled-basic"
                 label="Password"
                 variant="outlined"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
               />
             </Box>
 

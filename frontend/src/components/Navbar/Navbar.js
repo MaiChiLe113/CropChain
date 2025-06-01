@@ -13,9 +13,10 @@ import {
   Tabs,
   Toolbar,
   useMediaQuery,
+  Typography
 } from "@mui/material";
 
-export default function Header() {
+export default function Header({ user }) {
 
   //custom syling for active tab, from NavLink
   const LinkStyles = ({isActive}) => {
@@ -36,8 +37,15 @@ export default function Header() {
         {isMatch ? (
 
           <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
-            <Button sx={{ width: "auto" }}>Sign In</Button>
-            <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
+          <img src={logo} alt="CropChain logo" style={{ width: 80, height: 'auto', }} />
+            {user ? (
+              <Button sx={{ ":hover": {textDecoration: "underline"}, width: "auto" }} variant="text">{user}</Button>
+            ) : (
+              <>
+                <Button sx={{ width: "auto" }}>Sign In</Button>
+                <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
+              </>
+            )}
             {/* rendering the drawer component */}
             <DrawerComp />  
           </Box>
@@ -61,11 +69,18 @@ export default function Header() {
 
             {/* Box container for Sign In, Sign Up buttons */}
             <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
-              <Button sx={{ width: "auto" }}><a href="../Login/login.js" style={{textDecoration:'none', color:'#FEFAE0'}}>Sign In</a></Button>
-              <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
-              <Routes>
-                <Route path="/login" element={<Login />} />
-              </Routes>
+              {user ? (
+                <Button sx={{ ":hover": {textDecoration: "underline"}, width: "auto" }} variant="text">{user}</Button>
+              ) : (
+                <>
+                  <Button sx={{ width: "auto" }}>
+                    <NavLink to="/login" style={{ textDecoration: 'none', color: '#FEFAE0' }}>
+                      Sign In
+                    </NavLink>
+                  </Button>
+                  <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
+                </>
+              )}
             </Box>
           </>
         )}
