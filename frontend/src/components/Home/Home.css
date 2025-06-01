@@ -30,6 +30,8 @@ font-weight: 400;
 line-height: normal;
 margin-bottom: 1%;
 }
+
+/* Description */
 .textbox2 h3{
   color: var(--Black-Green, #404A45);
 text-align: center;
