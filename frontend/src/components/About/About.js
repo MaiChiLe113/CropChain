@@ -28,7 +28,7 @@ textAlign: 'center',
 return(
   <>
 
-<body style={{overflowX: 'hidden'}}>
+        <body style={{overflowX: 'hidden'}}>
 
       {/* Page 1 */}
 
@@ -102,7 +102,7 @@ return(
         <div style={{width: 100, height: 100, left: 767, top: 223, position: 'absolute', background: '#C5CE38', borderRadius: 10}} />
     </div>
 </div>
-
+<div style={{height: '150px', width: '100%'}}></div> 
 </body>
 </>
 );
