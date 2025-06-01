@@ -32,11 +32,11 @@ export default function Header() {
     //container for the whole navigation bar
     <AppBar position="static" color="info" sx={{ borderRadius: 0, width: '100vw' }}>    
       <Toolbar>
-        <img src={logo} alt="CropChain logo" style={{ width: 150 }} />    
-        {/* Condtionally rendering based on screen size */}
-        {isMatch ? (        //isMatch === true -> moblie layout -> use drawer
-          //Box container for Sign in, Sign up buttons and hamburger icon.
-          <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>    
+
+        {isMatch ? (
+
+          <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
+          <img src={logo} alt="CropChain logo" style={{ width: 80, height: 'auto', }} />
             <Button sx={{ width: "auto" }}>Sign In</Button>
             <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
             {/* rendering the drawer component */}
@@ -44,8 +44,8 @@ export default function Header() {
           </Box>
         ) : (             //isMatch === false -> render computer layout
           <>
-            <Tabs>
-                {/* each tab wrapped in NavLink -> navigation without reloading the page  */}
+                  <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
+<Tabs>
                 <NavLink to="/" style={LinkStyles}>
                   <Tab label="Home" value="1" />
                 </NavLink>

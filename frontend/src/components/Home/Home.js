@@ -31,28 +31,21 @@ const Home = () => {
     <body style={{overflowX: 'hidden'}}>
 
       {/* Page 1 */}
-      {/* Landing page/hero */}
-      <section style={{width: '100%', height: '100vh'}}>    
-        <div style={{width: '100%', height: '100%', position: 'relative'}}>
+<section style={{width: '100%', height: '100vh'}}>
+<div style={{width: '100%', height: '100%', position: 'relative'}}>
+  <div className='cover'>
 
-            <Grid container spacing={2} style={{background:'transparent', position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}>
-              <Grid item xs={12}>
-                {/* Hero background stored in grid item */}
-                <Item><img alt="img" src={background}/></Item>
-              </Grid>
-            </Grid>
+    <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
 
-            {/* Introduction */}
-            <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
-                <div style={{width: '53vw', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 76, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Welcome To CropChain!</div>
-                <div style={{width:'53vw', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 26, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>A project using blockchain technology to trace the origin of agricultural products for businesses.</div>
-                {/* Fake button "Discover now" */}
-                <div data-property-1="Frame 15" style={{paddingLeft: 40, paddingRight: 40, paddingTop: 30, paddingBottom: 30, background: '#89B35C', borderRadius: 40, justifyContent: 'center', alignItems: 'center', gap: 24, display: 'inline-flex'}}>
-                  <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Discover Now</div>
-                </div>
-            </div>
+        <div style={{width: '53vw', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 76, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Welcome To CropChain!</div>
+        <div style={{width:'53vw', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 26, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>A project using blockchain technology to trace the origin of agricultural products for businesses.</div>
+        <div data-property-1="Frame 15" style={{paddingLeft: 40, paddingRight: 40, paddingTop: 30, paddingBottom: 30, background: '#89B35C', borderRadius: 40, justifyContent: 'center', alignItems: 'center', gap: 24, display: 'inline-flex'}}>
+            <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Discover Now</div>
         </div>
-      </section>
+    </div>
+    </div>
+</div>
+</section>
 
       {/* Page 2 */}
       {/* Short description */}
