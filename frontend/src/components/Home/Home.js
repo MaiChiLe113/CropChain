@@ -51,9 +51,9 @@ const Home = () => {
 <section style={{width: '100%', height: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center'}}>
   <div class="textbox2">
       <Grid item xl={12}>
-    <Typography variant="h2" sx={{ fontFamily: 'Covered By Your Grace',color:'#386641' }}>
+    <h2>
     About Cropchain
-    </Typography>
+    </h2>
       </Grid>
       <Grid ixs={12} sm={4} md={4} lg={4} xl={4} >
     <div style={{width: '70vw'} }>
@@ -115,7 +115,7 @@ const Home = () => {
 <div style={{ width: '100%', minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '5vh', marginBottom: '5vh' }}>
   <Grid container spacing={2} justifyContent="center" alignItems="stretch" sx={{ maxWidth: '1300px' }}>
     <Grid item xs={12} md={6}>
-      <Item sx={{width:'530px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #386641', borderRadius: 2, position: 'relative', p: 4 }}>
+      <Item sx={{width:'350px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #386641', borderRadius: 2, position: 'relative', p: 4 }}>
         <Typography variant="h2" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
           For Businesses
         </Typography>
@@ -139,7 +139,7 @@ const Home = () => {
       </Item>
     </Grid>
     <Grid item xs={12} md={6}>
-      <Item sx={{ width:'530px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #89B35C', borderRadius: 2, position: 'relative', p: 4 }}>
+      <Item sx={{ width:'350px',height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', border: '2px solid #89B35C', borderRadius: 2, position: 'relative', p: 4 }}>
         <Typography variant="h2" sx={{ fontFamily: 'Covered By Your Grace', color: '#386641', mb: 1, textAlign: 'left' }}>
           For Customers
         </Typography>
@@ -204,9 +204,7 @@ const Home = () => {
             </div>
         </div>
     </div>
-    <div style={{width: 210, height: 210, left: '85vw', top: '80vh', position: 'absolute', transform: 'rotate(-5deg)', transformOrigin: 'top left'}}>
-        <img className="broccoli" src ={brocoli} alt="img"/>
-    </div>
+
 </div>
 <div style={{height: '150px', width: '100%'}}></div> 
 </body>
