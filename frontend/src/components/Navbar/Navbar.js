@@ -32,9 +32,11 @@ export default function Header() {
     //container for the whole navigation bar
     <AppBar position="static" color="info" sx={{ borderRadius: 0, width: '100vw' }}>    
       <Toolbar>
-        <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
+
         {isMatch ? (
+
           <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
+          <img src={logo} alt="CropChain logo" style={{ width: 80, height: 'auto', }} />
             <Button sx={{ width: "auto" }}>Sign In</Button>
             <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
             {/* rendering the drawer component */}
@@ -42,6 +44,7 @@ export default function Header() {
           </Box>
         ) : (             //isMatch === false -> render computer layout
           <>
+                  <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
 <Tabs>
                 <NavLink to="/" style={LinkStyles}>
                   <Tab label="Home" value="1" />
