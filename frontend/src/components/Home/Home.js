@@ -32,15 +32,15 @@ const Home = () => {
 
       {/* Page 1 */}
 <section style={{width: '100%', height: '100vh'}}>
-<div style={{width: '100%', height: '100%', position: 'relative'}}>
-  <div className='cover'>
+<div className='cover' style={{width: '100%', height: '100%', position: 'relative'}}>
+  <div >
 
     <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
 
-        <div style={{width: '53vw', textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 76, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Welcome To CropChain!</div>
-        <div style={{width:'53vw', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 26, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>A project using blockchain technology to trace the origin of agricultural products for businesses.</div>
-        <div data-property-1="Frame 15" style={{paddingLeft: 40, paddingRight: 40, paddingTop: 30, paddingBottom: 30, background: '#89B35C', borderRadius: 40, justifyContent: 'center', alignItems: 'center', gap: 24, display: 'inline-flex'}}>
-            <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Discover Now</div>
+        <div><h1>Welcome To CropChain!</h1></div>
+        <div><h3>A project using blockchain technology to trace the origin of agricultural products for businesses.</h3></div>
+        <div data-property-1="Frame 15">
+            <Button>Discover Now</Button>
         </div>
     </div>
     </div>
@@ -180,88 +180,54 @@ const Home = () => {
 
 
 
-      {/* Page 5 */}
-      {/* advantages of using CropChain, contains 2 example pics and 5 points */}
+{/* Page 5 */}
+<div style={{marginTop:'7%',height: '120%', position: 'relative', flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
+    <div style={{width: '100%', height:'80vh', left: 0, top: '8vh', position: 'relative', background: '#89B35C'}} />
+    <img alt="img" style={{width: '34vw', height: '46vh', left:'5vw', top: 0, position: 'absolute', borderRadius: 20}} src= {image7}/>
+    <img alt="img" style={{width: '34vw', height: '46vh', left:'5vw', top: '48vh', position: 'absolute', borderRadius: 20}} src={image2} />
+    <div style={{width: '48vw', left:'50vw', top: '13vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 40, display: 'inline-flex'}}>
+        <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 50, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Let CropChain Help</div>
+        <div style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
 
-      <div style={{marginTop:'7%',height: '120%', position: 'relative'}}>
-        <div style={{width: '100%', height:'80vh', left: 0, top: '8vh', position: 'relative', background: '#89B35C'}} />
-
-          {/* example images */}
-          <img alt="img" style={{width: '34vw', height: '46vh', left:'5vw', top: 0, position: 'absolute', borderRadius: 20}} src= {image7}/>
-          <img alt="img" style={{width: '34vw', height: '46vh', left:'5vw', top: '48vh', position: 'absolute', borderRadius: 20}} src={image2} />
-
-          {/* div contains title and bullet points */}
-          <div style={{width: '48vw', left:'50vw', top: '13vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 40, display: 'inline-flex'}}>
-            
-            {/* Title */}
-            <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 50, fontFamily: 'Covered By Your Grace', fontWeight: '400', wordWrap: 'break-word'}}>Let CropChain Help</div>
-
-            {/* a div container for 5 points     */}
-            <div style={{alignSelf: 'stretch', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 20, display: 'flex'}}>
-              
-              {/* 1st point */}
-              <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
                 <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-                  {/* Tick icon */}
-                  <img src = {tick_icon} alt="img" />   
+<img src = {tick_icon} alt="img" />
                 </div>
-                {/* description */}
+
                 <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Contribute to control agricultural product quality.</div>
-              </div>
-
-              {/* 2nd point */}
-              <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
-                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-                  {/* Tick icon */}
-                  <img src = {tick_icon} alt="img" />
-                </div>
-                {/* description */}
-                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Prevent the risk of fake and illegal agricultural products.</div>
-              </div>
-
-              {/* 3rd point */}
-              <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
-                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-                  {/* Tick icon */}
-                  <img src = {tick_icon} />
-                </div>
-                {/* description */}
-                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Build reputation for brands and businesses.</div>
-              </div>
-
-              {/* 4th point */}
-              <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
-                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-                  {/* Tick icon */}
-                  <img src = {tick_icon} alt="img" />
-                </div>
-                {/* description */}
-                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Give customers full access to where, when, and how their food was produced.</div>
-              </div>
-              
-              {/* 5th point */}
-              <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
-                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
-                  {/* Tick icon */}
-                  <img src = {tick_icon} alt="img" />
-                </div>
-                {/* description */}
-                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Build a transparent future for agriculture with secure, traceable data.</div>
-              </div>
-
             </div>
-          </div>
-
-          {/* Brocolli icon container */}
-          <div style={{width: 210, height: 210, left: '85vw', top: '80vh', position: 'absolute', transform: 'rotate(-5deg)', transformOrigin: 'top left'}}>
-              <img src ={brocoli} alt="img"/>
-          </div>
-      </div>
-
-      {/* Spacing */}
-      <div style={{height: '150px', width: '100%'}}></div> 
-
-    </body>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} alt="img" />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Prevent the risk of fake and illegal agricultural products.</div>
+            </div>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Build reputation for brands and businesses.</div>
+            </div>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} alt="img" />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400',wordWrap: 'break-word'}}>Give customers full access to where, when, and how their food was produced.</div>
+            </div>
+            <div style={{alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex'}}>
+                <div style={{width: 50, height: 50, position: 'relative', overflow: 'hidden'}}>
+<img src = {tick_icon} alt="img" />
+                </div>
+                <div style={{width: 630, justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 22, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Build a transparent future for agriculture with secure, traceable data.</div>
+            </div>
+        </div>
+    </div>
+    <div style={{width: 210, height: 210, left: '85vw', top: '80vh', position: 'absolute', transform: 'rotate(-5deg)', transformOrigin: 'top left'}}>
+        <img className="broccoli"src ={brocoli} alt="img"/>
+    </div>
+</div>
+<div style={{height: '150px', width: '100%'}}></div> 
+</body>
 
 
   );
