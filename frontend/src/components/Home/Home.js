@@ -32,8 +32,10 @@ const Home = () => {
 
       {/* Page 1 */}
 <section style={{width: '100%', height: '100vh'}}>
+  <div className="container">
 <div className='cover' style={{width: '100%', height: '100%', position: 'relative'}}>
   <div >
+    </div>
 
     <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
 

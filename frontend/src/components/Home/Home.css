@@ -1,4 +1,8 @@
 @import url('https://fonts.googleapis.com/css?family=Covered By Your Grace');
+  .container{
+    height: 100vh;
+    width:100%;
+  }
 
 .cover{
   background-image: url("../../images/homeimg1.png");
@@ -95,8 +99,7 @@ top: 12%;
   .textbox2 h3{
     font-size: 16px;
   }
-  .cover{
-    height: 50vh;
-    
+  .container{
+    height: 60vh;
   }
 }
