@@ -9,9 +9,11 @@ import { BrowserRouter } from "react-router-dom";
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-  <ThemeProvider theme={theme}>
+  <ThemeProvider theme={theme}>   
+    {/* for our customized styling */}
     <BrowserRouter>
-    <App/>
+    {/* Routing between pages */}
+      <App/>
     </BrowserRouter>
   </ThemeProvider>
 </React.StrictMode>

@@ -1,3 +1,7 @@
+
+// this component is used to display a different menu bar for smaller screen size,
+// when triggered by a hamburger menu icon will display navigation tab as a
+// slide-in menu drawer from the left side of the screen
 import React, { useState } from "react";
 import {
   Drawer,
@@ -8,20 +12,26 @@ import {
   ListItemText,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-const pages = ["Home", "About Us", "Trace Products", "Market"];
+
+const pages = ["Home", "About Us", "Trace Products", "Market"];   //array of availbable pages
 
 const DrawerComp = () => {
-  const [openDrawer, setOpenDrawer] = useState(false);
+
+  //state management, useState(true) -> open
+  //use setOpenDrawer method to chainge the value of openDrawer
+  const [openDrawer, setOpenDrawer] = useState(false);    
 
   return (
     <React.Fragment>
+
       <Drawer
-        anchor="left"
-        open={openDrawer}
-        onClose={() => setOpenDrawer(false)}
+        anchor="left"   //left side of screen
+        open={openDrawer}       //component is controlled by state, openDrawer === true -> open
+        onClose={() => setOpenDrawer(false)}      //close the drawer when clicked outside range
       >
         <List>
           {pages.map((page, index) => (
+            //render a clickable (listItemButton) for each page
             <ListItemButton key={index}>
               <ListItemIcon>
                 <ListItemText>{page}</ListItemText>
@@ -30,7 +40,9 @@ const DrawerComp = () => {
           ))}
         </List>
       </Drawer>
-      <IconButton
+
+      {/* hamburger menu button */}
+      <IconButton       // toggle the state of openDrawer when clicked
         sx={{ color: "#FEFAE0", marginLeft: "auto" }}
         onClick={() => setOpenDrawer(!openDrawer)}
       >

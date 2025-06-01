@@ -1,6 +1,11 @@
+
+// Generally styling theme that overwrites mui styling,
+//ensure consistent style between pages
+
 import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
+  //Color pallete
   palette: {
     primary: {
       main: "#89B35C",
@@ -16,6 +21,7 @@ const theme = createTheme({
       main: "#386641",
     },
   },
+  //text decoration/ types
   typography: {
     fontFamily: `'Gabarito', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
     h1: { fontSize: "3rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 48px
@@ -28,6 +34,7 @@ const theme = createTheme({
     body2: { fontSize: "0.875rem", fontWeight: 400 }, // 14px
     caption: { fontSize: "0.75rem", fontWeight: 300 }, // 12px
   },
+  //color overrides
   components: {
     MuiTypography: {
       styleOverrides: {
@@ -37,6 +44,7 @@ const theme = createTheme({
         h6: { color: "#89B35C" },
       },
     },
+    //paper overrides
     MuiPaper: {
       styleOverrides: {
         root: {
@@ -50,6 +58,7 @@ const theme = createTheme({
         },
       },
     },
+    //button style overrides
     MuiButton: {
       defaultProps: {
         disableElevation: true,
@@ -65,6 +74,7 @@ const theme = createTheme({
         },
       },
     },
+    //tabs and tab on navbar
     MuiTabs: {
       styleOverrides: {
         indicator: {

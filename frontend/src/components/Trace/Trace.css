@@ -1,29 +1,35 @@
-.button-trace{
+
+/* input box styling */
+input[type="text"] {
+    border-radius: 20px;
+    border: 1px solid rgba(64, 74, 69, 0.50);
+    background: rgba(255, 255, 255, 0.00);
+    display: flex;
+    width: 35vw;
+    height: 64px;
+    padding: 20px;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+/* button styling */
+.button-trace{  
     width:'30vw'
 }
-input[type="text"] {
-border-radius: 20px;
-border: 1px solid rgba(64, 74, 69, 0.50);
-background: rgba(255, 255, 255, 0.00);
-display: flex;
-width: 35vw;
-height: 64px;
-padding: 20px;
-align-items: center;
-gap: 20px;
-flex-shrink: 0;
-}
 
+/* title styling */
 .title{
-color: var(--Dark-Green, #386641);
-text-align: center;
-font-feature-settings: 'liga' off, 'clig' off;
-font-family: Gabarito;
-font-size: 48px;
-font-style: normal;
-font-weight: 700;
+    color: var(--Dark-Green, #386641);
+    text-align: center;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Gabarito;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
 }
 
+/* responsive design */
 @media screen and (max-width: 600px) {
     .button-trace {
         width: 80vw;
