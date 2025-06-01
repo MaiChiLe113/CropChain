@@ -1,5 +1,14 @@
 @import url('https://fonts.googleapis.com/css?family=Covered By Your Grace');
 
+.cover{
+  background-image: url("../../images/homeimg1.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  width: 100%;
+  height: auto;
+}
+
 .textbox2 h2{
 color: var(--Dark-Green, #386641);
 text-align: center;

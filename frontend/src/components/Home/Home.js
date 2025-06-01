@@ -33,14 +33,7 @@ const Home = () => {
       {/* Page 1 */}
 <section style={{width: '100%', height: '100vh'}}>
 <div style={{width: '100%', height: '100%', position: 'relative'}}>
-
-      <Grid container spacing={2} style={{background:'transparent', position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}>
-    <Grid item xs={12}>
-    <Item>
-    <img alt="img" src={background}/>
-    </Item>
-    </Grid>
-    </Grid>
+  <div className='cover'>
 
     <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
 
@@ -49,6 +42,7 @@ const Home = () => {
         <div data-property-1="Frame 15" style={{paddingLeft: 40, paddingRight: 40, paddingTop: 30, paddingBottom: 30, background: '#89B35C', borderRadius: 40, justifyContent: 'center', alignItems: 'center', gap: 24, display: 'inline-flex'}}>
             <div style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#FEFAE0', fontSize: 24, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>Discover Now</div>
         </div>
+    </div>
     </div>
 </div>
 </section>
