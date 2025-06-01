@@ -8,7 +8,13 @@
   width: 100%;
   height: auto;
 }
-
+h6{
+color: var(--Cream, #FEFAE0);
+font-family: Gabarito;
+font-size: 22px;
+font-style: normal;
+font-weight: 400;
+}
 .textbox2 h2{
 color: var(--Dark-Green, #386641);
 text-align: center;
@@ -27,5 +33,62 @@ font-size: 26px;
 font-style: normal;
 font-weight: 500;
 line-height:  111.111%;
+}
 
+h1{
+color: var(--Cream, #FEFAE0);
+font-family: "Covered By Your Grace";
+font-size: 96px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+h3{
+color: var(--Cream, #FEFAE0);
+font-family: "Gabarito";
+font-size: 26px;
+font-style: normal;
+font-weight: 400;
+}
+.textgroup{
+  display: flex;
+width: 40vw;
+flex-direction: column;
+align-items: center;
+gap: 40px;
+position: absolute;
+left: 50%;
+top: 12%;
+}
+.tick{
+  width: 50px;
+  height: 50px;
+}
+
+@media screen and (max-width: 850px){
+  h1{
+    font-size: 40px;
+  }
+  h3{
+    font-size: 12px;
+    font-weight: 200;
+  }
+  .img5{
+    display: none;
+  }
+  .textgroup{
+    left: 0;
+    width: 100%;
+  }
+  h6{
+    font-size: 22px;
+    font-weight: 200;
+  }
+  .broccoli{
+    display: none;
+  }
+  .tick{
+    width: 30px;
+    height: 30px;
+  }
 }
