@@ -6,17 +6,22 @@ import AddrIcon from '../icons/addr-icon';
 import FbIcon from '../icons/fb-icon';
 import TwtIcon from '../icons/twt-icon';
 import InsIcon from '../icons/Ins-icon';
-import logo from "../../images/Logo_2.png"; // t sửa chỗ này nhé
+import logo from "../../images/Logo_2.png"; 
 
 const Footer = () => {
-  const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'))
-  const iconStyle = {
+  const theme = useTheme();   
+
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm')) //not used yet but might use for mobile layout
+
+  //Style for social media icons
+  const iconStyle = { 
     width: 20,
     height: 20,
     flexShrink: 0,
     aspectRatio: '1 / 1',
   };
+
+  //style for external link to social media pages
   const linkStyle = {
     display: "flex",
     width: 40,
@@ -42,21 +47,19 @@ const Footer = () => {
         backgroundColor: '#404A45', // Black-Green
         py: 10,
         px: { xs: 4, md: 10 },
-        // padding: '90px 100px',
-        // flexDirection: 'column',
         alignItems: 'flex-start',
         display: 'flex',
         
-        // gap: '10px',
-        // flex:'1'
-
       }}
     >
+
+      {/* Declare grid using, change spacing for gaps between grids */}
       <Grid container spacing={10} alignItems="flex-start" justifyContent={'space-between'}>
 
         {/*  Logo and Motto */}
         <Grid item sm={12} md={4} lg={4} xl={4}>
         
+          {/* Box is the grid item containing both logo and motto */}
           <Box
             sx={{
               display: 'flex',
@@ -65,6 +68,8 @@ const Footer = () => {
               gap: '2',
             }}
           >
+
+            {/* Logo */}
             <Box
               src={logo}
               component="img"
@@ -76,6 +81,7 @@ const Footer = () => {
               }}
             />
 
+            {/* motto */}
             <Typography 
               variant='body1'
               sx={{
@@ -94,14 +100,13 @@ const Footer = () => {
         {/* Contact details + social media */}
         <Grid item sm={12} md={7} lg={7} xl={7}>
         
+          {/* This box is a grid item, containing 4 boxes: Phone, Email, Address, and Social Medias */}
           <Box
             className="frame9"
             sx={{
               display: 'flex',
               flexDirection: 'column',
               gap: '3',
-              // justifyContent: 'center',
-              // alignItems: 'flex-start',
             }}
           >
 
@@ -144,8 +149,10 @@ const Footer = () => {
               </Box>
             </Box>
 
-            {/* Social Medias */}
+            {/* Social Medias, this box contains 3 small boxes for each social media platform */}
             <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
+
+              {/* X or Twitter */}
               <Box
                 component="a"
                 href="https://x.com/"
@@ -156,6 +163,7 @@ const Footer = () => {
                 <TwtIcon sx={iconStyle} />
               </Box>
 
+              {/* facebook */}
               <Box
                 component="a"
                 href="https://facebook.com/"
@@ -166,6 +174,7 @@ const Footer = () => {
                 <FbIcon sx={iconStyle} />
               </Box>
 
+              {/* instagram */}
               <Box
                 component="a"
                 href="https://instagram.com/"
