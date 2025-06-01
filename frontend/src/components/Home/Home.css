@@ -1,4 +1,8 @@
 @import url('https://fonts.googleapis.com/css?family=Covered By Your Grace');
+  .container{
+    height: 100vh;
+    width:100%;
+  }
 
 .cover{
   background-image: url("../../images/homeimg1.png");
@@ -15,6 +19,7 @@ font-size: 22px;
 font-style: normal;
 font-weight: 400;
 }
+
 .textbox2 h2{
 color: var(--Dark-Green, #386641);
 text-align: center;
@@ -83,14 +88,20 @@ top: 12%;
     width: 100%;
   }
   h6{
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 200;
-  }
-  .broccoli{
-    display: none;
   }
   .tick{
     width: 30px;
     height: 30px;
+  }
+.textbox2 h2{
+    font-size: 40px;
+  }
+  .textbox2 h3{
+    font-size: 16px;
+  }
+  .container{
+    height: 60vh;
   }
 }
