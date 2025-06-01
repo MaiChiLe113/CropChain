@@ -36,7 +36,6 @@ export default function Header() {
         {isMatch ? (
 
           <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
-          <img src={logo} alt="CropChain logo" style={{ width: 80, height: 'auto', }} />
             <Button sx={{ width: "auto" }}>Sign In</Button>
             <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
             {/* rendering the drawer component */}
