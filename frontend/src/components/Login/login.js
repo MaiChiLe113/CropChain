@@ -25,14 +25,14 @@ export default function Login({ onLogin }) {
   };
 
   return (
-    <box className="login">
-      <box
+    <Box className="login">
+      <Box
         className="rightbox"
         sx={{ position: "relative", overflow: "hidden" }}
       >
-        <box className="greenbox">
+        <Box className="greenbox">
           <div className="chains">
-            <box
+            <Box
               className="group"
               sx={{
                 position: "relative",
@@ -52,7 +52,7 @@ export default function Login({ onLogin }) {
               <ChainIcon
                 style={{ position: "absolute", top: "20%", left: 0 }}
               />
-            </box>
+            </Box>
           </div>
           <div className="basket">
             <BasketIcon style={{ top: "50%", left: "50%" }} />
@@ -65,10 +65,10 @@ export default function Login({ onLogin }) {
           >
             Welcome <br></br> back!
           </Typography>
-        </box>
-      </box>
+        </Box>
+      </Box>
 
-      <box className="formcontainer">
+      <Box className="formcontainer">
         <Box className="form">
           <form onSubmit={handleSubmit}>
             <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
@@ -120,7 +120,7 @@ export default function Login({ onLogin }) {
             </Button>
           </form>
         </Box>
-      </box>
-    </box>
+      </Box>
+    </Box>
   );
 }

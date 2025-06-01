@@ -1,4 +1,3 @@
-
 // Generally styling theme that overwrites mui styling,
 //ensure consistent style between pages
 
@@ -24,9 +23,21 @@ const theme = createTheme({
   //text decoration/ types
   typography: {
     fontFamily: `'Gabarito', 'Roboto', 'Helvetica', 'Arial', sans-serif`,
-    h1: { fontSize: "3rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 48px
-    h2: { fontSize: "2.25rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 36px
-    h3: { fontSize: "1.75rem", fontWeight: 400, fontFamily: 'Covered By Your Grace'}, // 28px
+    h1: {
+      fontSize: "3rem",
+      fontWeight: 400,
+      fontFamily: "Covered By Your Grace",
+    }, // 48px
+    h2: {
+      fontSize: "2.25rem",
+      fontWeight: 400,
+      fontFamily: "Covered By Your Grace",
+    }, // 36px
+    h3: {
+      fontSize: "1.75rem",
+      fontWeight: 400,
+      fontFamily: "Covered By Your Grace",
+    }, // 28px
     h4: { fontSize: "1.25rem", fontWeight: 500 }, // 20px
     h5: { fontSize: "1rem", fontWeight: 400 }, // 16px
     h6: { fontSize: "0.75rem", fontWeight: 300 }, // 12px
@@ -85,7 +96,45 @@ const theme = createTheme({
     MuiTab: {
       styleOverrides: {
         root: {
-          color: "#FEFAE0", 
+          color: "#FEFAE0",
+        },
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: 5,
+          textTransform: "none",
+          textAlign: "center",
+          padding: "6px 16px",
+
+          "&.Mui-selected": {
+            backgroundColor: "#386641",
+            color: "#FEFAE0",
+          },
+          "&.Mui-selected:hover": {
+            backgroundColor: "#35543c",
+          },
+        },
+      },
+    },
+    MuiSelect: {
+      styleOverrides: {
+        root: {
+          borderRadius: 15,
+        },
+      },
+    },
+    MuiTextField: {
+      defaultProps: {
+        fullWidth: true,
+        size: "medium",
+      },
+      styleOverrides: {
+        root: {
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "15px",
+          },
         },
       },
     },

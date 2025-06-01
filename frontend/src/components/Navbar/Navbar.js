@@ -1,11 +1,11 @@
 import React from "react";
-import theme from "../../theme.js";     //custom MUI theme
+import theme from "../../theme.js"; //custom MUI theme
 import Box from "@mui/material/Box";
-import DrawerComp from "./Drawer";      //responsive drawe component
+import DrawerComp from "./Drawer"; //responsive drawe component
 import { NavLink, Routes, Route } from "react-router-dom";
 import Login from "../Login/login";
 
-import logo from "../../images/Logo_1.png";   //web logo
+import logo from "../../images/Logo_1.png"; //web logo
 import {
   AppBar,
   Button,
@@ -13,46 +13,62 @@ import {
   Tabs,
   Toolbar,
   useMediaQuery,
-  Typography
+  Typography,
 } from "@mui/material";
 
 export default function Header({ user }) {
-
   //custom syling for active tab, from NavLink
-  const LinkStyles = ({isActive}) => {
+  const LinkStyles = ({ isActive }) => {
     return {
-    background: isActive ? '#89B35C' : 'transparent',
-    borderRadius: 5,
-    }
-  }
+      background: isActive ? "#89B35C" : "transparent",
+      borderRadius: 5,
+    };
+  };
 
   //bool value fo isMatch, depending on screen width
   const isMatch = useMediaQuery(theme.breakpoints.down("md"));
 
   return (
     //container for the whole navigation bar
-    <AppBar position="static" color="info" sx={{ borderRadius: 0, width: '100vw' }}>    
+    <AppBar
+      position="static"
+      color="info"
+      sx={{ borderRadius: 0, width: "100vw" }}
+    >
       <Toolbar>
-
+        <img
+          src={logo}
+          alt="CropChain logo"
+          style={{ width: 150, height: "auto" }}
+        />
         {isMatch ? (
-
           <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
-          <img src={logo} alt="CropChain logo" style={{ width: 80, height: 'auto', }} />
             {user ? (
-              <Button sx={{ ":hover": {textDecoration: "underline"}, width: "auto" }} variant="text">{user}</Button>
+              <Button
+                sx={{
+                  ":hover": { textDecoration: "underline" },
+                  width: "auto",
+                }}
+                variant="text"
+              >
+                {user}
+              </Button>
             ) : (
               <>
                 <Button sx={{ width: "auto" }}>Sign In</Button>
-                <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
+                <Button sx={{ width: "auto" }} color="secondary">
+                  Sign Up
+                </Button>
               </>
             )}
             {/* rendering the drawer component */}
-            <DrawerComp />  
+            <DrawerComp />
           </Box>
-        ) : (             //isMatch === false -> render computer layout
+        ) : (
+          //isMatch === false -> render computer layout
           <>
-                  <img src={logo} alt="CropChain logo" style={{ width: 150 }} />
-<Tabs>
+            <Box sx={{ ml: 4 }}>
+              <Tabs>
                 <NavLink to="/" style={LinkStyles}>
                   <Tab label="Home" value="1" />
                 </NavLink>
@@ -65,20 +81,34 @@ export default function Header({ user }) {
                 <NavLink to="/market" style={LinkStyles}>
                   <Tab label="Market" value="4" />
                 </NavLink>
-            </Tabs>
+              </Tabs>
+            </Box>
 
             {/* Box container for Sign In, Sign Up buttons */}
             <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
               {user ? (
-                <Button sx={{ ":hover": {textDecoration: "underline"}, width: "auto" }} variant="text">{user}</Button>
+                <Button
+                  sx={{
+                    ":hover": { textDecoration: "underline" },
+                    width: "auto",
+                  }}
+                  variant="text"
+                >
+                  {user}
+                </Button>
               ) : (
                 <>
                   <Button sx={{ width: "auto" }}>
-                    <NavLink to="/login" style={{ textDecoration: 'none', color: '#FEFAE0' }}>
+                    <NavLink
+                      to="/login"
+                      style={{ textDecoration: "none", color: "#FEFAE0" }}
+                    >
                       Sign In
                     </NavLink>
                   </Button>
-                  <Button sx={{ width: "auto" }} color="secondary">Sign Up</Button>
+                  <Button sx={{ width: "auto" }} color="secondary">
+                    Sign Up
+                  </Button>
                 </>
               )}
             </Box>
@@ -89,7 +119,8 @@ export default function Header({ user }) {
   );
 }
 
-{/* <ul>
+{
+  /* <ul>
   <li>
     <NavLink to="/" style={LinkStyles}>Home</NavLink>
   </li>
@@ -102,4 +133,5 @@ export default function Header({ user }) {
   <li>
     <NavLink to="/" style={LinkStyles}>Home</NavLink>
   </li>                                        
-</ul> */}
+</ul> */
+}

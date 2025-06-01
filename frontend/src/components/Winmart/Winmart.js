@@ -1,0 +1,58 @@
+import React, { useState } from "react";
+import Box from "@mui/material/Box";
+import ProductsData from "./ProductsData";
+import Filter from "./Filter";
+import Brand from "./Brand";
+import CardGrid from "./ProductRow";
+import Button from "@mui/material/Button";
+import { Grid } from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
+import InputAdornment from "@mui/material/InputAdornment";
+import TextField from "@mui/material/TextField";
+import BrandData from "./BrandData";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+
+
+const Img = styled("img")({
+  width: "auto",
+  height: 80,
+  objectFit: "cover",
+  margin: "left",
+  marginRight: 10,
+});
+
+export default function Winmart({id = 1}) {
+  const brand = BrandData.find((b) => b.id === id);
+  const [selection, setSelection] = useState("all");
+  const filteredData =
+    selection === "all"
+      ? ProductsData.filter((item) => item.id >= 0 && item.id <= 10)
+      : ProductsData.filter((item) => item.type === selection && item.id >= 0 && item.id <= 10);
+  return (
+    <Box sx={{ padding: 2 }}>
+      <Box sx={{ display: "flex", alignItems: "Center", gap: 2, padding: 2 }}>
+        <Img src={brand.image} />
+        <Typography variant="h4" fontSize={40}>
+          {brand.name}
+        </Typography>
+      </Box>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          width: "auto",
+          marginBottom: 2,
+          gap: 2,
+        }}
+      >
+        <Box sx={{ flexGrow: 1 }}>
+          <TextField placeholder="Search for products, shops" />
+        </Box>
+        <Filter selection={selection} setSelection={setSelection} />
+      </Box>
+      <CardGrid data={filteredData} />
+    </Box>
+  );
+}
