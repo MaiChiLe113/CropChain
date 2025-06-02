@@ -8,14 +8,16 @@ import {
   Typography,
   TextField,
   Radio,
+  ButtonBase,
+  useTheme,
 } from '@mui/material';
 import { useNavigate } from "react-router-dom";
-
 
 const steps = ['Select Role', 'Account Info', 'Personal Info', 'Confirm'];
 
 function Signup() {
   const navigate = useNavigate();
+  const theme = useTheme();
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
     role: '',
@@ -25,17 +27,21 @@ function Signup() {
     age: '',
   });
 
+  const [pendingRole, setPendingRole] = useState('');
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const selectRole = (role) => {
-    setFormData((prev) => ({ ...prev, role }));
-    handleNext();
-  };
-
   const handleNext = () => {
+    if (step === 0) {
+      if (!pendingRole) {
+        alert("Please select a role");
+        return;
+      }
+      setFormData((prev) => ({ ...prev, role: pendingRole }));
+    }
     setStep((prev) => prev + 1);
   };
 
@@ -47,6 +53,11 @@ function Signup() {
     console.log('Submitted:', formData);
   };
 
+  const roles = [
+    { label: 'I am a Customer', value: 'customer' },
+    { label: 'I work for the Company', value: 'employee' },
+  ];
+
   const renderStepContent = (stepIndex) => {
     switch (stepIndex) {
       case 0:
@@ -55,15 +66,52 @@ function Signup() {
             <Typography variant="h6" gutterBottom>
               Step 1: Select Role
             </Typography>
+
             <Box display="flex" flexDirection="column" gap={2}>
-              <Button variant="contained" color="primary" onClick={() => selectRole('customer')}>
-                I am a Customer
-              </Button>
-              <Button variant="contained" color="secondary" onClick={() => selectRole('employee')}>
-                I work for the Company
-              </Button>
+              {roles.map((role) => {
+                const selected = pendingRole === role.value;
+                return (
+                  <Box
+                    key={role.value}
+                    onClick={() => setPendingRole(role.value)}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                      backgroundColor: selected
+                        ? theme.palette.primary.main
+                        : theme.palette.grey[0],
+                      borderRadius: 15,
+                      padding: 2,
+                      cursor: "pointer",
+                      border: selected
+                        ? `2px solid ${theme.palette.primary.main}`
+                        : `2px solid ${theme.palette.grey[400]}`,
+                      transition: "background-color 0.3s, border 0.3s",
+                    }}
+                  >
+                    <Radio
+                      checked={selected}
+                      value={role.value}
+                      onChange={() => setPendingRole(role.value)}
+                      sx={{
+                        color: theme.palette.info,
+                        '&.Mui-checked': {
+                          color: theme.palette.secondary.main}
+                      }}
+                    />
+                    <Typography 
+                      variant="h5"
+                      sx={{
+                        color: selected ? theme.palette.secondary.main : theme.palette.info
+                      }}
+                    >{role.label}</Typography>
+                  </Box>
+                );
+              })}
             </Box>
           </>
+
         );
       case 1:
         return (
@@ -133,14 +181,12 @@ function Signup() {
   };
 
   return (
-    <Box sx={{ width: '100%', maxWidth: 500, mx: 'auto', p: 3 }}>
-
+    <Box sx={{ width: '100%', maxWidth: 500, mx: 'auto', p: 3, alignContent:'center', marginTop:'5%' }}>
       <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)}>
-                      
         &lt; Back
       </Button>
 
-      <Typography variant="h4" fontSize={50} sx={{margin: '20px'}}>Sign Up</Typography>
+      <Typography variant="h4" fontSize={50} sx={{ margin: '20px' }}>Sign Up</Typography>
 
       <Stepper activeStep={step} alternativeLabel>
         {steps.map((label) => (
@@ -162,8 +208,14 @@ function Signup() {
           Back to previous step
         </Button>
         <Box sx={{ flex: '1 1 auto' }} />
-        {step < steps.length - 1 && step !== 0 && (
-          <Button onClick={handleNext}>Next</Button>    
+        {step < steps.length - 1 && (
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleNext}
+          >
+            Next
+          </Button>
         )}
         {step === steps.length - 1 && (
           <Button variant="contained" color="primary" onClick={handleSubmit}>
