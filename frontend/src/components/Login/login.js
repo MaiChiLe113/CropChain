@@ -30,7 +30,7 @@ export default function Login({ onLogin }) {
     <Box className="login">
       <Box
         className="rightbox"
-        sx={{ position: "relative", overflow: "hidden" }}
+        sx={{  overflow: "hidden" }}
       >
         <Box className="greenbox">
           <div className="chains">
