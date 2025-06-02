@@ -1,6 +1,7 @@
 import "./App.css";
 import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/footer/footer";
@@ -10,16 +11,19 @@ import About from "./components/About/About";
 import Trace from "./components/Trace/Trace";
 import Market from "./components/Market/Market";
 
+
 function App() {
   const [user, setUser] = useState(null);
 
   const handleLogin = (email) => {
     setUser(email);
   };
+  const location = useLocation();
+  const hideNavAndFooter = location.pathname === '/login' || location.pathname === '/signup';
 
   return (
     <>
-      <Navbar user={user} />
+    {!hideNavAndFooter && <Navbar user={user}/>}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/About" element={<About />} />
@@ -27,7 +31,7 @@ function App() {
         <Route path="/Market" element={<Market />} />
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
       </Routes>
-      <Footer />
+      {!hideNavAndFooter && <Footer />}
     </>
   );
 }
