@@ -27,10 +27,24 @@ textAlign: 'center',
 );
 return(
   <>
-
         <body style={{overflowX: 'hidden'}}>
+        {/* Page 1 */}
+        <section style={{width: '100%', height: '100vh'}}>
+        <div className="container">
+        <div className='cover' style={{width: '100%', height: '100%', position: 'relative'}}>
+        <div >
+            </div>
 
-      {/* Page 1 */}
+            <div style={{width: '53vw', left:'10vw', top:'15vh', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex'}}>
+
+                <div><h1>About Us!</h1></div>
+                <div><h3>See our Staff and Stuff!!</h3></div>
+            </div>
+            </div>
+        </div>
+        </section>
+
+      {/* Page 2 */}
 
 
     <div className="title" style={{fontFamily: "Covered By Your Grace"}}>Meet our Developers</div>
