@@ -107,7 +107,12 @@ export default function Header({ user }) {
                     </NavLink>
                   </Button>
                   <Button sx={{ width: "auto" }} color="secondary">
-                    Sign Up
+                    <NavLink
+                      to="/signup"
+                      style={{ textDecoration: "none", color: "#89B35C" }}
+                    >
+                      Sign Up
+                    </NavLink>
                   </Button>
                 </>
               )}
