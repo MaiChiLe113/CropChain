@@ -1,4 +1,3 @@
-
 // this component is used to display a different menu bar for smaller screen size,
 // when triggered by a hamburger menu icon will display navigation tab as a
 // slide-in menu drawer from the left side of the screen
@@ -8,12 +7,17 @@ import {
   IconButton,
   List,
   ListItemButton,
-  ListItemIcon,
   ListItemText,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+import { NavLink } from "react-router-dom"; // <-- Add this import
 
-const pages = ["Home", "About Us", "Trace Products", "Market"];   //array of availbable pages
+const pages = [
+  { label: "Home", path: "/" },
+  { label: "About Us", path: "/about" },
+  { label: "Trace Products", path: "/trace" },
+  { label: "Market", path: "/market" },
+];   //array of availbable pages
 
 const DrawerComp = () => {
 
@@ -31,11 +35,14 @@ const DrawerComp = () => {
       >
         <List>
           {pages.map((page, index) => (
-            //render a clickable (listItemButton) for each page
-            <ListItemButton key={index}>
-              <ListItemIcon>
-                <ListItemText>{page}</ListItemText>
-              </ListItemIcon>
+            // render a clickable (listItemButton) for each page
+            <ListItemButton
+              key={index}
+              component={NavLink}
+              to={page.path}
+              onClick={() => setOpenDrawer(false)}
+            >
+              <ListItemText primary={page.label} />
             </ListItemButton>
           ))}
         </List>

@@ -1,9 +1,8 @@
 import React from "react";
 import theme from "../../theme.js"; //custom MUI theme
 import Box from "@mui/material/Box";
-import DrawerComp from "./Drawer"; //responsive drawe component
+import DrawerComp from "./Drawer"; // responsive drawer component
 import { NavLink, Routes, Route } from "react-router-dom";
-import Login from "../Login/login";
 
 import logo from "../../images/Logo_1.png"; //web logo
 import {
@@ -56,23 +55,35 @@ export default function Header({ user, onLogout }) {
                 </Button>
                 <Button
                   sx={{ width: "auto" }}
-                  color="primary" 
-                  variant="outlined"
+                  color="secondary"
+                  variant="contained"
                   onClick={onLogout}
                 >
                   Log Out
                 </Button>
+                {/* Render DrawerComp only when logged in */}
+                <DrawerComp />
               </>
             ) : (
               <>
-                <Button sx={{ width: "auto" }}>Sign In</Button>
-                <Button sx={{ width: "auto" }} color="secondary">
+                <Button
+                  sx={{ width: "auto", color: "#FEFAE0" }}
+                  component={NavLink}
+                  to="/login"
+                >
+                  Sign In
+                </Button>
+                <Button
+                  sx={{ width: "auto", color: "#89B35C" }}
+                  color="secondary"
+                  component={NavLink}
+                  to="/signup"
+                >
                   Sign Up
                 </Button>
+                {/* DrawerComp is not rendered when logged out */}
               </>
             )}
-            {/* rendering the drawer component */}
-            <DrawerComp />
           </Box>
         ) : (
           //isMatch === false -> render computer layout
@@ -109,8 +120,8 @@ export default function Header({ user, onLogout }) {
                   </Button>
                   <Button
                     sx={{ width: "auto" }}
-                    color="secondary" 
-                    variant="contained" 
+                    color="secondary"
+                    variant="contained"
                     onClick={onLogout}
                   >
                     Log Out
@@ -118,21 +129,20 @@ export default function Header({ user, onLogout }) {
                 </>
               ) : (
                 <>
-                  <Button sx={{ width: "auto" }}>
-                    <NavLink
-                      to="/login"
-                      style={{ textDecoration: "none", color: "#FEFAE0" }}
-                    >
-                      Sign In
-                    </NavLink>
+                  <Button
+                    sx={{ width: "auto", color: "#FEFAE0" }}
+                    component={NavLink}
+                    to="/login"
+                  >
+                    Sign In
                   </Button>
-                  <Button sx={{ width: "auto" }} color="secondary">
-                    <NavLink
-                      to="/signup"
-                      style={{ textDecoration: "none", color: "#89B35C" }}
-                    >
-                      Sign Up
-                    </NavLink>
+                  <Button
+                    sx={{ width: "auto", color: "#89B35C" }}
+                    color="secondary"
+                    component={NavLink}
+                    to="/signup"
+                  >
+                    Sign Up
                   </Button>
                 </>
               )}
