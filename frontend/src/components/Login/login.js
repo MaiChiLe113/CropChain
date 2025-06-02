@@ -72,7 +72,7 @@ export default function Login({ onLogin }) {
         <Box className="form">
           <form onSubmit={handleSubmit}>
             <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
-              <Button variant="text" sx={{ width: "auto" }}>
+              <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)}>
                 {" "}
                 &lt; Back
               </Button>
