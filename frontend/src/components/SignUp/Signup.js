@@ -7,11 +7,15 @@ import {
   Button,
   Typography,
   TextField,
+  Radio,
 } from '@mui/material';
+import { useNavigate } from "react-router-dom";
+
 
 const steps = ['Select Role', 'Account Info', 'Personal Info', 'Confirm'];
 
 function Signup() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
     role: '',
@@ -55,7 +59,7 @@ function Signup() {
               <Button variant="contained" color="primary" onClick={() => selectRole('customer')}>
                 I am a Customer
               </Button>
-              <Button variant="contained" color="success" onClick={() => selectRole('employee')}>
+              <Button variant="contained" color="secondary" onClick={() => selectRole('employee')}>
                 I work for the Company
               </Button>
             </Box>
@@ -130,6 +134,14 @@ function Signup() {
 
   return (
     <Box sx={{ width: '100%', maxWidth: 500, mx: 'auto', p: 3 }}>
+
+      <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)}>
+                      
+        &lt; Back
+      </Button>
+
+      <Typography variant="h4" fontSize={50} sx={{margin: '20px'}}>Sign Up</Typography>
+
       <Stepper activeStep={step} alternativeLabel>
         {steps.map((label) => (
           <Step key={label}>
@@ -147,7 +159,7 @@ function Signup() {
           onClick={handleBack}
           sx={{ mr: 1 }}
         >
-          Back
+          Back to previous step
         </Button>
         <Box sx={{ flex: '1 1 auto' }} />
         {step < steps.length - 1 && step !== 0 && (
