@@ -31,6 +31,8 @@ export default function Market() {
           />
         </Box>
         <Button
+          component={Link}
+          to="/wallet"
           sx={{
             width: "auto",
             height: 56,
@@ -38,7 +40,7 @@ export default function Market() {
             boxShadow: "0 10px 20px rgba(22, 27, 23, 0.25)",
           }}
         >
-          + Connect Wallet
+         + Connect Wallet
         </Button>
       </Box>
     
