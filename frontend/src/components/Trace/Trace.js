@@ -17,7 +17,7 @@ export default function Trace() {
 return (
 <Box>
 {/* main page */}
-<div style={{width: '100%', height: '100%', position: 'relative',display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', minHeight: '70vh',overflowX: 'hidden' }}>
+<div style={{width: '100%', height: '100%', position: 'relative',display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', minHeight: '100vh',overflowX: 'hidden' }}>
     {/* page elements container */}
     <div style={{top: 32, position: 'absolute', background: 'transparent', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', gap: 80, display: 'flex'}}>
         {/* Page title */}
@@ -37,7 +37,12 @@ return (
                 </div>
             </Box>
             {/* submit button */}
+
             <Button className="button-trace">Trace</Button>
+                <p style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#878680', fontSize: 14, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>or</p>
+            <Button className="button-trace">Upload Product Status</Button>
+
+            
         </div>
     </div>
 </div>

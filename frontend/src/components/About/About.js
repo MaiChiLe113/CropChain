@@ -31,7 +31,7 @@ return(
         {/* Page 1 */}
         <section style={{width: '100%', height: '100vh'}}>
         <div className="container">
-        <div className='cover' style={{width: '100%', height: '100%', position: 'relative'}}>
+        <div className='cover1' style={{width: '100%', height: '100%', position: 'relative'}}>
         <div >
             </div>
 
