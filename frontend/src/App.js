@@ -10,6 +10,7 @@ import Home from "./components/Home/Home";
 import About from "./components/About/About";
 import Trace from "./components/Trace/Trace";
 import Market from "./components/Market/Market";
+import Signup from "./components/SignUp/Signup";
 
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
         <Route path="/Trace" element={<Trace />} />
         <Route path="/Market" element={<Market />} />
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
+        <Route path="/signup" element={<Signup />} />
       </Routes>
       {!hideNavAndFooter && <Footer />}
     </>
