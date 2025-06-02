@@ -1,6 +1,6 @@
 import { Typography } from "@mui/material";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <-- Add this import
+import { useNavigate } from "react-router-dom";
 import ChainIcon from "../icons/chain-icon";
 import "./login.css";
 import BasketIcon from "../icons/basket-icon";
@@ -8,14 +8,12 @@ import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
-
-
 const label = { inputProps: { "aria-label": "Checkbox demo" } };
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
-  const navigate = useNavigate(); // <-- Add this line
+  const navigate = useNavigate(); 
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -23,18 +21,18 @@ export default function Login({ onLogin }) {
     if (onLogin) {
       onLogin(email);
     }
-    navigate("/"); // <-- Redirect to home after login
+    navigate("/"); 
   };
 
   return (
-    <Box className="login">
-      <Box
+    <box className="login">
+      <box
         className="rightbox"
-        sx={{  overflow: "hidden" }}
+        sx={{ position: "relative", overflow: "hidden" }}
       >
-        <Box className="greenbox">
+        <box className="greenbox">
           <div className="chains">
-            <Box
+            <box
               className="group"
               sx={{
                 position: "relative",
@@ -54,7 +52,7 @@ export default function Login({ onLogin }) {
               <ChainIcon
                 style={{ position: "absolute", top: "20%", left: 0 }}
               />
-            </Box>
+            </box>
           </div>
           <div className="basket">
             <BasketIcon style={{ top: "50%", left: "50%" }} />
@@ -67,10 +65,10 @@ export default function Login({ onLogin }) {
           >
             Welcome <br></br> back!
           </Typography>
-        </Box>
-      </Box>
+        </box>
+      </box>
 
-      <Box className="formcontainer">
+      <box className="formcontainer">
         <Box className="form">
           <form onSubmit={handleSubmit}>
             <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
@@ -122,7 +120,7 @@ export default function Login({ onLogin }) {
             </Button>
           </form>
         </Box>
-      </Box>
-    </Box>
+      </box>
+    </box>
   );
 }

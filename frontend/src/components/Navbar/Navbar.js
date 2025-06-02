@@ -16,7 +16,7 @@ import {
   Typography,
 } from "@mui/material";
 
-export default function Header({ user }) {
+export default function Header({ user, onLogout }) {
   //custom syling for active tab, from NavLink
   const LinkStyles = ({ isActive }) => {
     return {
@@ -44,15 +44,25 @@ export default function Header({ user }) {
         {isMatch ? (
           <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
             {user ? (
-              <Button
-                sx={{
-                  ":hover": { textDecoration: "underline" },
-                  width: "auto",
-                }}
-                variant="text"
-              >
-                {user}
-              </Button>
+              <>
+                <Button
+                  sx={{
+                    ":hover": { textDecoration: "underline" },
+                    width: "auto",
+                  }}
+                  variant="text"
+                >
+                  {user}
+                </Button>
+                <Button
+                  sx={{ width: "auto" }}
+                  color="primary" 
+                  variant="outlined"
+                  onClick={onLogout}
+                >
+                  Log Out
+                </Button>
+              </>
             ) : (
               <>
                 <Button sx={{ width: "auto" }}>Sign In</Button>
@@ -87,15 +97,25 @@ export default function Header({ user }) {
             {/* Box container for Sign In, Sign Up buttons */}
             <Box sx={{ display: "flex", ml: "auto", gap: 1 }}>
               {user ? (
-                <Button
-                  sx={{
-                    ":hover": { textDecoration: "underline" },
-                    width: "auto",
-                  }}
-                  variant="text"
-                >
-                  {user}
-                </Button>
+                <>
+                  <Button
+                    sx={{
+                      ":hover": { textDecoration: "underline" },
+                      width: "auto",
+                    }}
+                    variant="text"
+                  >
+                    {user}
+                  </Button>
+                  <Button
+                    sx={{ width: "auto" }}
+                    color="secondary" 
+                    variant="contained" 
+                    onClick={onLogout}
+                  >
+                    Log Out
+                  </Button>
+                </>
               ) : (
                 <>
                   <Button sx={{ width: "auto" }}>
