@@ -19,12 +19,16 @@ function App() {
   const handleLogin = (email) => {
     setUser(email);
   };
+  const handleLogout = () => {
+    setUser(null); // or remove token, clear session, etc.
+  };
+
   const location = useLocation();
   const hideNavAndFooter = location.pathname === '/login' || location.pathname === '/signup';
 
   return (
     <>
-    {!hideNavAndFooter && <Navbar user={user}/>}
+    {!hideNavAndFooter && <Navbar user={user} onLogout={handleLogout}/>}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/About" element={<About />} />
