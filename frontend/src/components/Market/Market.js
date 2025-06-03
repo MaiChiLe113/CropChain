@@ -9,10 +9,17 @@ import BrandCard from "../Brand Card/BrandCard";
 import CardGrid from "../ProductLayout/ProductRow.js";
 import BrandData from "../../Data/BrandData.js";
 import TextField from "@mui/material/TextField";
-
-
+import React, { useState } from "react"; // <-- Add this
 
 export default function Market() {
+  const [search, setSearch] = useState(""); // <-- Add this
+
+  // Filter products by title
+  const filteredProducts = ProductsData.filter(
+    (item) =>
+      (item.title?.toLowerCase() || "").includes(search.toLowerCase())
+  );
+
   return (
     <Box sx={{ padding: 2 }}>
       <Box
@@ -28,6 +35,8 @@ export default function Market() {
         <Box sx={{ flexGrow: 1 }}>
           <TextField
             placeholder="Search for products, shops"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
         </Box>
         <Button
@@ -45,9 +54,9 @@ export default function Market() {
       </Box>
     
       <BrandCard data={BrandData} start={0} end={1} />
-      <CardGrid data={ProductsData} start={0} end={6} />
+      <CardGrid data={filteredProducts} start={0} end={6} />
       <BrandCard data={BrandData} start={1} end={2} />
-      <CardGrid data={ProductsData} start={10} end={16} />
+      <CardGrid data={filteredProducts} start={10} end={16} />
     </Box>
   );
 }

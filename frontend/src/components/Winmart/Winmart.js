@@ -12,7 +12,6 @@ import BrandData from "../../Data/BrandData";
 import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 
-
 const Img = styled("img")({
   width: "auto",
   height: 80,
@@ -24,10 +23,19 @@ const Img = styled("img")({
 export default function Winmart({id = 1}) {
   const brand = BrandData.find((b) => b.id === id);
   const [selection, setSelection] = useState("all");
-  const filteredData =
-    selection === "all"
-      ? ProductsData.filter((item) => item.id >= 0 && item.id <= 10)
-      : ProductsData.filter((item) => item.type === selection && item.id >= 0 && item.id <= 10);
+  const [search, setSearch] = useState(""); 
+
+  const filteredData = ProductsData.filter((item) => {
+    const matchesSelection =
+      selection === "all"
+        ? item.id >= 0 && item.id <= 10
+        : item.type === selection && item.id >= 0 && item.id <= 10;
+    const matchesSearch =
+      (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
+      (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
+    return matchesSelection && (search === "" || matchesSearch);
+  });
+
   return (
     <Box sx={{ padding: 2 }}>
       <Box sx={{ display: "flex", alignItems: "Center", gap: 2, padding: 2 }}>
@@ -47,7 +55,11 @@ export default function Winmart({id = 1}) {
         }}
       >
         <Box sx={{ flexGrow: 1 }}>
-          <TextField placeholder="Search for products, shops" />
+          <TextField
+            placeholder="Search for products, shops"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </Box>
         <Filter selection={selection} setSelection={setSelection} />
       </Box>
