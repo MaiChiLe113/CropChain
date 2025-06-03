@@ -3,6 +3,7 @@ import * as React from "react";
 import { styled } from "@mui/material/styles";
 import ReactDOM from 'react-dom/client';
 import { Button, Grid, TextField } from "@mui/material";
+import { Link } from "react-router-dom";
 
 import "./Trace.css";
 
@@ -38,7 +39,9 @@ return (
             </Box>
             {/* submit button */}
 
-            <Button className="button-trace">Trace</Button>
+            <Button className="button-trace"
+            component={Link}
+             to="/supply">Trace</Button>
                 <p style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#878680', fontSize: 14, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>or</p>
             <Button className="button-trace">Upload Product Status</Button>
 
