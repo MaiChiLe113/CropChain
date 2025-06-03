@@ -5,8 +5,8 @@ import {
   
 } from "@mui/material";
 import ProductsData from "../../Data/ProductData.js";
-import BrandCard from "../Brand Card/BrandCard";
-import CardGrid from "../ProductLayout/ProductRow.js";
+import BrandCard from "./Brand Card/BrandCard.js";
+import CardGrid from "./ProductLayout/ProductRow.js";
 import BrandData from "../../Data/BrandData.js";
 import TextField from "@mui/material/TextField";
 import React, { useState } from "react"; // <-- Add this

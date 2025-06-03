@@ -12,7 +12,7 @@ import Trace from "./components/Trace/Trace";
 import Market from "./components/Market/Market";
 import Signup from "./components/SignUp/Signup";
 import Wallet from "./components/Wallet/Wallet";
-import Winmart from "./components/Winmart/Winmart";
+import Winmart from "./components/Market/Winmart/Winmart";
 import SupplyChainFlow from './components/Trace/SupplyChainFlow';
 
 function App() {

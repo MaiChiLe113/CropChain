@@ -1,9 +1,9 @@
 import { Typography } from "@mui/material";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ChainIcon from "../icons/chain-icon";
+import ChainIcon from "../../images/icons/chain-icon";
 import "./login.css";
-import BasketIcon from "../icons/basket-icon";
+import BasketIcon from "../../images/icons/basket-icon";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";

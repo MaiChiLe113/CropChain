@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
-import theme from "../../theme.js";
+import theme from "../../../theme.js";
 import { Link } from "react-router-dom";
 
 const Img = styled("img")({

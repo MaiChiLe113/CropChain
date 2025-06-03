@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Box from "@mui/material/Box";
-import ProductsData from "../../Data/ProductData";
+import ProductsData from "../../../Data/ProductData";
 import Filter from "../Filter/Filter";
 import CardGrid from "../ProductLayout/ProductRow";
 import Button from "@mui/material/Button";
@@ -8,7 +8,7 @@ import { Grid } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
-import BrandData from "../../Data/BrandData";
+import BrandData from "../../../Data/BrandData";
 import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 
