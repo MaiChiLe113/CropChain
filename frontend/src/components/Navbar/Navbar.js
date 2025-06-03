@@ -32,7 +32,7 @@ export default function Header({ user, onLogout }) {
     <AppBar
       position="static"
       color="info"
-      sx={{ borderRadius: 0, width: "100vw" }}
+      sx={{ borderRadius: 0, width: "100%" }}
     >
       <Toolbar>
         <img
