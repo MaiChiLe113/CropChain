@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Stepper,
   Step,
@@ -15,7 +15,7 @@ import { useNavigate } from "react-router-dom";
 
 const steps = ['Select Role', 'Account Info', 'Personal Info', 'Confirm'];
 
-function Signup() {
+function Signup({ onLogin }) { // <-- add onLogin prop
   const navigate = useNavigate();
   const theme = useTheme();
   const [step, setStep] = useState(0);
@@ -24,14 +24,94 @@ function Signup() {
     email: '',
     password: '',
     name: '',
-    age: '',
+    age: '',     
+    phone: '',
+    office: '',
   });
 
   const [pendingRole, setPendingRole] = useState('');
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const debounceTimers = useRef({});
 
+  // Regex patterns
+  const regex = {
+    name: /^[a-zA-Z\s]{2,}$/,
+    age: /^(?:[1-9]|[1-9]\d|1[01]\d|120)$/, // 1-120
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    password: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/, // At least 8 chars, at least one letter and one number
+    phone: /^\d{10,15}$/, // simple phone validation (10-15 digits)
+    office: /^.{2,}$/, // at least 2 characters
+  };
+
+  // Validate function
+  const validate = (field, value) => {
+    switch (field) {
+      case "name":
+        return regex.name.test(value) ? "" : "Name must be at least 2 letters.";
+      case "age":
+        return regex.age.test(value) ? "" : "Please enter a valid age.";
+      case "email":
+        return regex.email.test(value) ? "" : "Invalid email.";
+      case "password":
+        return regex.password.test(value)
+          ? ""
+          : "Password must be at least 8 characters and include both a letter and a number.";
+      case "phone":
+        return regex.phone.test(value) ? "" : "Enter a valid phone number.";
+      case "office":
+        return regex.office.test(value) ? "" : "Office name must be at least 2 characters.";
+      default:
+        return "";
+    }
+  };
+
+  // Debounced handleChange for validation
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setTouched((prev) => ({ ...prev, [name]: true }));
+
+    if (debounceTimers.current[name]) clearTimeout(debounceTimers.current[name]);
+    debounceTimers.current[name] = setTimeout(() => {
+      setErrors((prev) => ({
+        ...prev,
+        [name]: value === "" ? "" : validate(name, value), // Clear error if field is empty
+      }));
+    }, 400);
+  };
+
+  // Check if current step is valid
+  const isStepValid = () => {
+    if (step === 1) {
+      return (
+        formData.email &&
+        !validate("email", formData.email) &&
+        formData.password &&
+        !validate("password", formData.password)
+      );
+    }
+    if (step === 2) {
+      if (formData.role === "employee") {
+        return (
+          formData.office &&
+          !validate("office", formData.office) &&
+          formData.phone &&
+          !validate("phone", formData.phone)
+        );
+      } else {
+        return (
+          formData.name &&
+          !validate("name", formData.name) &&
+          formData.age &&
+          !validate("age", formData.age)
+        );
+      }
+    }
+    if (step === 0) {
+      return !!pendingRole;
+    }
+    return true;
   };
 
   const handleNext = () => {
@@ -51,12 +131,41 @@ function Signup() {
 
   const handleSubmit = () => {
     console.log('Submitted:', formData);
+    if (onLogin) {
+      onLogin(formData.email); // Set user as logged in
+    }
+    navigate('/'); // Navigate to home page after submit
   };
 
   const roles = [
     { label: 'I am a Customer', value: 'customer' },
     { label: 'I work for the Company', value: 'employee' },
   ];
+
+  // Dynamic steps based on role
+  const getSteps = () => {
+    if (pendingRole === "employee" || formData.role === "employee") {
+      return [
+        "Select Role",
+        "Account Info",
+        "Company Info",
+        "Confirm"
+      ];
+    } else if (pendingRole === "customer" || formData.role === "customer") {
+      return [
+        "Select Role",
+        "Account Info",
+        "Personal Info",
+        "Confirm"
+      ];
+    }
+    return [
+      "Select Role",
+      "Account Info",
+      "Info",
+      "Confirm"
+    ];
+  };
 
   const renderStepContent = (stepIndex) => {
     switch (stepIndex) {
@@ -126,6 +235,8 @@ function Signup() {
               value={formData.email}
               onChange={handleChange}
               margin="normal"
+              error={!!errors.email && touched.email}
+              helperText={touched.email && errors.email}
             />
             <TextField
               fullWidth
@@ -135,6 +246,8 @@ function Signup() {
               value={formData.password}
               onChange={handleChange}
               margin="normal"
+              error={!!errors.password && touched.password}
+              helperText={touched.password && errors.password}
             />
           </>
         );
@@ -142,25 +255,56 @@ function Signup() {
         return (
           <>
             <Typography variant="h6" gutterBottom>
-              Step 3: Personal Info
+              Step 3: {formData.role === "employee" ? "Company Info" : "Personal Info"}
             </Typography>
-            <TextField
-              fullWidth
-              label="Full Name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              margin="normal"
-            />
-            <TextField
-              fullWidth
-              label="Age"
-              name="age"
-              type="number"
-              value={formData.age}
-              onChange={handleChange}
-              margin="normal"
-            />
+            {formData.role === "employee" ? (
+              <>
+                <TextField
+                  fullWidth
+                  label="Office Name"
+                  name="office"
+                  value={formData.office}
+                  onChange={handleChange}
+                  margin="normal"
+                  error={!!errors.office && touched.office}
+                  helperText={touched.office && errors.office}
+                />
+                <TextField
+                  fullWidth
+                  label="Phone Number"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  margin="normal"
+                  error={!!errors.phone && touched.phone}
+                  helperText={touched.phone && errors.phone}
+                />
+              </>
+            ) : (
+              <>
+                <TextField
+                  fullWidth
+                  label="Full Name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  margin="normal"
+                  error={!!errors.name && touched.name}
+                  helperText={touched.name && errors.name}
+                />
+                <TextField
+                  fullWidth
+                  label="Age"
+                  name="age"
+                  type="number"
+                  value={formData.age}
+                  onChange={handleChange}
+                  margin="normal"
+                  error={!!errors.age && touched.age}
+                  helperText={touched.age && errors.age}
+                />
+              </>
+            )}
           </>
         );
       case 3:
@@ -171,8 +315,17 @@ function Signup() {
             </Typography>
             <Typography><strong>Role:</strong> {formData.role}</Typography>
             <Typography><strong>Email:</strong> {formData.email}</Typography>
-            <Typography><strong>Name:</strong> {formData.name}</Typography>
-            <Typography><strong>Age:</strong> {formData.age}</Typography>
+            {formData.role === "employee" ? (
+              <>
+                <Typography><strong>Office:</strong> {formData.office}</Typography>
+                <Typography><strong>Phone:</strong> {formData.phone}</Typography>
+              </>
+            ) : (
+              <>
+                <Typography><strong>Name:</strong> {formData.name}</Typography>
+                <Typography><strong>Age:</strong> {formData.age}</Typography>
+              </>
+            )}
           </>
         );
       default:
@@ -189,7 +342,7 @@ function Signup() {
       <Typography variant="h4" fontSize={50} sx={{ margin: '20px' }}>Sign Up</Typography>
 
       <Stepper activeStep={step} alternativeLabel>
-        {steps.map((label) => (
+        {getSteps().map((label) => (
           <Step key={label}>
             <StepLabel>{label}</StepLabel>
           </Step>
@@ -208,16 +361,17 @@ function Signup() {
           Back to previous step
         </Button>
         <Box sx={{ flex: '1 1 auto' }} />
-        {step < steps.length - 1 && (
+        {step < getSteps().length - 1 && (
           <Button
             variant="contained"
             color="primary"
             onClick={handleNext}
+            disabled={!isStepValid()}
           >
             Next
           </Button>
         )}
-        {step === steps.length - 1 && (
+        {step === getSteps().length - 1 && (
           <Button variant="contained" color="primary" onClick={handleSubmit}>
             Submit
           </Button>

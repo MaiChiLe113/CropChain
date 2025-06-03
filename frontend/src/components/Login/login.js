@@ -9,14 +9,52 @@ import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 const label = { inputProps: { "aria-label": "Checkbox demo" } };
+
+// Regex patterns (same as Signup)
+const regex = {
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  password: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/, // At least 8 chars, at least one letter and one number
+};
+
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
+  const [errors, setErrors] = useState({ email: "", password: "" });
+  const [touched, setTouched] = useState({ email: false, password: false });
   const navigate = useNavigate(); 
+
+  const validate = (field, value) => {
+    switch (field) {
+      case "email":
+        return regex.email.test(value) ? "" : "Invalid email.";
+      case "password":
+        return regex.password.test(value)
+          ? ""
+          : "Password must be at least 8 characters and include both a letter and a number.";
+      default:
+        return "";
+    }
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    if (name === "email") setEmail(value);
+    if (name === "password") setPassword(value);
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: value === "" ? "" : validate(name, value),
+    }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const emailError = validate("email", email);
+    const passwordError = validate("password", password);
+    setErrors({ email: emailError, password: passwordError });
+    setTouched({ email: true, password: true });
+    if (emailError || passwordError) return;
     setLoggedIn(true);
     if (onLogin) {
       onLogin(email);
@@ -92,16 +130,22 @@ export default function Login({ onLogin }) {
                 id="outlined-basic"
                 label="Email"
                 variant="outlined"
+                name="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={handleChange}
+                error={!!errors.email && touched.email}
+                helperText={touched.email && errors.email}
               />
               <TextField
                 id="filled-basic"
                 label="Password"
                 variant="outlined"
                 type="password"
+                name="password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={handleChange}
+                error={!!errors.password && touched.password}
+                helperText={touched.password && errors.password}
               />
             </Box>
 

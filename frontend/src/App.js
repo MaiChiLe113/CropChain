@@ -37,7 +37,7 @@ function App() {
         <Route path="/Market" element={<Market />} />
         <Route path="/wallet" element={<Wallet />} />
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
 
       </Routes>
       {!hideNavAndFooter && <Footer />}
