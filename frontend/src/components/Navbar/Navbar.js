@@ -61,8 +61,6 @@ export default function Header({ user, onLogout }) {
                 >
                   Log Out
                 </Button>
-                {/* Render DrawerComp only when logged in */}
-                <DrawerComp />
               </>
             ) : (
               <>
@@ -81,9 +79,9 @@ export default function Header({ user, onLogout }) {
                 >
                   Sign Up
                 </Button>
-                {/* DrawerComp is not rendered when logged out */}
               </>
             )}
+            <DrawerComp />
           </Box>
         ) : (
           //isMatch === false -> render computer layout

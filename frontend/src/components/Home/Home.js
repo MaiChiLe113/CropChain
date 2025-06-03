@@ -7,6 +7,7 @@ import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import { styled } from '@mui/material/styles';
+import { Link as RouterLink, useNavigate } from "react-router-dom"; // <-- Add useNavigate
 
 import iconitem1 from "../../images/Homeicon1.png";
 import iconitem2 from "../../images/Homeicon2.png";
@@ -21,15 +22,21 @@ import brocoli from "../../images/broccoli_icon_home.png";
 import "./Home.css";
 
 const Item = styled(Paper)(({ theme }) => ({
-padding: theme.spacing(1),
-textAlign: 'center',
-  }),
+  padding: theme.spacing(1),
+  textAlign: 'center',
+}),
 );
-const Home = () => {
-    
-  return (
-<body style={{overflowX: 'hidden'}}>
 
+const Home = () => {
+  const navigate = useNavigate();
+
+  // Handler to go to signup and preselect role
+  const handleSignup = (role) => {
+    navigate('/signup', { state: { preselectRole: role } });
+  };
+
+  return (
+    <div style={{overflowX: 'hidden'}}>
       {/* Page 1 */}
 <section style={{width: '100%', height: '100vh'}}>
   <div className="container">
@@ -129,13 +136,22 @@ const Home = () => {
           <li>Join the CropChain network in just a few steps.</li>
           <li>Create crop profiles and organize data securely on the blockchain.</li>
         </ul>
-        <Button variant="contained" sx={{ mb: 1, background: '#386641', color: '#FEFAE0', fontFamily: 'Gabarito' }}>
+        <Button
+          variant="contained"
+          sx={{ mb: 1, background: '#386641', color: '#FEFAE0', fontFamily: 'Gabarito' }}
+          onClick={() => handleSignup('employee')}
+        >
           Create Business Account
         </Button>
         <Typography sx={{ opacity: 0.6, fontSize: 18, fontFamily: 'Gabarito', mt: 1, mb: 1 }}>
           Already have an account?
         </Typography>
-        <Button color="secondary" sx={{ fontFamily: 'Gabarito' }}>
+        <Button
+          color="secondary"
+          sx={{ fontFamily: 'Gabarito' }}
+          component={RouterLink}
+          to="/login"
+        >
           Sign In
         </Button>
       </Item>
@@ -153,7 +169,11 @@ const Home = () => {
           <li>Explore its origin, cultivation process, and journey.</li>
           <li>Make smarter, more confident choices with verified info.</li>
         </ul>
-        <Button variant="contained" sx={{ background: '#89B35C', color: '#FEFAE0', fontFamily: 'Gabarito' }}>
+        <Button
+          variant="contained"
+          sx={{ background: '#89B35C', color: '#FEFAE0', fontFamily: 'Gabarito', mb: 1 }}
+          onClick={() => handleSignup('customer')}
+        >
           Try CropChain Now
         </Button>
       </Item>
@@ -209,7 +229,7 @@ const Home = () => {
 
 </div>
 <div style={{height: '150px', width: '100%'}}></div> 
-</body>
+</div>
 
 
   );

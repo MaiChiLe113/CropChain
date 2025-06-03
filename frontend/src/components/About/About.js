@@ -31,7 +31,7 @@ textAlign: 'center',
 );
 return(
   <>
-        <body style={{overflowX: 'hidden'}}>
+        <div style={{overflowX: 'hidden'}}>
         {/* Page 1 */}
         <section style={{width: '100%', height: '100vh'}}>
             <div className="container">
@@ -167,7 +167,7 @@ return(
     </div>
 </div>
 <div style={{height: '150px', width: '100%'}}></div> 
-</body>
+</div>
 </>
 );
 }
