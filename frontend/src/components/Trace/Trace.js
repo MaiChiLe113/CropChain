@@ -43,7 +43,10 @@ return (
             component={Link}
              to="/supply">Trace</Button>
                 <p style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#878680', fontSize: 14, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>or</p>
-            <Button className="button-trace">Upload Product Status</Button>
+            <Button className="button-trace"
+            component={Link}
+             to="/update"            
+            >Upload Product Status</Button>
 
             
         </div>

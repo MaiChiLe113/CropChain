@@ -18,18 +18,29 @@ import steps from '../../Data/SupplyData';
 
 
 
-// Custom connector with colored line
-const ColorConnector = styled(StepConnector)(({ theme }) => ({
+const ColorConnector = styled(StepConnector, {
+  shouldForwardProp: (prop) => prop !== 'orientation',
+})(({ theme, orientation }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
     top: 22,
   },
   [`& .${stepConnectorClasses.line}`]: {
-    height: 3,
     border: 0,
-    backgroundColor: theme.palette.primary.main,
     borderRadius: 1,
+    backgroundColor: theme.palette.primary.main,
+    ...(orientation === 'vertical'
+      ? {
+          minHeight: 24,
+          marginLeft: 16,
+          width: 3,
+        }
+      : {
+          height: 3,
+        }),
   },
 }));
+
+
 
 // Custom icon component
 function CustomStepIcon(props) {
@@ -67,39 +78,38 @@ export default function ResponsiveSupplyChainStepper() {
     const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
     const currentStep = steps.length - 1; // Assume all steps are completed
 
-  return (
+return (
     <>
     <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)}>
     {" "}
     &lt; Back
     </Button>
-    <Typography className="Title" variant="h4" fontSize={50} sx={{ textAlign: 'center', mb: 3 }}>
-        Product Journey Details
+    <Typography className="Title" variant="h4" fontSize={40} sx={{ textAlign: 'center', mb: 3 }}>
+            Product Journey Details
     </Typography>
     <Box sx={{ width: '100%', overflowX: 'auto', p: 3, minHeight: '100vh', alignItems: 'center', display: 'flex', justifyContent: 'center' }}>
 
-
-      <Stepper
+        <Stepper
         activeStep={currentStep}
         orientation={isSmallScreen ? 'vertical' : 'horizontal'}
-        connector={<ColorConnector />}
+        connector={<ColorConnector orientation={isSmallScreen ? 'vertical' : 'horizontal'} />}
         alternativeLabel={!isSmallScreen}
-      >
-        {steps.map((step, index) => (
-          <Step key={index} completed={index <= currentStep}>
-            <StepLabel StepIconComponent={CustomStepIcon}>
-              <Typography fontWeight="bold">{step.label}</Typography>
-              <Typography variant="body2" color="textSecondary">
-                {step.date}
-              </Typography>
-              <Typography variant="body2" color="textSecondary">
-                {step.location}
-              </Typography>
-            </StepLabel>
-          </Step>
-        ))}
-      </Stepper>
+        >
+            {steps.map((step, index) => (
+                <Step key={index} completed={index <= currentStep}>
+                    <StepLabel StepIconComponent={CustomStepIcon}>
+                        <Typography fontWeight="bold">{step.label}</Typography>
+                        <Typography variant="body2" color="textSecondary">
+                            {step.date}
+                        </Typography>
+                        <Typography variant="body2" color="textSecondary">
+                            {step.location}
+                        </Typography>
+                    </StepLabel>
+                </Step>
+            ))}
+        </Stepper>
     </Box>
     </>
-  );
+);
 }
