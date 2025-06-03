@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Stepper,
   Step,
@@ -11,12 +11,13 @@ import {
   ButtonBase,
   useTheme,
 } from '@mui/material';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom"; // <-- add useLocation
 
 const steps = ['Select Role', 'Account Info', 'Personal Info', 'Confirm'];
 
 function Signup({ onLogin }) { // <-- add onLogin prop
   const navigate = useNavigate();
+  const location = useLocation(); // <-- get location
   const theme = useTheme();
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
@@ -332,6 +333,13 @@ function Signup({ onLogin }) { // <-- add onLogin prop
         return 'Unknown step';
     }
   };
+
+  // Preselect role if passed from navigation
+  useEffect(() => {
+    if (location.state && location.state.preselectRole) {
+      setPendingRole(location.state.preselectRole);
+    }
+  }, [location.state]);
 
   return (
     <Box sx={{ width: '100%', maxWidth: 500, mx: 'auto', p: 3, alignContent:'center', marginTop:'5%' }}>
