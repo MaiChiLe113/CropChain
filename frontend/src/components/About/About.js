@@ -18,8 +18,11 @@ import theme from "../../theme.js";
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
-import background from '../../images/about2.png';
 import PartnerData from '../../Data/PartnerData.js'
+import person1 from '../../images/about2.png';
+import person2 from '../../images/about3.png';
+import person3 from '../../images/about4.png';
+import person4 from '../../images/about5.png';
 import './About.css';
 
 export default function About () {
@@ -31,7 +34,7 @@ textAlign: 'center',
 );
 return(
   <>
-        <div style={{overflowX: 'hidden'}}>
+        <body style={{overflowX: 'hidden'}}>
         {/* Page 1 */}
         <section style={{width: '100%', height: '100vh'}}>
             <div className="container">
@@ -46,44 +49,45 @@ return(
 
         {/* Page 2 */}
 
-
+        <div style={{height: '25px', width: '100%'}}></div> 
         <div className="title" style={{fontFamily: "Covered By Your Grace"}}>Meet our Developers</div>
 
         <Box sx={{ flexGrow: 1 }} style={{display: 'flex', justifyContent: 'center', alignItems: 'center', }}>
-            <Grid container spacing={2} marginLeft={'5%'} marginRight={'5%'} >
+            <Grid container spacing={2} marginLeft={'5%'} marginRight={'5%'} justifyContent="center" >
                 <Grid item xs={12} md={2} xl={2}>
                     <Item>
-                        <img src={background} alt="Developer" style={{width:'250px'}}/>
-                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
+                        <img src={person1} alt="Developer" style={{width:'250px'}}/>
+                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Le Mai Chi</div>
                         <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
                     </Item>
                 </Grid>
                 <Grid item xs={12} md={2} xl={2}>
                     <Item>     
-                        <img src={background} alt="Developer" style={{width:'250px'}} />
-                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
-                        <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
+                        <img src={person2} alt="Developer" style={{width:'250px'}} />
+                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Nguyen Duc Nam</div>
+                        <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105544406</div>
                     </Item>
                 </Grid>
                 <Grid item xs={12} md={2} xl={2}>
                     <Item>    
-                        <img src={background} alt="Developer" style={{width:'250px'}}/>
-                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
-                        <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
+                        <img src={person3} alt="Developer" style={{width:'250px'}}/>
+                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Tran Minh Hai</div>
+                        <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105550542</div>
                     </Item>
                 </Grid>
                 <Grid item xs={12} md={2} xl={2}>
                     <Item>    
-                        <img src={background} alt="Developer" style={{width:'250px'}} />
-                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Strawberry</div>
-                        <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 105555880</div>
+                        <img src={person4} alt="Developer" style={{width:'250px'}} />
+                        <div style={{ textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#04000B', fontSize: 20, fontFamily: 'Gabarito', fontWeight: '600', wordWrap: 'break-word'}}>Nguyen Thanh Tai</div>
+                        <div style={{width: '100%', height: '100%', textAlign: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#49A760', fontSize: 18, fontFamily: 'Gabarito', fontWeight: '300', wordWrap: 'break-word'}}>Student ID: 104808635</div>
                     </Item>
                 </Grid>
             </Grid>
         </Box>
 
         {/* Page 3 */}
-            <Typography className="title" variant="h1">Our Partners</Typography>
+        <div style={{height: '50px', width: '100%'}}></div> 
+        <div className="title" style={{fontFamily: "Covered By Your Grace"}}>Our Partners</div>
         <Box mt={8} style={{ justifyContent: 'center', alignItems: 'center', marginTop: '0'}}>
             <Grid container spacing={3} justifyContent="center">
                 {PartnerData.map((partner, index) => (
@@ -167,7 +171,7 @@ return(
     </div>
 </div>
 <div style={{height: '150px', width: '100%'}}></div> 
-</div>
+</body>
 </>
 );
 }
