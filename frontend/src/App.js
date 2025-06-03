@@ -12,7 +12,7 @@ import Trace from "./components/Trace/Trace";
 import Market from "./components/Market/Market";
 import Signup from "./components/SignUp/Signup";
 import Wallet from "./components/Wallet/Wallet";
-
+import Winmart from "./components/Winmart/Winmart";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -38,7 +38,7 @@ function App() {
         <Route path="/wallet" element={<Wallet />} />
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
         <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
-
+        <Route path="/winmart/:id" element={<Winmart />} />
       </Routes>
       {!hideNavAndFooter && <Footer />}
     </>

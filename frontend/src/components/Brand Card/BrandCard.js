@@ -6,6 +6,7 @@ import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import theme from "../../theme.js";
+import { Link } from "react-router-dom";
 
 const Img = styled("img")({
   width: "auto",
@@ -37,7 +38,12 @@ export default function BrandCard({ data, start, end }) {
           {brand.name}
         </Typography>
       </Box>
-      <Button sx={{ width: "auto" }} color={"secondary"}>
+      <Button
+        sx={{ width: "auto" }}
+        color={"secondary"}
+        component={Link}
+        to={`/winmart/${brand.id}`}
+      >
         Go To Shop &gt;
       </Button>
     </Paper>
