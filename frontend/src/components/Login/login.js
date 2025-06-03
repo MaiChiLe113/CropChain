@@ -27,11 +27,11 @@ export default function Login({ onLogin }) {
   const validate = (field, value) => {
     switch (field) {
       case "email":
-        return regex.email.test(value) ? "" : "Invalid email.";
+        return regex.email.test(value) ? "" : "Invalid email";
       case "password":
         return regex.password.test(value)
           ? ""
-          : "Password must be at least 8 characters and include both a letter and a number.";
+          : "Password must be at least 8 characters and include both a letter and a number";
       default:
         return "";
     }

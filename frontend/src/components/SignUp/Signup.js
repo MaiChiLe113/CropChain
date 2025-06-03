@@ -48,19 +48,19 @@ function Signup({ onLogin }) { // <-- add onLogin prop
   const validate = (field, value) => {
     switch (field) {
       case "name":
-        return regex.name.test(value) ? "" : "Name must be at least 2 letters.";
+        return regex.name.test(value) ? "" : "Name must be at least 2 letters";
       case "age":
-        return regex.age.test(value) ? "" : "Please enter a valid age.";
+        return regex.age.test(value) ? "" : "Please enter a valid age";
       case "email":
-        return regex.email.test(value) ? "" : "Invalid email.";
+        return regex.email.test(value) ? "" : "Invalid email";
       case "password":
         return regex.password.test(value)
           ? ""
-          : "Password must be at least 8 characters and include both a letter and a number.";
+          : "Password must be at least 8 characters and include both a letter and a number";
       case "phone":
-        return regex.phone.test(value) ? "" : "Enter a valid phone number.";
+        return regex.phone.test(value) ? "" : "Enter a valid phone number";
       case "office":
-        return regex.office.test(value) ? "" : "Office name must be at least 2 characters.";
+        return regex.office.test(value) ? "" : "Office name must be at least 2 characters";
       default:
         return "";
     }
