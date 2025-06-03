@@ -111,6 +111,10 @@
    align-self: center;
 }
 
+.Title{
+   text-align: left;
+}
+
 .input{
    
    flex-direction: column;
@@ -132,4 +136,18 @@ align-self: stretch;
    align-items: center;
    align-self: stretch;
    gap: 0px;
+}
+@media screen and (max-width: 850px){
+   .rightbox {
+      display: none;
+   }
+   .formcontainer{
+      width: 100%;
+   }
+}
+
+@media screen and (max-width: 400px){
+   .Title{
+      text-align: center;
+   }
 }

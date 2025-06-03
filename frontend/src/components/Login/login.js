@@ -78,7 +78,7 @@ export default function Login({ onLogin }) {
               </Button>
             </Box>
 
-            <Typography variant="h4" fontSize={50} align={"left"}>
+            <Typography className="Title" variant="h4" fontSize={50} >
               Log In
             </Typography>
 
