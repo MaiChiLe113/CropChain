@@ -41,6 +41,7 @@ function App() {
 
         <Route path="/" element={<Home />} />
         <Route path="/About" element={<About />} />
+        
         <Route path="/Trace" element={<Trace />} />
         <Route path="/supply" element={<SupplyChainFlow />} />
         <Route path="/update" element={<UpdateStatus onUpdate={(stepIndex, data) => console.log(stepIndex, data)} />} />
