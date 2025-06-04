@@ -25,9 +25,10 @@ const Img = styled("img")({
 });
 
 export default function ProductDetail() {
-  // Get the product with id = 3 from ProductsData
-  const item = ProductsData.find((item) => item.id === 3);
-      const navigate = useNavigate(); 
+  // Get the product with its id from ProductsData
+  const {id} = useParams();
+  const item = ProductsData.find((product) => product.id === Number(id));
+  const navigate = useNavigate();
 
   return (
     <Box padding={2}>

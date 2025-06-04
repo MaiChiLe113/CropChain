@@ -50,7 +50,7 @@ function App() {
         <Route path="/winmart/:id" element={<Winmart />} />
         <Route path="/product-form" element={<ProductForm />} />
         <Route path="/product-form/:id" element={<ProductForm/>} />
-        <Route path="/buy" element={<ProductDetail />} />
+        <Route path="/buy/:id" element={<ProductDetail />} />
         <Route path="/manage-shop" element={<ManageShop/>} />
       </Routes>
       {!hideNavAndFooter && <Footer />}

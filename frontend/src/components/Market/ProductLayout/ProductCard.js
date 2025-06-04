@@ -17,7 +17,7 @@ const Img = styled("img")({
 });
 
 // Card component receives props for displaying product info
-export default function Card({ title, image, price, unit }) {
+export default function Card({ id, title, image, price, unit }) {
   return (
     // Paper provides a material-style card with elevation
     <Paper
@@ -57,7 +57,7 @@ export default function Card({ title, image, price, unit }) {
       {/* Button to view more details */}
       <Button color="primary"
       component={Link}
-      to="/buy"    >View Details</Button>
+      to={"/buy/" + id}>View Details</Button>
     </Paper>
   );
 }
