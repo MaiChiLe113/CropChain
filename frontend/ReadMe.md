@@ -1,6 +1,6 @@
 Your **frontend** code project (Reactjs).
 
-Before running the program, install by command this
+Running the program by 
 
-npm install @mui/joy
-npm install d3
+npm install
+npm run start
