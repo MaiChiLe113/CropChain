@@ -67,9 +67,12 @@ export default function ProductDetail() {
                   <img src={EthIcon} style={{ width: 40, height: 40 }} />
                 </Box>
 
-                {/* Product category and stock */}
-                <Typography gutterBottom variant="h5" fontSize={20}>
+                {/* Product category, unit and stock */}
+                <Typography variant="h5" fontSize={20}>
                   Category: {item.type}
+                </Typography>
+                <Typography variant="h5" fontSize={20}>
+                  Unit: {item.unit}
                 </Typography>
                 <Typography marginBottom={2} variant="h5" fontSize={20}>
                   Remaining: {item.stock}
