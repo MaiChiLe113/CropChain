@@ -12,15 +12,7 @@ export default function CardGrid({ data, start, end }) {
         {/* Display only a portion of the whole data */}
         {data.slice(start, end).map((product) => (
           // Each product rendered as a grid item
-          <Grid
-            item
-            key={product.id}
-            // 'item' is important! Also make sure to use 'xs' etc., not 'size'
-            xs={12}
-            sm={4}
-            md={3}
-            lg={2}
-          >
+          <Grid item key={product.id} size={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
             {/* Render product card with relevant props */}
             <Card
               title={product.title}
