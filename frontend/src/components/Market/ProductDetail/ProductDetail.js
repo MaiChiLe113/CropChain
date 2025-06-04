@@ -12,7 +12,7 @@ import CopyIcon from "../../../images/icons/CopyIcon.svg";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import { useNavigate } from "react-router-dom";
-
+import { useParams } from "react-router-dom";
 
 // Custom styled image component
 const Img = styled("img")({
@@ -85,7 +85,7 @@ export default function ProductDetail() {
                 <Divider></Divider>
 
                 {/* Quantity input */}
-                <TextField label={"Quantity"} sx={{ marginTop: 2 }}></TextField>
+                <TextField label={"Quantity"} type="number" sx={{ marginTop: 2 }}></TextField>
 
                 {/* Buy and Add to Cart buttons */}
                 <Box
@@ -127,7 +127,7 @@ export default function ProductDetail() {
         {/* Description section (placed below the Grid) */}
         <Box
           marginTop={2}
-          maxWidth={830}
+          maxWidth={870}
           padding={2}
           borderRadius={5}
           width={"100%"}

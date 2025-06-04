@@ -4,8 +4,8 @@ import { Route, Routes } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
-import Footer from "./components/Footer/footer";
-import Login from "./components/Login/login";
+import Footer from "./components/Footer/Footer";
+import Login from "./components/Login/Login";
 import Home from "./components/Home/Home";
 import About from "./components/About/About";
 import Trace from "./components/Trace/Trace";
@@ -17,6 +17,7 @@ import SupplyChainFlow from './components/Trace/SupplyChainFlow';
 import UpdateStatus from "./components/Trace/UpdateStatus";
 import ProductForm from "./components/Manage/Product";
 import ProductDetail from "./components/Market/ProductDetail/ProductDetail";
+import ManageShop from "./components/Manage/ManageShop"
 
 function App() {
   const [user, setUser] = useState(null);
@@ -51,6 +52,7 @@ function App() {
         <Route path="/product-form" element={<ProductForm />} />
         <Route path="/product-form/:id" element={<ProductForm/>} />
         <Route path="/buy" element={<ProductDetail />} />
+        <Route path="/manage-shop" element={<ManageShop/>} />
       </Routes>
       {!hideNavAndFooter && <Footer />}
     </>
