@@ -15,6 +15,7 @@ import Wallet from "./components/Wallet/Wallet";
 import Winmart from "./components/Market/Winmart/Winmart";
 import SupplyChainFlow from './components/Trace/SupplyChainFlow';
 import UpdateStatus from "./components/Trace/UpdateStatus";
+import ProductForm from "./components/Market/Winmart/Product";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -43,6 +44,8 @@ function App() {
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
         <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
         <Route path="/winmart/:id" element={<Winmart />} />
+        <Route path="/product-form" element={<ProductForm />} />
+        <Route path="/product-form/:id" element={<ProductForm/>} />
       </Routes>
       {!hideNavAndFooter && <Footer />}
     </>

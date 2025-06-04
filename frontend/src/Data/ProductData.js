@@ -5,6 +5,8 @@ const ProductsData = [
     image: "https://s3-hcmc02.higiocloud.vn/images/2022/cu-den.jpg",
     price: "5.6e-7",
     unit: "kg",
+    shordescription: "",
+    stocks: "",
     type: "root",
   },
   {
@@ -13,6 +15,8 @@ const ProductsData = [
     image: "https://s3-hcmc02.higiocloud.vn/images/2023/02/xa-lach-lolo-xanh-wineco-300g.jpg",
     price: "2.0e-7",
     unit: "pack",
+    shordescription: "",
+    stocks: "",
     type: "leafy",
   },
   {
