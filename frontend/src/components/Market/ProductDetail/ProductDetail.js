@@ -8,7 +8,7 @@ import { Typography } from "@mui/material";
 import { Title } from "@mui/icons-material";
 import Button from "@mui/material/Button";
 import EthIcon from "../../../images/icons/EthIcon.svg";
-import CopyIcon from "../../../images/icons/EthIcon.svg";
+import CopyIcon from "../../../images/icons/CopyIcon.svg";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import { useNavigate } from "react-router-dom";
