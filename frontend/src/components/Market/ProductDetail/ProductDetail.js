@@ -11,6 +11,7 @@ import EthIcon from "../../../images/icons/EthIcon.svg";
 import CopyIcon from "../../../images/icons/EthIcon.svg";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
+import { useNavigate } from "react-router-dom";
 
 
 // Custom styled image component
@@ -26,11 +27,12 @@ const Img = styled("img")({
 export default function ProductDetail() {
   // Get the product with id = 3 from ProductsData
   const item = ProductsData.find((item) => item.id === 3);
+      const navigate = useNavigate(); 
 
   return (
     <Box padding={2}>
       {/* Back button */}
-      <Button variant={"text"} sx={{ width: "auto" }}>
+      <Button variant={"text"} sx={{ width: "auto" }} onClick={() => navigate(-1)}>
         {" "}
         &lt; Back
       </Button>
