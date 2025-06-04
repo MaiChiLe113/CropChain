@@ -88,6 +88,27 @@ export default function ProductForm() {
               onChange={HandleChange('image')}
               required
             />
+            {product.image && (
+               <Box mt={2} sx={{ display: 'flex', justifyContent: 'center' }}>
+                 <img
+                   src={product.image}
+                   alt="Preview"
+                   style={{
+                     maxWidth: '100%',
+                     maxHeight: '200px',
+                     objectFit: 'contain',
+                     borderRadius: 8,
+                     border: '1px solid #ccc',
+                     padding: 4,
+                   }}
+                   //ts not working, fix later
+                  //  onError={(e) => {
+                  //    e.target.onerror = null; // Prevents looping
+                  //    e.target.src = 'https://via.placeholder.com/200x150?text=Image+not+found';
+                  //  }}
+                 />
+               </Box>
+)}
             <TextField 
               label="Price"
               value={product.price}
