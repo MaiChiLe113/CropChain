@@ -4,8 +4,8 @@ import { Route, Routes } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
-import Footer from "./components/footer/footer";
-import Login from "./components/Login/login";
+import Footer from "./components/Footer/footer";
+import Login from "./components/Login/Login";
 import Home from "./components/Home/Home";
 import About from "./components/About/About";
 import Trace from "./components/Trace/Trace";
@@ -15,7 +15,7 @@ import Wallet from "./components/Wallet/Wallet";
 import Winmart from "./components/Market/Winmart/Winmart";
 import SupplyChainFlow from './components/Trace/SupplyChainFlow';
 import UpdateStatus from "./components/Trace/UpdateStatus";
-import ProductForm from "./components/Market/Winmart/Product";
+import ProductForm from "./components/Manage/Product";
 
 function App() {
   const [user, setUser] = useState(null);

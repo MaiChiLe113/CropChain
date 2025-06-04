@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import ProducData from "../../../Data/ProductData";
-import ProductsData from "../../../Data/ProductData";
+import ProducData from "../../Data/ProductData";
+import ProductsData from "../../Data/ProductData";
 import {
   Stepper,
   Step,
