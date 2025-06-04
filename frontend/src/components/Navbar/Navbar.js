@@ -25,7 +25,7 @@ export default function Header({ user, onLogout }) {
   };
 
   //bool value fo isMatch, depending on screen width
-  const isMatch = useMediaQuery(theme.breakpoints.down("md"));
+  const isMatch = useMediaQuery(theme.breakpoints.down("lg"));
 
   return (
     //container for the whole navigation bar
@@ -100,6 +100,13 @@ export default function Header({ user, onLogout }) {
                 <NavLink to="/market" style={LinkStyles}>
                   <Tab label="Market" value="4" />
                 </NavLink>
+                <NavLink to="/wallet" style={LinkStyles}>
+                  <Tab label="Wallet" value="4" />
+                </NavLink>
+                <NavLink to="/product-form" style={LinkStyles}>
+                  <Tab label="Manage" value="4" />
+                </NavLink>
+
               </Tabs>
             </Box>
 
@@ -150,21 +157,4 @@ export default function Header({ user, onLogout }) {
       </Toolbar>
     </AppBar>
   );
-}
-
-{
-  /* <ul>
-  <li>
-    <NavLink to="/" style={LinkStyles}>Home</NavLink>
-  </li>
-  <li>
-    <NavLink to="/about" style={LinkStyles}>About Us</NavLink>
-  </li>
-  <li>
-    <NavLink to="/Trace" style={LinkStyles}>Trace Producrs</NavLink>
-  </li>
-  <li>
-    <NavLink to="/" style={LinkStyles}>Home</NavLink>
-  </li>                                        
-</ul> */
 }
