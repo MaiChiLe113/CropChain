@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
   Button,
   Box,
+  Typography,
   
 } from "@mui/material";
 import ProductsData from "../../Data/ProductData.js";
@@ -52,7 +53,8 @@ export default function Market() {
          + Connect Wallet
         </Button>
       </Box>
-    
+      <Typography variant={"h4"} fontSize={40} fontWeight={600} marginLeft={2}>Welcome back!</Typography>
+      <Typography variant={"h6"} fontSize={25} marginLeft={2}>Let’s go shopping</Typography>
       <BrandCard data={BrandData} start={0} end={1} />
       <CardGrid data={filteredProducts} start={0} end={6} />
       <BrandCard data={BrandData} start={1} end={2} />
