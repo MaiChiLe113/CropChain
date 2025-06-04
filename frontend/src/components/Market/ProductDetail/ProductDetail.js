@@ -1,16 +1,18 @@
 import React from "react";
-import Card from "./ProductCard";
+import Card from "../ProductLayout/ProductCard";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import { styled } from "@mui/material/styles";
-import ProductsData from "./ProductsData";
+import ProductsData from "../../../Data/ProductData";
 import { Typography } from "@mui/material";
 import { Title } from "@mui/icons-material";
 import Button from "@mui/material/Button";
-import EthIcon from "../../images/icons/EthIcon.svg";
-import CopyIcon from "../../images/icons/EthIcon.svg";
+import EthIcon from "../../../images/icons/EthIcon.svg";
+import CopyIcon from "../../../images/icons/CopyIcon.svg";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
+import { useNavigate } from "react-router-dom";
+
 
 // Custom styled image component
 const Img = styled("img")({
@@ -25,11 +27,12 @@ const Img = styled("img")({
 export default function ProductDetail() {
   // Get the product with id = 3 from ProductsData
   const item = ProductsData.find((item) => item.id === 3);
+      const navigate = useNavigate(); 
 
   return (
     <Box padding={2}>
       {/* Back button */}
-      <Button variant={"text"} sx={{ width: "auto" }}>
+      <Button variant={"text"} sx={{ width: "auto" }} onClick={() => navigate(-1)}>
         {" "}
         &lt; Back
       </Button>
@@ -67,9 +70,12 @@ export default function ProductDetail() {
                   <img src={EthIcon} style={{ width: 40, height: 40 }} />
                 </Box>
 
-                {/* Product category and stock */}
-                <Typography gutterBottom variant="h5" fontSize={20}>
+                {/* Product category, unit and stock */}
+                <Typography variant="h5" fontSize={20}>
                   Category: {item.type}
+                </Typography>
+                <Typography variant="h5" fontSize={20}>
+                  Unit: {item.unit}
                 </Typography>
                 <Typography marginBottom={2} variant="h5" fontSize={20}>
                   Remaining: {item.stock}

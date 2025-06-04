@@ -4,8 +4,8 @@ import { Route, Routes } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
-import Footer from "./components/Footer/footer";
-import Login from "./components/Login/Login";
+import Footer from "./components/Footer/Footer";
+import Login from "./components/Login/login";
 import Home from "./components/Home/Home";
 import About from "./components/About/About";
 import Trace from "./components/Trace/Trace";
@@ -16,6 +16,7 @@ import Winmart from "./components/Market/Winmart/Winmart";
 import SupplyChainFlow from './components/Trace/SupplyChainFlow';
 import UpdateStatus from "./components/Trace/UpdateStatus";
 import ProductForm from "./components/Manage/Product";
+import ProductDetail from "./components/Market/ProductDetail/ProductDetail";
 import ManageShop from "./components/Manage/ManageShop"
 
 function App() {
@@ -35,18 +36,21 @@ function App() {
     <>
     {!hideNavAndFooter && <Navbar user={user} onLogout={handleLogout}/>}
       <Routes>
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
+        <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
+
         <Route path="/" element={<Home />} />
         <Route path="/About" element={<About />} />
         <Route path="/Trace" element={<Trace />} />
-        <Route path="/Market" element={<Market />} />
-        <Route path="/wallet" element={<Wallet />} />
         <Route path="/supply" element={<SupplyChainFlow />} />
         <Route path="/update" element={<UpdateStatus onUpdate={(stepIndex, data) => console.log(stepIndex, data)} />} />
-        <Route path="/login" element={<Login onLogin={handleLogin} />} />
-        <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
+
+        <Route path="/Market" element={<Market />} />
+        <Route path="/wallet" element={<Wallet />} />
         <Route path="/winmart/:id" element={<Winmart />} />
         <Route path="/product-form" element={<ProductForm />} />
         <Route path="/product-form/:id" element={<ProductForm/>} />
+        <Route path="/buy" element={<ProductDetail />} />
         <Route path="/manage-shop" element={<ManageShop/>} />
       </Routes>
       {!hideNavAndFooter && <Footer />}
