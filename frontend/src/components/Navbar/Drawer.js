@@ -17,6 +17,10 @@ const pages = [
   { label: "About Us", path: "/about" },
   { label: "Trace Products", path: "/trace" },
   { label: "Market", path: "/market" },
+  { label: "Wallet", path: "/wallet" },
+  { label: "Manage", path: "/buy" },
+
+
 ];   //array of availbable pages
 
 const DrawerComp = () => {
