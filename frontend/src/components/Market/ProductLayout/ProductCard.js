@@ -4,6 +4,7 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import { Link } from "react-router-dom";
 
 // Styled image component using MUI's styled API
 const Img = styled("img")({
@@ -54,7 +55,9 @@ export default function Card({ title, image, price, unit }) {
       </Box>
 
       {/* Button to view more details */}
-      <Button color="primary">View Details</Button>
+      <Button color="primary"
+      component={Link}
+      to="/buy"    >View Details</Button>
     </Paper>
   );
 }

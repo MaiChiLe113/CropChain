@@ -1,16 +1,17 @@
 import React from "react";
-import Card from "./ProductCard";
+import Card from "../ProductLayout/ProductCard";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import { styled } from "@mui/material/styles";
-import ProductsData from "./ProductsData";
+import ProductsData from "../../../Data/ProductData";
 import { Typography } from "@mui/material";
 import { Title } from "@mui/icons-material";
 import Button from "@mui/material/Button";
-import EthIcon from "../../images/icons/EthIcon.svg";
-import CopyIcon from "../../images/icons/EthIcon.svg";
+import EthIcon from "../../../images/icons/EthIcon.svg";
+import CopyIcon from "../../../images/icons/EthIcon.svg";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
+
 
 // Custom styled image component
 const Img = styled("img")({
