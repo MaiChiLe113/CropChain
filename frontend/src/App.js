@@ -16,6 +16,7 @@ import Winmart from "./components/Market/Winmart/Winmart";
 import SupplyChainFlow from './components/Trace/SupplyChainFlow';
 import UpdateStatus from "./components/Trace/UpdateStatus";
 import ProductForm from "./components/Manage/Product";
+import ManageShop from "./components/Manage/ManageShop"
 
 function App() {
   const [user, setUser] = useState(null);
@@ -46,6 +47,7 @@ function App() {
         <Route path="/winmart/:id" element={<Winmart />} />
         <Route path="/product-form" element={<ProductForm />} />
         <Route path="/product-form/:id" element={<ProductForm/>} />
+        <Route path="/manage-shop" element={<ManageShop/>} />
       </Routes>
       {!hideNavAndFooter && <Footer />}
     </>
