@@ -118,7 +118,7 @@ return(
                                   mb: 1,
                                 }}
                             />
-                            <CardContent>
+                            <CardContent sx={{alignContent:'center', textAlign:'center',}}>
                                 <Typography variant="h4">{partner.name}</Typography>
                             </CardContent>
                         </Card>

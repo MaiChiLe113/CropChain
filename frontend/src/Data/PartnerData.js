@@ -12,7 +12,7 @@ const partners = [
     logo: "https://bactom.com/wp-content/uploads/2022/05/logo.png"
   },
   {
-    name: "Annam Gourmet",
+    name: "AN Gourmet",
     logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpyAKnhCCWzxoy0YHDQCq8Z-lqQ0p9q8vzPQ&s"
   },
   {
