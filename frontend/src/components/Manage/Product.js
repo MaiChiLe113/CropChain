@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import ProducData from "../../Data/ProductData";
+//import ProducData from "../../Data/ProductData";
 import ProductsData from "../../Data/ProductData";
 import {
   Stepper,
@@ -32,7 +32,7 @@ export default function ProductForm() {
 
   useEffect(() => {
     if (IsEdit) {
-      const productFound = ProducData.find((p) => p.id === Number(productID));
+      const productFound = ProductsData.find((p) => p.id === Number(productID));
       if (productFound) {
         setProduct(productFound);
       }
