@@ -68,12 +68,10 @@ export default function UpdateStatus({ onUpdate }) {
       <Box
         sx={{
           width: '100%',
-          overflowX: 'auto',
+          overflowX: 'none',
           p: 3,
           minHeight: '40vh',
-          alignItems: 'center',
-          display: 'flex',
-          justifyContent: 'center',
+          left: '5vw',
         }}
       >
         <Box
@@ -160,7 +158,7 @@ export default function UpdateStatus({ onUpdate }) {
       </Box>
 
       {/* Form for updating the status of a step */}
-      <Box sx={{ maxWidth: 400, mx: 'auto', mt: 5, minHeight: '40vh' }}>
+      <Box sx={{ maxWidth: 400, mx: 'auto', mt: 5, minHeight: '60vh' }}>
         {/* Dropdown to select which milestone to update */}
         <TextField
           select
