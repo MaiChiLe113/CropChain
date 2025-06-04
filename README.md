@@ -1,5 +1,5 @@
 # group_assignment_repo_init
-Contains the base directory structure
+CropChain base directory structure
 Frontend
   node_modules
   public
@@ -30,19 +30,39 @@ Frontend
         ProductLayout
           ProductCard.js
           ProductRow.js
-        BrandCard.js
-        Filter.js
-        ProducDetail.js
-        Winmart.js
+        BrandCard
+        Filter
+        ProducDetail
+        Winmart.
         Market.js
 
       Navbar
+        Drawer.js
+        Navbar.css
+        Navbar.js
       
       SignUp
+        Signup.css
+        Signup.js
+
       Trace
+        SupplyChainFlow.js
+        Trace.css
+        Trace.js
+        UpdateStatus.js
+
       Wallet
+        Balance.js
+        Wallet.js
     Data
+      BranData.js
+      PartnerData.js
+      ProductData.js
+      SupplyData.js
+      WalletData.js
     images
+      icons
+      20 images(png,jpg)
     App.css
     App.js
     index.css
