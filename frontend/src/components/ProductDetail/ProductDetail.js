@@ -1,0 +1,135 @@
+import React from "react";
+import Card from "./ProductCard";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import { styled } from "@mui/material/styles";
+import ProductsData from "./ProductsData";
+import { Typography } from "@mui/material";
+import { Title } from "@mui/icons-material";
+import Button from "@mui/material/Button";
+import EthIcon from "../../images/icons/EthIcon.svg";
+import CopyIcon from "../../images/icons/EthIcon.svg";
+import Divider from "@mui/material/Divider";
+import TextField from "@mui/material/TextField";
+
+// Custom styled image component
+const Img = styled("img")({
+  width: "100%",
+  height: 400,
+  objectFit: "cover",
+  margin: "auto",
+  display: "flex",
+  borderRadius: 10,
+});
+
+export default function ProductDetail() {
+  // Get the product with id = 3 from ProductsData
+  const item = ProductsData.find((item) => item.id === 3);
+
+  return (
+    <Box padding={2}>
+      {/* Back button */}
+      <Button variant={"text"} sx={{ width: "auto" }}>
+        {" "}
+        &lt; Back
+      </Button>
+
+      {/* Main container */}
+      <Box
+        padding={2}
+        display="flex"
+        flexDirection="column"
+        alignItems="center"
+      >
+        {/* Centered grid for image and product details */}
+        <Box display="flex" justifyContent="center">
+          <Grid container spacing={4} alignItems="center">
+            {/* Left column: product image */}
+            <Grid item xs={12} md={6}>
+              <Box padding={2} borderRadius={5} border="1px solid #89B35C">
+                <Img src={item.image} fit="contain" />
+              </Box>
+            </Grid>
+
+            {/* Right column: product info */}
+            <Grid item xs={12} md={6} sx={{ width: 400 }}>
+              <Box width="100%">
+                {/* Product title */}
+                <Typography variant="h4" fontSize={40}>
+                  {item.title}
+                </Typography>
+
+                {/* Product price with ETH icon */}
+                <Box display="flex" alignItems="center" gap={1}>
+                  <Typography variant="h6" fontSize={50}>
+                    {item.price}
+                  </Typography>
+                  <img src={EthIcon} style={{ width: 40, height: 40 }} />
+                </Box>
+
+                {/* Product category and stock */}
+                <Typography gutterBottom variant="h5" fontSize={20}>
+                  Category: {item.type}
+                </Typography>
+                <Typography marginBottom={2} variant="h5" fontSize={20}>
+                  Remaining: {item.stock}
+                </Typography>
+
+                {/* Divider line */}
+                <Divider></Divider>
+
+                {/* Quantity input */}
+                <TextField label={"Quantity"} sx={{ marginTop: 2 }}></TextField>
+
+                {/* Buy and Add to Cart buttons */}
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    width: "auto",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Button fullWidth sx={{ fontSize: 20, height: 60 }}>
+                    Buy Now
+                  </Button>
+                  <Button fullWidth sx={{ height: 60 }} color="secondary">
+                    Add To Cart
+                  </Button>
+                </Box>
+
+                {/* Copy product code button */}
+                <Box display="flex" alignItems="center" gap={2}>
+                  <Button
+                    sx={{ width: "auto", marginTop: 2 }}
+                    color="info"
+                    variant="text"
+                  >
+                    <img
+                      src={CopyIcon}
+                      style={{ width: 15, height: 15, marginRight: 10 }}
+                    />{" "}
+                    Copy Product Code
+                  </Button>
+                </Box>
+              </Box>
+            </Grid>
+          </Grid>
+        </Box>
+
+        {/* Description section (placed below the Grid) */}
+        <Box
+          marginTop={2}
+          maxWidth={830}
+          padding={2}
+          borderRadius={5}
+          width={"100%"}
+          border="1px solid #386641"
+        >
+          <Typography variant="h5">About The Product: {item.des}</Typography>
+        </Box>
+      </Box>
+    </Box>
+  );
+}

@@ -69,7 +69,7 @@ export default function Header({ user, onLogout }) {
                   component={NavLink}
                   to="/login"
                 >
-                  Sign In
+                  Log In
                 </Button>
                 <Button
                   sx={{ width: "auto", color: "#89B35C" }}
@@ -132,7 +132,7 @@ export default function Header({ user, onLogout }) {
                     component={NavLink}
                     to="/login"
                   >
-                    Sign In
+                    Log In
                   </Button>
                   <Button
                     sx={{ width: "auto", color: "#89B35C" }}

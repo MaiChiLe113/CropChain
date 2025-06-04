@@ -1,21 +1,24 @@
-import React, {useState} from "react";
-import Box from "@mui/material/Box";
+import React, { useState } from "react";
 import { MenuItem, FormControl, Select } from "@mui/material";
 
-export default function Filter({ selection, setSelection}) {
-    const handleChange = (event) => {
-    setSelection(event.target.value);
-    }
+// Filter component receives selection and setSelection from parent
+export default function Filter({ selection, setSelection }) {
+  // Handle dropdown value change
+  const handleChange = (event) => {
+    setSelection(event.target.value); // Update selected value in parent
+  };
 
   return (
-      <FormControl sx={{ marginBottom: 0, width: 150}}>
-        <Select value={selection} onChange={handleChange}>
-          <MenuItem value="all">All Products</MenuItem>
-          <MenuItem value="leafy">Leafy Greens</MenuItem>
-          <MenuItem value="root">Root Vegetables</MenuItem>
-          <MenuItem value="fruits">Fruits & Gourds</MenuItem>
-          <MenuItem value="others">Others</MenuItem>
-        </Select>
-      </FormControl>
+    // Wrapper with custom width for the dropdown
+    <FormControl sx={{ marginBottom: 0, width: 150 }}>
+      {/* Dropdown component with options */}
+      <Select value={selection} onChange={handleChange}>
+        <MenuItem value="all">All Products</MenuItem>
+        <MenuItem value="Leafy Greens">Leafy Greens</MenuItem>
+        <MenuItem value="Root Vegetables">Root Vegetables</MenuItem>
+        <MenuItem value="Fruits & Gourds">Fruits & Gourds</MenuItem>
+        <MenuItem value="Others">Others</MenuItem>
+      </Select>
+    </FormControl>
   );
 }
