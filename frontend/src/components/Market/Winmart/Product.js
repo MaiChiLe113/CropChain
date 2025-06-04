@@ -108,7 +108,7 @@ export default function ProductForm() {
                   //  }}
                  />
                </Box>
-)}
+            )}
             <TextField 
               label="Price"
               value={product.price}
