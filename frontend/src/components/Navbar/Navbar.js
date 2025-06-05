@@ -65,13 +65,6 @@ export default function Header({ user, onLogout }) {
             ) : (
               <>
                 <Button
-                  sx={{ width: "auto", color: "#FEFAE0" }}
-                  component={NavLink}
-                  to="/login"
-                >
-                  Log In
-                </Button>
-                <Button
                   sx={{ width: "auto", color: "#89B35C" }}
                   color="secondary"
                   component={NavLink}

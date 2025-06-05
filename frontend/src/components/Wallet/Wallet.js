@@ -50,7 +50,7 @@ export default function Wallet() {
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
-    setDrawerOpen(false); // Close drawer on selection
+    setDrawerOpen(false); 
   };
 
   const tabLabels = ["Balance", "History", "Trace History", "Item Four"];
@@ -62,7 +62,7 @@ export default function Wallet() {
           <Button
             variant="contained"
             onClick={() => setDrawerOpen(true)}
-            sx={{ position: "absolute", top: 16, right: 16, zIndex: 1000, width: '150px' }}
+            sx={{ position: "absolute", top: 16, right: 16, zIndex: 1000, width: '100px' }}
           >
             Pages
           </Button>
