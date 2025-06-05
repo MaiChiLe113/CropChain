@@ -232,10 +232,11 @@ export default function ManageShop({ id = 1 }) {
            sx={{
              display: "flex",
              justifyContent: "space-between",
-             alignItems: "center",
              width: "auto",
              marginBottom: 2,
              gap: 2,
+             flexDirection: {xs: "column", md: "row"} 
+
            }}
          >
            <Box sx={{ flexGrow: 1 }}>
