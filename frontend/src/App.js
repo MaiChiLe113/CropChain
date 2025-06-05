@@ -18,6 +18,7 @@ import UpdateStatus from "./components/Trace/UpdateStatus";
 import ProductForm from "./components/Manage/Product";
 import ProductDetail from "./components/Market/ProductDetail/ProductDetail";
 import ManageShop from "./components/Manage/ManageShop"
+import Pay from "./components/Market/Pay/Pay";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -48,6 +49,7 @@ function App() {
 
         <Route path="/Market" element={<Market />} />
         <Route path="/buy/:id" element={<ProductDetail />} />
+        <Route path="/pay" element={<Pay />} />
 
         <Route path="/wallet" element={<Wallet />} />
         <Route path="/winmart/:id" element={<Winmart />} />

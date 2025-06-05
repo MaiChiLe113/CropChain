@@ -13,6 +13,8 @@ import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
+import BackButton from "../../BackButton/BackButton";
 
 // Custom styled image component
 const Img = styled("img")({
@@ -33,11 +35,8 @@ export default function ProductDetail() {
   return (
     <Box padding={2}>
       {/* Back button */}
-      <Button variant={"text"} sx={{ width: "auto" }} onClick={() => navigate(-1)}>
-        {" "}
-        &lt; Back
-      </Button>
-
+      <BackButton/>
+      
       {/* Main container */}
       <Box
         padding={2}
@@ -98,7 +97,8 @@ export default function ProductDetail() {
                     gap: 1,
                   }}
                 >
-                  <Button fullWidth sx={{ fontSize: 20, height: 60 }}>
+                  <Button component={Link}
+          to="/pay" fullWidth sx={{ fontSize: 20, height: 60 }}>
                     Buy Now
                   </Button>
                   <Button fullWidth sx={{ height: 60 }} color="secondary">
