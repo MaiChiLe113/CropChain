@@ -24,6 +24,7 @@ import person1 from '../../images/about2.png';
 import person2 from '../../images/about3.png';
 import person3 from '../../images/about4.png';
 import person4 from '../../images/about5.png';
+import github from '../../images/about6.svg';
 import './About.css';
 
 export default function About () {
@@ -205,7 +206,7 @@ return(
                 
                     >
                 
-                        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png?fbclid=IwY2xjawKuqt1leHRuA2FlbQIxMQABHpVZyP7loacVUjbQ5p0QyKxEwEVbs4jFqj0_3FdPnnH6RItt4EafbtBIK-0a_aem_WUen8il6Bo1GyKvdNtlqhw" 
+                        <img src={github}
                             alt="img"
                                 width={'100%'}
                                 marginBottom={'20px'}
