@@ -10,7 +10,7 @@ import BrandData from "../../Data/BrandData";
 import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
-import { data1, data2, data3 } from "../../Data/WalletData";
+import { data1, data2, data3 } from "../../Data/ManageData";
 import React, { useEffect, useRef, useState } from "react";
 import * as d3 from "d3";
 
