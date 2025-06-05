@@ -94,7 +94,7 @@ export default function Balance() {
             fontFamily: "Gabarito",
           }}
         >
-          Your Financial Overview
+          Your Financial Overview Value × 10⁻⁷
         </Typography>
         <FinanceSummary />
       </Box>

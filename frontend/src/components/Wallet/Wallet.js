@@ -14,7 +14,10 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
+
+import Account from "./Account";
 import Balance from "./Balance";
+import TransactionHistory from "./TransactionHistory";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -53,7 +56,7 @@ export default function Wallet() {
     setDrawerOpen(false); 
   };
 
-  const tabLabels = ["Balance", "History", "Trace History", "Item Four"];
+  const tabLabels = ["Balance", "History", "Account", "Item Four"];
 
   return (
     <Box sx={{ flexGrow: 1, bgcolor: "background.paper", display: "flex", minHeight: "100vh", position: "relative" }}>
@@ -103,12 +106,10 @@ export default function Wallet() {
           <Balance />
         </TabPanel>
         <TabPanel value={value} index={1}>
-          <Typography variant="h6">Your Purchase History</Typography>
-          <Typography>You haven't made any purchases yet.</Typography>
+          <TransactionHistory />
         </TabPanel>
         <TabPanel value={value} index={2}>
-          <Typography variant="h6">Your Trace History</Typography>
-          <Typography>No trace records available.</Typography>
+          <Account/>
         </TabPanel>
         <TabPanel value={value} index={3}>
           <Typography variant="h6">Feature Coming Soon</Typography>
