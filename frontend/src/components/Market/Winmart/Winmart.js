@@ -11,6 +11,7 @@ import BrandData from "../../../Data/BrandData";
 import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
+import BackButton from "../../BackButton/BackButton";
 
 // Styled image for brand logo, neat and small, height fixed at 80px
 const Img = styled("img")({
@@ -47,14 +48,11 @@ export default function Winmart({ id = 1 }) {
     // Return true only if both conditions satisfy
     return matchesSelection && (search === "" || matchesSearch);
   });
-    const navigate = useNavigate(); 
 
   return (
     <Box sx={{ padding: 2 }}>
       {/* Back button for user navigation */}
-      <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)} >
-        &lt; Back
-      </Button>
+      <BackButton sx={{ width: "auto" }} />
 
       {/* Brand info section with logo and brand name */}
       <Box sx={{ display: "flex", alignItems: "Center", gap: 2, padding: 2 }}>

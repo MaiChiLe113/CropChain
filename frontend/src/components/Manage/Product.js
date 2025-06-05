@@ -12,6 +12,7 @@ import {
   TextField,
   ButtonBase,
 } from "@mui/material";
+import BackButton from "../BackButton/BackButton";
 
 export default function ProductForm() {
   const navigate = useNavigate();
@@ -73,13 +74,7 @@ export default function ProductForm() {
         marginTop: "5%",
       }}
     >
-      <Button
-        variant="text"
-        sx={{ width: "auto" }}
-        onClick={() => navigate(-1)}
-      >
-        &lt; Back
-      </Button>
+      <BackButton sx={{ width: "auto" }} />
 
       <Typography variant="h4" fontSize={50} sx={{ margin: "20px" }}>
         {IsEdit ? "Edit Product" : "New Product"}

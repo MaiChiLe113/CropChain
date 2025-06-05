@@ -10,6 +10,7 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import steps from '../../Data/SupplyData';
+import BackButton from "../BackButton/BackButton";
 
 // Define a CSS keyframes animation for a pulsing effect
 const pulseAnimation = `
@@ -54,12 +55,7 @@ export default function UpdateStatus({ onUpdate }) {
 
   return (
     <>
-      {/* Back button to navigate to the previous page */}
-      <Button variant="text" sx={{ width: 'auto' }} onClick={() => navigate(-1)}>
-        &lt; Back
-      </Button>
-
-      {/* Page title */}
+      <BackButton sx={{ width: "auto" }} />
       <Typography className="Title" variant="h4" fontSize={40} sx={{ textAlign: 'center', mb: 3 }}>
         Update Product Status
       </Typography>

@@ -8,6 +8,8 @@ import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
+import BackButton from "../BackButton/BackButton";
+
 const label = { inputProps: { "aria-label": "Checkbox demo" } };
 
 // Regex patterns (same as Signup)
@@ -110,10 +112,7 @@ export default function Login({ onLogin }) {
         <Box className="form">
           <form onSubmit={handleSubmit}>
             <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
-              <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)}>
-                {" "}
-                &lt; Back
-              </Button>
+              <BackButton sx={{ width: "auto" }} />
             </Box>
 
             <Typography className="Title" variant="h4" fontSize={50} >

@@ -15,6 +15,7 @@ import { styled } from '@mui/material/styles';
 import { useNavigate } from "react-router-dom";
 
 import steps from '../../Data/SupplyData';
+import BackButton from "../BackButton/BackButton";
 
 
 
@@ -80,14 +81,11 @@ export default function ResponsiveSupplyChainStepper() {
 
 return (
     <>
-    <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)}>
-    {" "}
-    &lt; Back
-    </Button>
-    <Typography className="Title" variant="h4" fontSize={40} sx={{ textAlign: 'center', mb: 3 }}>
-            Product Journey Details
-    </Typography>
-    <Box sx={{ width: '100%', overflowX: 'auto', p: 3, minHeight: '100vh', alignItems: 'center', display: 'flex', justifyContent: 'center' }}>
+      <BackButton sx={{ width: "auto" }} />
+      <Typography className="Title" variant="h4" fontSize={40} sx={{ textAlign: 'center', mb: 3 }}>
+        Product Journey Details
+      </Typography>
+      <Box sx={{ width: '100%', overflowX: 'auto', p: 3, minHeight: '100vh', alignItems: 'center', display: 'flex', justifyContent: 'center' }}>
 
         <Stepper
         activeStep={currentStep}

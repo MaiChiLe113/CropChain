@@ -12,6 +12,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { useNavigate, useLocation } from "react-router-dom"; // <-- add useLocation
+import BackButton from "../BackButton/BackButton";
 
 const steps = ['Select Role', 'Account Info', 'Personal Info', 'Confirm'];
 
@@ -343,9 +344,7 @@ function Signup({ onLogin }) { // <-- add onLogin prop
 
   return (
     <Box sx={{ width: '100%', maxWidth: 500, mx: 'auto', p: 3, alignContent:'center', marginTop:'5%' }}>
-      <Button variant="text" sx={{ width: "auto" }} onClick={() => navigate(-1)}>
-        &lt; Back
-      </Button>
+      <BackButton sx={{ width: "auto" }} />
 
       <Typography variant="h4" fontSize={50} sx={{ margin: '20px' }}>Sign Up</Typography>
 
