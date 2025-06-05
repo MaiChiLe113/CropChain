@@ -47,12 +47,18 @@ function App() {
         <Route path="/update" element={<UpdateStatus onUpdate={(stepIndex, data) => console.log(stepIndex, data)} />} />
 
         <Route path="/Market" element={<Market />} />
+        <Route path="/buy/:id" element={<ProductDetail />} />
+
         <Route path="/wallet" element={<Wallet />} />
         <Route path="/winmart/:id" element={<Winmart />} />
+
+        <Route path="/manage-shop" element={<ManageShop/>} />
         <Route path="/product-form" element={<ProductForm />} />
         <Route path="/product-form/:id" element={<ProductForm/>} />
-        <Route path="/buy/:id" element={<ProductDetail />} />
-        <Route path="/manage-shop" element={<ManageShop/>} />
+
+
+
+
       </Routes>
       {!hideNavAndFooter && <Footer />}
     </>

@@ -12,6 +12,7 @@ import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 
+
 // Styled image for brand logo, neat and small, height fixed at 80px
 const Img = styled("img")({
   width: "auto",
@@ -76,9 +77,12 @@ export default function ManageShop({ id = 1 }) {
          <Box sx={{ display: "flex", alignItems: "Center", gap: 2, padding: 2 }}>
             <Typography variant="h1" fontFamily={"gabarito"}>Your Products</Typography>
             <Button 
-               sx={{width:'150px'}}
-               onClick={() => Navigate('/product-form/')}
-            >Add Product</Button>
+              sx={{ width: '150px' }}
+              onClick={() => Navigate('/product-form')} 
+            >
+              Add Product
+            </Button>
+
          </Box>
          {/* Search input and filter selection placed side by side */}
          <Box
