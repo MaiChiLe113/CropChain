@@ -53,10 +53,6 @@ export default function ManageShop({ id = 1 }) {
 
   return (
     <Box sx={{ padding: 2 }}>
-      {/* Back button for user navigation */}
-      <Button variant="text" sx={{ width: "auto" }} onClick={() => Navigate(-1)}>
-        &lt; Back
-      </Button>
 
       <Typography variant="h1" sx={{textAlign:'center', fontSize:'80px'}}>Manage Your Shop!</Typography>
 
