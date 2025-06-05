@@ -68,7 +68,7 @@ export default function Login({ onLogin }) {
     <Box className="login">
       <Box
         className="rightbox"
-        sx={{ position: "relative", overflow: "hidden" }}
+        sx={{ overflow: "hidden" }}
       >
         <Box className="greenbox">
           <div className="chains">
@@ -158,16 +158,20 @@ export default function Login({ onLogin }) {
               </Button>
             </div>
 
-            <Button type="submit" sx={{ mt: 2 }}>
+            <Button type="submit" sx={{ mt: 2, mb:2 }}>
               Log In
             </Button>
 
-            <Box sx={{display:"flex"}}>
+            <Box sx={{display:"flex", justifyContent: 'center', alignItems:'center'}}>
               <Typography 
                 variant="h5"
                 color="theme.palette.primary"
-              >Already have an account?</Typography>
-              <Button variant="text">Create an account</Button>
+              >Don't have an account?</Typography>
+              <Button 
+                variant="text" 
+                sx={{width:'auto', ml:1}}
+                onClick={() => navigate('/signup')}
+                >Create one now!</Button>
             </Box>
           </form>
         </Box>

@@ -383,7 +383,20 @@ function Signup({ onLogin }) { // <-- add onLogin prop
             Submit
           </Button>
         )}
+
+
       </Box>
+        <Box sx={{display:"flex", justifyContent: 'center', alignItems:'center', mt: 1}}>
+          <Typography 
+            variant="h5"
+            color="theme.palette.primary"
+          >Already have an account?</Typography>
+          <Button 
+            variant="text" 
+            sx={{width:'auto', ml:1}}
+            onClick={() => navigate('/login')}
+            >Log in!</Button>
+        </Box>
     </Box>
   );
 }
