@@ -18,6 +18,7 @@ import {
 import Account from "./Account";
 import Balance from "./Balance";
 import TransactionHistory from "./TransactionHistory";
+import Blog from "./Blog";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -56,7 +57,7 @@ export default function Wallet() {
     setDrawerOpen(false); 
   };
 
-  const tabLabels = ["Balance", "History", "Account", "Item Four"];
+  const tabLabels = ["Balance", "History", "Account", "Blog"];
 
   return (
     <Box sx={{ flexGrow: 1, bgcolor: "background.paper", display: "flex", minHeight: "100vh", position: "relative" }}>
@@ -112,8 +113,7 @@ export default function Wallet() {
           <Account/>
         </TabPanel>
         <TabPanel value={value} index={3}>
-          <Typography variant="h6">Feature Coming Soon</Typography>
-          <Typography>We're working on something exciting for this section!</Typography>
+          <Blog/>
         </TabPanel>
       </Box>
     </Box>
