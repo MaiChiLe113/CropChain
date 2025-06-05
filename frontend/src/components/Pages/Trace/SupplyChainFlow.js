@@ -14,8 +14,8 @@ import Button from "@mui/material/Button";
 import { styled } from '@mui/material/styles';
 import { useNavigate } from "react-router-dom";
 
-import steps from '../../Data/SupplyData';
-import BackButton from "../BackButton/BackButton";
+import steps from '../../../Data/SupplyData';
+import BackButton from "../../Elements/BackButton/BackButton";
 
 
 

@@ -2,22 +2,22 @@ import {
   Button,
   Typography,
 } from "@mui/material";
-import theme from "../../theme.js";
+import theme from "../../../theme.js";
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import { styled } from '@mui/material/styles';
 import { Link as RouterLink, useNavigate } from "react-router-dom"; // <-- Add useNavigate
 
-import iconitem1 from "../../images/Homeicon1.png";
-import iconitem2 from "../../images/Homeicon2.png";
-import iconitem3 from "../../images/Homeicon3.png";
-import background from "../../images/homeimg1.png";
+import iconitem1 from "../../../images/Homeicon1.png";
+import iconitem2 from "../../../images/Homeicon2.png";
+import iconitem3 from "../../../images/Homeicon3.png";
 
-import image7 from "../../images/homeimg7.jpg";
-import image2 from "../../images/homeimg2.jpg";
-import tick_icon from "../../images/Tickiconhome.jpg";
-import brocoli from "../../images/broccoli_icon_home.png";
+
+import image7 from "../../../images/homeimg7.jpg";
+import image2 from "../../../images/homeimg2.jpg";
+import tick_icon from "../../../images/Tickiconhome.jpg";
+
 
 import "./Home.css";
 

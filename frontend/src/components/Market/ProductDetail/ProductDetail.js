@@ -14,7 +14,7 @@ import TextField from "@mui/material/TextField";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
-import BackButton from "../../BackButton/BackButton";
+import BackButton from "../../Elements/BackButton/BackButton";
 
 // Custom styled image component
 const Img = styled("img")({

@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 //import ProducData from "../../Data/ProductData";
-import ProductsData from "../../Data/ProductData";
+import ProductsData from "../../../Data/ProductData";
 import {
   Stepper,
   Step,
@@ -12,7 +12,7 @@ import {
   TextField,
   ButtonBase,
 } from "@mui/material";
-import BackButton from "../BackButton/BackButton";
+import BackButton from "../../Elements/BackButton/BackButton";
 
 export default function ProductForm() {
   const navigate = useNavigate();

@@ -1,10 +1,10 @@
 import React from "react";
-import theme from "../../theme.js"; //custom MUI theme
+import theme from "../../../theme.js"; //custom MUI theme
 import Box from "@mui/material/Box";
-import DrawerComp from "./Drawer"; // responsive drawer component
+import DrawerComp from "./Drawer.js"; // responsive drawer component
 import { NavLink, Routes, Route } from "react-router-dom";
 
-import logo from "../../images/Logo_1.png"; //web logo
+import logo from "../../../images/Logo_1.png"; //web logo
 import {
   AppBar,
   Button,

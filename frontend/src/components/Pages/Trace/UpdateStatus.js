@@ -9,8 +9,8 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import steps from '../../Data/SupplyData';
-import BackButton from "../BackButton/BackButton";
+import steps from '../../../Data/SupplyData';
+import BackButton from "../../Elements/BackButton/BackButton";
 
 // Define a CSS keyframes animation for a pulsing effect
 const pulseAnimation = `

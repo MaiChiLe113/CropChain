@@ -11,7 +11,7 @@ import BrandData from "../../../Data/BrandData";
 import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
-import BackButton from "../../BackButton/BackButton";
+import BackButton from "../../Elements/BackButton/BackButton";
 
 // Styled image for brand logo, neat and small, height fixed at 80px
 const Img = styled("img")({

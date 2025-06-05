@@ -1,30 +1,20 @@
 import {
-  AppBar,
-  Button,
-  Tab,
-  Tabs,
-  Toolbar,
-  useMediaQuery,
   Typography,
-    useTheme,
-  Container,
   Grid,
   Card, 
   CardContent,
   CardMedia, 
-  Link,
-
 } from "@mui/material";
-import theme from "../../theme.js";
+
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';
-import PartnerData from '../../Data/PartnerData.js'
-import person1 from '../../images/about2.png';
-import person2 from '../../images/about3.png';
-import person3 from '../../images/about4.png';
-import person4 from '../../images/about5.png';
-import github from '../../images/about6.svg';
+import PartnerData from '../../../Data/PartnerData.js'
+import person1 from '../../../images/about2.png';
+import person2 from '../../../images/about3.png';
+import person3 from '../../../images/about4.png';
+import person4 from '../../../images/about5.png';
+import github from '../../../images/about6.svg';
 import './About.css';
 
 export default function About () {

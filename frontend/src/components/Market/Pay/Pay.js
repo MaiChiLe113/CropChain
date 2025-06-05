@@ -14,7 +14,7 @@ import { styled } from "@mui/material/styles";
 import { useParams, useNavigate } from "react-router-dom";
 import ProductsData from "../../../Data/ProductData";
 import EthIcon from "../../../images/icons/EthIcon.svg";
-import BackButton from "../../BackButton/BackButton";
+import BackButton from "../../Elements/BackButton/BackButton";
 
 const Img = styled("img")({
   width: "100%",

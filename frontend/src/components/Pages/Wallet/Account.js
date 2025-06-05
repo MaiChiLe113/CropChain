@@ -5,7 +5,6 @@ import {
   Avatar,
   IconButton,
   Button,
-  Paper,
   Stack,
   Divider,
   Tooltip,
@@ -14,8 +13,8 @@ import {
 } from "@mui/material";
 
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import QrCode2Icon from "../../images/QRtoGit.png";
-import avatar from "../../images/avatar.jpg"; 
+import QrCode2Icon from "../../../images/QRtoGit.png";
+import avatar from "../../../images/avatar.jpg"; 
 
 import { Link } from "react-router-dom";
 

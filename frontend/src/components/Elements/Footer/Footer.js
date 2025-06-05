@@ -1,12 +1,12 @@
 import React from 'react';
 import { Box, Typography, useTheme, Grid, useMediaQuery } from '@mui/material';
-import PhoneIcon from '../../images/icons/phone-icon';
-import MailIcon from '../../images/icons/mail-icon';
-import AddrIcon from '../../images/icons/addr-icon';
-import FbIcon from '../../images/icons/fb-icon';
-import TwtIcon from '../../images/icons/twt-icon';
-import InsIcon from '../../images/icons/Ins-icon';
-import logo from "../../images/Logo_2.png"; 
+import PhoneIcon from '../../../images/icons/phone-icon';
+import MailIcon from '../../../images/icons/mail-icon';
+import AddrIcon from '../../../images/icons/addr-icon';
+import FbIcon from '../../../images/icons/fb-icon';
+import TwtIcon from '../../../images/icons/twt-icon';
+import InsIcon from '../../../images/icons/Ins-icon';
+import logo from "../../../images/Logo_2.png"; 
 
 const Footer = () => {
   const theme = useTheme();   

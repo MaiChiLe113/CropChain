@@ -3,21 +3,21 @@ import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
-import Navbar from "./components/Navbar/Navbar";
-import Footer from "./components/Footer/Footer";
-import Login from "./components/Login/Login";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Trace from "./components/Trace/Trace";
+import Navbar from "./components/Elements/Navbar/Navbar";
+import Footer from "./components/Elements/Footer/Footer";
+import Login from "./components/Elements/Login/Login";
+import Home from "./components/Pages/Home/Home";
+import About from "./components/Pages/About/About";
+import Trace from "./components/Pages/Trace/Trace";
 import Market from "./components/Market/Market";
-import Signup from "./components/SignUp/Signup";
-import Wallet from "./components/Wallet/Wallet";
+import Signup from "./components/Elements/SignUp/Signup";
+import Wallet from "./components/Pages/Wallet/Wallet";
 import Winmart from "./components/Market/Winmart/Winmart";
-import SupplyChainFlow from './components/Trace/SupplyChainFlow';
-import UpdateStatus from "./components/Trace/UpdateStatus";
-import ProductForm from "./components/Manage/Product";
+import SupplyChainFlow from './components/Pages/Trace/SupplyChainFlow';
+import UpdateStatus from "./components/Pages/Trace/UpdateStatus";
+import ProductForm from "./components/Pages/Manage/Product";
 import ProductDetail from "./components/Market/ProductDetail/ProductDetail";
-import ManageShop from "./components/Manage/ManageShop"
+import ManageShop from "./components/Pages/Manage/ManageShop"
 import Pay from "./components/Market/Pay/Pay";
 
 function App() {
