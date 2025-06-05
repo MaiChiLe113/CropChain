@@ -105,7 +105,7 @@ export default function ManageShop({ id = 1 }) {
          </Box>
 
          {/* Display the filtered product cards in a grid */}
-         <CardGrid data={filteredData} path="/product-form/" label="edit"/>
+         <CardGrid data={filteredData} path="/product-form/" label="Edit"/>
       </Box>
     </Box>
   );
