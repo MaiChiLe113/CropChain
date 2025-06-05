@@ -10,7 +10,7 @@ import TextField from "@mui/material/TextField";
 import BrandData from "../../Data/BrandData";
 import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 // Styled image for brand logo, neat and small, height fixed at 80px
 const Img = styled("img")({
@@ -22,6 +22,8 @@ const Img = styled("img")({
 });
 
 export default function ManageShop({ id = 1 }) {
+
+   const Navigate = useNavigate();
   // Find the brand info by id from BrandData
   const brand = BrandData.find((b) => b.id === id);
 
@@ -75,7 +77,7 @@ export default function ManageShop({ id = 1 }) {
             <Typography variant="h1" fontFamily={"gabarito"}>Your Products</Typography>
             <Button 
                sx={{width:'150px'}}
-               //onClick={() => Navigate('/product-form')}
+               onClick={() => Navigate('/product-form/')}
             >Add Product</Button>
          </Box>
          {/* Search input and filter selection placed side by side */}
@@ -103,7 +105,7 @@ export default function ManageShop({ id = 1 }) {
          </Box>
 
          {/* Display the filtered product cards in a grid */}
-         <CardGrid data={filteredData} />
+         <CardGrid data={filteredData} path="/product-form/" label="edit"/>
       </Box>
     </Box>
   );

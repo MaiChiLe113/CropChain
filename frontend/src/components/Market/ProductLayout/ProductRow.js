@@ -4,7 +4,7 @@ import Grid from "@mui/material/Grid";
 import Card from "./ProductCard.js";
 
 // A grid layout to render product cards in a responsive format
-export default function CardGrid({ data, start, end }) {
+export default function CardGrid({ data, start, end, path, label }) {
   return (
     <Box sx={{ padding: 1 }}>
       {/* Create a responsive grid container */}
@@ -24,6 +24,8 @@ export default function CardGrid({ data, start, end }) {
               image={product.image}
               price={product.price}
               unit={product.unit}
+              path={path}
+              label={label}
             />
           </Grid>
         ))}

@@ -153,7 +153,7 @@ export default function ProductForm() {
         />
       </Box>
 
-      <Button variant="contained" color="primary" onClick={HandleSave}>
+      <Button variant="contained" color="primary" onClick={HandleSave} sx={{marginTop:'20px'}}>
         Submit
       </Button>
     </Box>
