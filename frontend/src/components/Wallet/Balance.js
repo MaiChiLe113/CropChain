@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as d3 from "d3";
-import { data1, data2, data3 } from "../../Data/WalletData";
+import { data1, data2, data3 } from "../../Data/ManageData";
 import {
   Box,
   Typography,
