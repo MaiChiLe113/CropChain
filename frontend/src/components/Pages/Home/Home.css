@@ -1,16 +1,20 @@
 @import url('https://fonts.googleapis.com/css?family=Covered By Your Grace');
   .container{
-    height: 100vh;
+    height: 100%;
     width:100%;
   }
 
+html, body {
+  background-color: white;
+  overflow-x: hidden;
+}
 .cover{
   background-image: url("../../../images/homeimg1.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 h6{
 color: var(--Cream, #FEFAE0);
