@@ -1,6 +1,6 @@
 import "./App.css";
 import React, { useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
 import Navbar from "./components/Elements/Navbar/Navbar";
@@ -19,6 +19,7 @@ import ProductForm from "./components/Pages/Manage/Product";
 import ProductDetail from "./components/Market/ProductDetail/ProductDetail";
 import ManageShop from "./components/Pages/Manage/ManageShop"
 import Pay from "./components/Market/Pay/Pay";
+import ProtectedRoute from "./components/Elements/Navbar/ProtectedRoute";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -27,7 +28,8 @@ function App() {
     setUser(email);
   };
   const handleLogout = () => {
-    setUser(null); // or remove token, clear session, etc.
+    setUser(null); 
+  
   };
 
   const location = useLocation();
@@ -37,6 +39,7 @@ function App() {
     <>
     {!hideNavAndFooter && <Navbar user={user} onLogout={handleLogout}/>}
       <Routes>
+        {/* Public routes */}
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
         <Route path="/signup" element={<Signup onLogin={handleLogin} />} />
 
@@ -51,15 +54,14 @@ function App() {
         <Route path="/buy/:id" element={<ProductDetail />} />
         <Route path="/pay" element={<Pay />} />
 
-        <Route path="/wallet" element={<Wallet />} />
-        <Route path="/winmart/:id" element={<Winmart />} />
-
-        <Route path="/manage-shop" element={<ManageShop/>} />
-        <Route path="/product-form" element={<ProductForm />} />
-        <Route path="/product-form/:id" element={<ProductForm/>} />
-
-
-
+        {/* Protected routes */}
+        <Route element={<ProtectedRoute user={user} />}>
+          <Route path="/wallet" element={<Wallet />} />
+          <Route path="/manage-shop" element={<ManageShop />} />
+          <Route path="/winmart/:id" element={<Winmart />} />
+          <Route path="/product-form" element={<ProductForm />} />
+          <Route path="/product-form/:id" element={<ProductForm/>} />
+        </Route>
 
       </Routes>
       {!hideNavAndFooter && <Footer />}
