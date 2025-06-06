@@ -10,21 +10,24 @@ import {
   ListItemText,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
-import { NavLink } from "react-router-dom"; // <-- Add this import
+import { NavLink } from "react-router-dom";
+import { useProtectedNavAlert } from "./ProtectedNavAlert"; 
 
 const pages = [
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
   { label: "Trace Products", path: "/trace" },
   { label: "Market", path: "/market" },
-  { label: "Wallet", path: "/wallet" },
-  { label: "Manage", path: "/manage-shop" },
+  { label: "Wallet", path: "/wallet", protected: true }, 
+  { label: "Manage", path: "/manage-shop", protected: true },    
 ]; //array of availbable pages
 
-const DrawerComp = () => {
+const DrawerComp = ({ user }) => {
   //state management, useState(true) -> open
   //use setOpenDrawer method to chainge the value of openDrawer
   const [openDrawer, setOpenDrawer] = useState(false);
+
+  const { handleProtectedNav, AlertSnackbar } = useProtectedNavAlert(user);
 
   return (
     <React.Fragment>
@@ -40,14 +43,19 @@ const DrawerComp = () => {
               key={index}
               component={NavLink}
               to={page.path}
-              onClick={() => setOpenDrawer(false)}
+              onClick={(e) => {
+                if (page.protected) {
+                  handleProtectedNav(e, page.path);
+                }
+                setOpenDrawer(false);
+              }}
             >
               <ListItemText primary={page.label} />
             </ListItemButton>
           ))}
         </List>
       </Drawer>
-
+      {AlertSnackbar}
       {/* hamburger menu button */}
       <IconButton // toggle the state of openDrawer when clicked
         sx={{ color: "#FEFAE0", marginLeft: "auto" }}

@@ -64,12 +64,12 @@ function App() {
         <Route path="/buy/:id" element={<ProductDetail />} />
         <Route path="/pay" element={<Pay />} />
         <Route path="/paydone" element={<PayDone />} />
+        <Route path="/winmart/:id" element={<Winmart />} />
 
         {/* Protected routes */}
         <Route element={<ProtectedRoute user={user} />}>
           <Route path="/wallet" element={<Wallet />} />
           <Route path="/manage-shop" element={<ManageShop />} />
-          <Route path="/winmart/:id" element={<Winmart />} />
           <Route path="/product-form" element={<ProductForm />} />
           <Route path="/product-form/:id" element={<ProductForm />} />
         </Route>

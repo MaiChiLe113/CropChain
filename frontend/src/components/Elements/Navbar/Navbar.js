@@ -27,6 +27,9 @@ export default function Header({ user, onLogout }) {
   //bool value fo isMatch, depending on screen width
   const isMatch = useMediaQuery(theme.breakpoints.down("lg"));
 
+  // Snackbar state
+  const [openWarning, setOpenWarning] = React.useState(false);
+
   const { handleProtectedNav, AlertSnackbar } = useProtectedNavAlert(user);
 
   return (
@@ -68,6 +71,13 @@ export default function Header({ user, onLogout }) {
               ) : (
                 <>
                   <Button
+                      sx={{ width: "auto", color: "#FEFAE0" }}
+                      component={NavLink}
+                      to="/login"
+                    >
+                      Log In
+                  </Button>
+                  <Button
                     sx={{ width: "auto", color: "#89B35C" }}
                     color="secondary"
                     component={NavLink}
@@ -77,7 +87,7 @@ export default function Header({ user, onLogout }) {
                   </Button>
                 </>
               )}
-              <DrawerComp />
+              <DrawerComp user={user} />
             </Box>
           ) : (
             //isMatch === false -> render computer layout
