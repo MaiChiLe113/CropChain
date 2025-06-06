@@ -5,14 +5,14 @@ import MuiAlert from "@mui/material/Alert";
 export function useProtectedNavAlert(user) {
   const [openWarning, setOpenWarning] = React.useState(false);
 
-  const handleProtectedNav = (e, path) => {
+  const handleProtectedNav = (e) => {
     if (!user) {
       e.preventDefault();
       setOpenWarning(true);
     }
   };
 
-  const handleCloseWarning = (event, reason) => {
+  const handleCloseWarning = (reason) => {
     if (reason === "clickaway") return;
     setOpenWarning(false);
   };

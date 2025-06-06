@@ -10,15 +10,15 @@ import {
   Radio,
   useTheme,
 } from "@mui/material";
-import { useNavigate, useLocation } from "react-router-dom"; // <-- add useLocation
+import { useNavigate, useLocation } from "react-router-dom"; 
 import BackButton from "../BackButton/BackButton";
 
 const steps = ["Select Role", "Account Info", "Personal Info", "Confirm"];
 
 function Signup({ onLogin }) {
-  // <-- add onLogin prop
+  
   const navigate = useNavigate();
-  const location = useLocation(); // <-- get location
+  const location = useLocation(); // 
   const theme = useTheme();
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
@@ -81,7 +81,7 @@ function Signup({ onLogin }) {
     debounceTimers.current[name] = setTimeout(() => {
       setErrors((prev) => ({
         ...prev,
-        [name]: value === "" ? "" : validate(name, value), // Clear error if field is empty
+        [name]: value === "" ? "" : validate(name, value), 
       }));
     }, 400);
   };
@@ -137,9 +137,9 @@ function Signup({ onLogin }) {
   const handleSubmit = () => {
     console.log("Submitted:", formData);
     if (onLogin) {
-      onLogin(formData.email); // Set user as logged in
+      onLogin(formData.email); 
     }
-    navigate("/"); // Navigate to home page after submit
+    navigate("/"); 
   };
 
   const roles = [
