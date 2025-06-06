@@ -7,6 +7,8 @@ import Balance from "./Balance";
 import TransactionHistory from "./TransactionHistory";
 import Blog from "./Blog";
 
+
+
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -35,9 +37,10 @@ TabPanel.propTypes = {
 
 export default function Wallet() {
   const [value, setValue] = useState(0);
-  const handleChange = (newValue) => {
+  const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
 
   const tabLabels = ["Balance", "History", "Blog", "Account"];
 
@@ -55,7 +58,7 @@ export default function Wallet() {
             display="flex"
             orientation="horizontal"
             value={value}
-            onChange={handleChange}
+            onChange={(event, newValue) => setValue(newValue)}
           >
             {tabLabels.map((label, index) => (
               <Tab key={index} label={label} />

@@ -22,6 +22,11 @@ import Pay from "./components/Market/Pay/Pay";
 import ProtectedRoute from "./components/Elements/Navbar/ProtectedRoute";
 import PayDone from "./components/Market/Pay/PayDone";
 
+// import Account from "./components/Pages/Wallet/Account";
+// import Balance from "./components/Pages/Wallet/Balance";
+// import TransactionHistory from "./components/Pages/Wallet/TransactionHistory";
+// import Blog from "./components/Pages/Wallet/Blog";
+
 function App() {
   const [user, setUser] = useState(null);
 

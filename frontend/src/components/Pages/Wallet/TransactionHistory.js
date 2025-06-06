@@ -101,7 +101,7 @@ export default function TransactionHistory() {
               {/* Right section: amount + download button */}
               <Box display="flex" alignItems="center" gap={1}>
                 <Typography fontWeight={600} color={txn.type === 'credit' ? 'green' : 'red'}>
-                  {txn.type === 'credit' ? '+' : '-'}ETH {txn.amount.toFixed(2)}× 10⁻⁷
+                  {txn.type === 'credit' ? '+' : '-'}ETH {txn.amount.toFixed(2)}
                 </Typography>
                 <IconButton size="small" aria-label="Download transaction">
                   <DownloadIcon fontSize="small" />
