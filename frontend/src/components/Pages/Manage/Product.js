@@ -106,11 +106,6 @@ export default function ProductForm() {
                 border: "1px solid #ccc",
                 padding: 4,
               }}
-              //ts not working, fix later
-              //  onError={(e) => {
-              //    e.target.onerror = null; // Prevents looping
-              //    e.target.src = 'https://via.placeholder.com/200x150?text=Image+not+found';
-              //  }}
             />
           </Box>
         )}
@@ -148,7 +143,7 @@ export default function ProductForm() {
         />
       </Box>
 
-      <Button variant="contained" color="primary" onClick={HandleSave} sx={{marginTop:'20px'}}>
+      <Button variant="contained" color="primary" onClick={HandleSave} sx={{ marginTop: '20px' }}>
         Submit
       </Button>
     </Box>

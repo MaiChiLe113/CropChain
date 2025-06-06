@@ -1,26 +1,29 @@
 import React from "react";
-import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import Box from "@mui/material/Box";
-import { Link } from "react-router-dom";
+import { styled } from "@mui/material/styles"; // Material UI's styling utility
+import Paper from "@mui/material/Paper"; // Styled container for the brand card
+import Typography from "@mui/material/Typography"; // Text styling component
+import Button from "@mui/material/Button"; // Clickable button
+import Box from "@mui/material/Box"; // Layout structuring
+import { Link } from "react-router-dom"; // Navigation utility
 
+// Styled component for brand images
 const Img = styled("img")({
   width: "auto",
   height: 50,
-  objectFit: "cover",
-  margin: "left",
-  marginRight: 10,
+  objectFit: "cover", // Ensures proper image display
+  marginRight: 10, // Adds spacing
 });
 
+// BrandCard component displays brand details and a navigation button
 export default function BrandCard({ data, id }) {
+  // Finds the matching brand object based on the provided ID
   const brand = data.find((product) => product.id === Number(id));
+
   return (
     <>
+      {/* Main card container */}
       <Paper
         sx={{
-          width: "auto",
           display: "flex",
           justifyContent: "space-between",
           gap: 2,
@@ -30,12 +33,15 @@ export default function BrandCard({ data, id }) {
           marginBottom: 2,
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "Center", gap: 1 }}>
+        {/* Brand logo and name */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Img src={brand.image} />
           <Typography variant="h4" fontSize={40}>
             {brand.name}
           </Typography>
         </Box>
+
+        {/* Navigation button to brand shop */}
         <Button
           sx={{ width: "auto" }}
           color={"secondary"}

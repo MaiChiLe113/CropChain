@@ -1,14 +1,17 @@
 @import url('https://fonts.googleapis.com/css?family=Covered By Your Grace');
-  .container{
-    height: 100%;
-    width:100%;
-  }
 
-html, body {
+.container {
+  height: 100%;
+  width: 100%;
+}
+
+html,
+body {
   background-color: white;
   overflow-x: hidden;
 }
-.cover{
+
+.cover {
   background-image: url("../../../images/homeimg1.png");
   background-repeat: no-repeat;
   background-position: center;
@@ -16,96 +19,108 @@ html, body {
   width: 100%;
   height: 100%;
 }
-h6{
-color: var(--Cream, #FEFAE0);
-font-family: Gabarito;
-font-size: 22px;
-font-style: normal;
-font-weight: 400;
+
+h6 {
+  color: var(--Cream, #FEFAE0);
+  font-family: Gabarito;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 400;
 }
 
-.textbox2 h2{
-color: var(--Dark-Green, #386641);
-text-align: center;
-font-family: "Covered By Your Grace";
-font-size: 80px;
-font-style: normal;
-font-weight: 400;
-line-height: normal;
-margin-bottom: 1%;
+.textbox2 h2 {
+  color: var(--Dark-Green, #386641);
+  text-align: center;
+  font-family: "Covered By Your Grace";
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-bottom: 1%;
 }
 
 /* Description */
-.textbox2 h3{
+.textbox2 h3 {
   color: var(--Black-Green, #404A45);
-text-align: center;
-font-family: Gabarito;
-font-size: 26px;
-font-style: normal;
-font-weight: 500;
-line-height:  111.111%;
+  text-align: center;
+  font-family: Gabarito;
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 111.111%;
 }
 
-h1{
-color: var(--Cream, #FEFAE0);
-font-family: "Covered By Your Grace";
-font-size: 96px;
-font-style: normal;
-font-weight: 400;
-line-height: normal;
+h1 {
+  color: var(--Cream, #FEFAE0);
+  font-family: "Covered By Your Grace";
+  font-size: 96px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
 }
-h3{
-color: var(--Cream, #FEFAE0);
-font-family: "Gabarito";
-font-size: 26px;
-font-style: normal;
-font-weight: 400;
+
+h3 {
+  color: var(--Cream, #FEFAE0);
+  font-family: "Gabarito";
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
 }
-.textgroup{
+
+.textgroup {
   display: flex;
-width: 40vw;
-flex-direction: column;
-align-items: center;
-gap: 40px;
-position: absolute;
-left: 50%;
-top: 12%;
+  width: 40vw;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  position: absolute;
+  left: 50%;
+  top: 12%;
 }
-.tick{
+
+.tick {
   width: 50px;
   height: 50px;
 }
 
-@media screen and (max-width: 850px){
-  h1{
+@media screen and (max-width: 850px) {
+  h1 {
     font-size: 40px;
   }
-  h3{
+
+  h3 {
     font-size: 12px;
     font-weight: 200;
   }
-  .img5{
+
+  .img5 {
     display: none;
   }
-  .textgroup{
+
+  .textgroup {
     left: 0;
     width: 100%;
   }
-  h6{
+
+  h6 {
     font-size: 18px;
     font-weight: 200;
   }
-  .tick{
+
+  .tick {
     width: 30px;
     height: 30px;
   }
-.textbox2 h2{
+
+  .textbox2 h2 {
     font-size: 40px;
   }
-  .textbox2 h3{
+
+  .textbox2 h3 {
     font-size: 16px;
   }
-  .container{
+
+  .container {
     height: 60vh;
   }
 }

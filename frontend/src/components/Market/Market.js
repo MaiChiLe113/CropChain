@@ -1,23 +1,24 @@
-import { useNavigate } from "react-router-dom";
-import { Button, Box, Typography } from "@mui/material";
-import ProductsData from "../../Data/ProductData.js";
-import BrandCard from "./Brand Card/BrandCard.js";
-import CardGrid from "./ProductLayout/ProductRow.js";
-import BrandData from "../../Data/BrandData.js";
-import TextField from "@mui/material/TextField";
-import React, { useState } from "react"; 
+import { useNavigate } from "react-router-dom"; // Navigation hook for routing
+import { Button, Box, Typography } from "@mui/material"; // UI components
+import ProductsData from "../../Data/ProductData.js"; // Product dataset
+import BrandCard from "./Brand Card/BrandCard.js"; // Component for displaying brand details
+import CardGrid from "./ProductLayout/ProductRow.js"; // Grid layout for products
+import BrandData from "../../Data/BrandData.js"; // Brand dataset
+import TextField from "@mui/material/TextField"; // Input field for search
+import React, { useState } from "react"; // React state management
 
 export default function Market({ user }) {
-  const [search, setSearch] = useState("");
-  const navigate = useNavigate(); 
+  const [search, setSearch] = useState(""); // State to track search input
+  const navigate = useNavigate(); // Hook for navigating between pages
 
-  // Filter products by title
+  // Filters product list based on search input
   const filteredProducts = ProductsData.filter((item) =>
     (item.title?.toLowerCase() || "").includes(search.toLowerCase())
   );
 
   return (
     <Box sx={{ padding: 2 }}>
+      {/* Search bar and wallet connection button */}
       <Box
         sx={{
           display: "flex",
@@ -28,6 +29,7 @@ export default function Market({ user }) {
           gap: 2,
         }}
       >
+        {/* Search input */}
         <Box sx={{ flexGrow: 1 }}>
           <TextField
             placeholder="Search for products, shops"
@@ -35,6 +37,7 @@ export default function Market({ user }) {
             onChange={(e) => setSearch(e.target.value)}
           />
         </Box>
+        {/* Connect Wallet button */}
         <Button
           onClick={() => navigate(user ? "/wallet" : "/login")}
           sx={{
@@ -47,12 +50,16 @@ export default function Market({ user }) {
           + Connect Wallet
         </Button>
       </Box>
-      <Typography variant={"h4"} fontSize={40} fontWeight={600} marginLeft={2}>
+
+      {/* Welcome message */}
+      <Typography variant="h4" fontSize={40} fontWeight={600} marginLeft={2}>
         Welcome back!
       </Typography>
-      <Typography variant={"h6"} fontSize={25} marginLeft={2}>
+      <Typography variant="h6" fontSize={25} marginLeft={2}>
         Let’s go shopping
       </Typography>
+
+      {/* Display brand sections with product grids */}
       <BrandCard data={BrandData} id={1} />
       <CardGrid data={filteredProducts} start={0} end={6} />
       <BrandCard data={BrandData} id={2} />

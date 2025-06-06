@@ -16,75 +16,78 @@ import ProductsData from "../../../Data/ProductData";
 import EthIcon from "../../../images/icons/EthIcon.svg";
 import BackButton from "../../Elements/BackButton/BackButton";
 
+// Styled component for product images
 const Img = styled("img")({
   width: "100%",
   height: "100%",
-  objectFit: "cover",
+  objectFit: "cover", // Ensures proper scaling
   margin: "auto",
   display: "flex",
 });
 
+// Component for displaying labeled text information
 const TextColumn = ({ label, value }) => (
   <Box display="flex" justifyContent="space-between" alignItems="center">
     <Typography variant="h5" fontSize={20}>
       {label}
     </Typography>
-    <Typography variant="h6" fontSize={20}>
-      {value}
-    </Typography>
+    <Typography variant="h6" fontSize={20}>{value}</Typography>
   </Box>
 );
 
+// Component to display price with Ethereum icon
 const Price = ({ price }) => (
-  <Typography
-    sx={{ display: "flex", alignItems: "center" }}
-    variant="h6"
-    fontSize={20}
-  >
+  <Typography sx={{ display: "flex", alignItems: "center" }} variant="h6" fontSize={20}>
     {price}{" "}
-    <img
-      src={EthIcon}
-      alt="eth"
-      style={{ width: 18, height: 18, marginLeft: 4 }}
-    />
+    <img src={EthIcon} alt="eth" style={{ width: 18, height: 18, marginLeft: 4 }} />
   </Typography>
 );
 
+// Main Checkout Component
 export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
+  // Fetch product details by ID
   const item = ProductsData.find((product) => product.id === Number(id));
+
+  // Calculate total cost
   const productTotal = quantity * item.price;
   const totalPrice = productTotal + ship;
+
   return (
-    <Box padding={2} maxWidth={600} mx="auto">
+    <Box 
+      padding={2} 
+      maxWidth={600} 
+      mx="auto"
+    >
       <BackButton />
       <Typography mt={1} gutterBottom variant="h4" fontSize={40}>
         Check Out
       </Typography>
       <Divider />
 
+      {/* Product Details Card */}
       <Paper sx={{ p: 2, my: 4 }}>
-        <Box
-          display="flex"
-          gap={4}
-          flexDirection={{ xs: "column", md: "row" }}
+        <Box 
+          display="flex" 
+          gap={4} 
+          flexDirection={{ xs: "column", md: "row" }} 
           alignItems="center"
         >
-          <Box
-            maxWidth={200}
-            maxHeight={200}
-            p={1}
-            borderRadius={5}
+          {/* Product Image */}
+          <Box 
+            maxWidth={200} 
+            maxHeight={200} 
+            p={1} 
+            borderRadius={5} 
             border="1px solid #89B35C"
           >
             <Img src={item.image} fit="contain" />
           </Box>
+
+          {/* Product Details */}
           <Box width={300}>
             <TextColumn label="Product" value={item.title} />
             <TextColumn label="Category" value={item.type} />
-            <TextColumn
-              label="Price/Unit"
-              value={<Price price={item.price} />}
-            />
+            <TextColumn label="Price/Unit" value={<Price price={item.price} />} />
             <TextColumn label="Quantity" value={`${quantity} ${item.unit}`} />
             <Divider sx={{ my: 2 }} />
             <TextColumn label="TOTAL" value={<Price price={productTotal} />} />
@@ -93,6 +96,7 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
       </Paper>
 
       <Divider />
+      {/* Shipping Address Section */}
       <Typography mt={2} mb={1} variant="h4" fontSize={30}>
         1. Shipping Address
       </Typography>
@@ -100,52 +104,32 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
         <TextField label="First name *" placeholder="Jenny" fullWidth />
         <TextField label="Last name *" placeholder="Wilson" fullWidth />
       </Box>
-      <TextField
-        label="Your phone number *"
-        placeholder="09xxxxxxxx"
-        fullWidth
-        sx={{ mb: 2 }}
-      />
-      <TextField
-        label="Your address line 1 *"
-        placeholder="Street name & number"
-        fullWidth
-        sx={{ mb: 2 }}
-      />
-      <TextField
-        label="Your address line 2 (optional)"
-        placeholder="Apartment, suite, unit, etc."
-        fullWidth
-        sx={{ mb: 2 }}
-      />
+      <TextField label="Your phone number *" placeholder="09xxxxxxxx" fullWidth sx={{ mb: 2 }} />
+      <TextField label="Your address line 1 *" placeholder="Street name & number" fullWidth sx={{ mb: 2 }} />
+      <TextField label="Your address line 2 (optional)" placeholder="Apartment, suite, unit, etc." fullWidth sx={{ mb: 2 }} />
       <Box display="flex" gap={2} mb={2}>
         <TextField label="City *" placeholder="New York" fullWidth />
         <TextField label="State *" placeholder="NY" fullWidth />
         <TextField label="Country *" placeholder="United States" fullWidth />
       </Box>
 
+      {/* Payment Method Section */}
       <Typography mt={4} mb={1} variant="h4" fontSize={30}>
         2. Payment Method
       </Typography>
       <FormGroup>
-        <FormControlLabel
-          required
-          control={<Checkbox size="large" />}
-          label="Your linked wallet (0x1234abcd...)"
-        />
+        <FormControlLabel required control={<Checkbox size="large" />} label="Your linked wallet (0x1234abcd...)" />
       </FormGroup>
 
+      {/* Order Review Section */}
       <Typography mt={4} mb={1} variant="h4" fontSize={30}>
         3. Review Your Order
       </Typography>
       <TextColumn label="Products" value={<Price price={productTotal} />} />
       <TextColumn label="Shipping" value={<Price price={ship} />} />
-      <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        mb={1}
-      >
+
+      {/* Total Price Calculation */}
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
         <Typography fontWeight="bold" variant="h5" fontSize={25}>
           TOTAL
         </Typography>
@@ -156,13 +140,8 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
       </Box>
 
       <Divider />
-      <Button
-        sx={{ height: 50, mt: 2 }}
-        variant="contained"
-        color="primary"
-        component={NavLink}
-        to="/paydone"
-      >
+      {/* Payment Confirmation Button */}
+      <Button sx={{ height: 50, mt: 2 }} variant="contained" color="primary" component={NavLink} to="/paydone">
         Confirm Payment
       </Button>
     </Box>
