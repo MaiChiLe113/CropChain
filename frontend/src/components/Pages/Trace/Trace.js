@@ -48,7 +48,8 @@ return (
                 <p style={{textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic', justifyContent: 'center', display: 'flex', flexDirection: 'column', color: '#878680', fontSize: 14, fontFamily: 'Gabarito', fontWeight: '400', wordWrap: 'break-word'}}>or</p>
             <Button className="button-trace"
             component={Link}
-             to="/update"            
+             to="/update" 
+             disabled={!qrCode}           
             >Upload Product Status</Button>
 
             
