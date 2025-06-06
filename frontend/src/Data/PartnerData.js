@@ -8,7 +8,7 @@ const partners = [
     logo: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjx_SqljquLHWzOTtZJUyg2xVx3B_9Nq5Sim5DDALCYrKRuuIO7O9Oj0Tq8Y84M9YGrrfe5JKlAR7-33X1ECn961mmVvnGZztVZoFhLWtTdS7gL5f63hiryqCbAtt7VbvBuOxT2_m5pl2kA5mNC_YyOHGCFtoMX64lOltOloQex-d3F5A--afEXYwuKOKxl/s800/logo-wineco2-compressed.jpg"
   },
   {
-    name: "Bác Tôm",
+    name: "Uncle Tom",
     logo: "https://bactom.com/wp-content/uploads/2022/05/logo.png"
   },
   {
@@ -24,7 +24,7 @@ const partners = [
     logo: "https://static.wixstatic.com/media/3f71b2_41949208ccdb4033806c6df1eaf96fcd~mv2.png/v1/fit/w_2500,h_1330,al_c/3f71b2_41949208ccdb4033806c6df1eaf96fcd~mv2.png"
   },
   {
-    name: "Sói Biển",
+    name: "Sea Wolf",
     logo: "https://media.loveitopcdn.com/3807/logo-soi-bien-compressed.jpg"
   },
   {
@@ -39,11 +39,6 @@ const partners = [
     name: "Happy Vegi",
     logo: "https://happyvegi.com/wp-content/uploads/2023/05/cropped-happy-vegi-logo-256x256.png"
   },
-  {
-    name: "Nông Sản Nhà Quê",
-    logo: "https://bssc.vn/cdn-cgi/imagedelivery/bGg6GA6JtUhu5p48UlQK5Q/e03e03d2-f3fb-4a9e-de9f-6a25de24bd00/w=1024"
-  },
-  
 ];
 
 export default partners;

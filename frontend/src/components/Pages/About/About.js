@@ -138,11 +138,11 @@ return(
         <Box mt={8} style={{ justifyContent: 'center', alignItems: 'center', marginTop: '0'}}>
             <Grid container spacing={3} justifyContent="center">
                 {PartnerData.map((partner, index) => (
-                    <Grid item xs={12} sm={6} md={4} lg={3} xl={3} key={index}>
+                    <Grid item xs={12} sm={6} md={4} lg={4} xl={3} key={index}>
                         <Card 
                             sx={{
                                 height: 220,
-                                width: 200,
+                                width: 220,
                                 display: 'flex',
                                 flexDirection: 'column',
                                 alignItems: 'center',
@@ -215,7 +215,7 @@ return(
         </Box>
 
 
-        {/* Page Github */}
+        {/* Page our work */}
         <div style={{height: '50px', width: '100%'}}></div> 
         <div className="title" style={{fontFamily: "Covered By Your Grace"}}>See Our Work</div>
         
@@ -225,7 +225,7 @@ return(
                 title="Figma"
                 description="This is where the magic begins! Explore our most original designs and protoypes!"
                 imageSrc={figma}
-                link="#"
+                link="https://www.figma.com/design/bMn4GLC6ttgl3s8mzWY4QJ/Block-Blast?node-id=3-9617&p=f&t=Y5CXn4TApSGv71p6-0"
             />
             <InfoCard 
                 title="Github"
