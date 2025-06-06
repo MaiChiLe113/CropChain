@@ -65,7 +65,12 @@ const FinanceSummary = () => (
         <StatCard title="Incomes" amount="ETH 1200" change="27" isPositive />
       </Grid>
       <Grid item xs={12} sm={12} md={6}>
-        <StatCard title="Expenses" amount="ETH 285" change="23.75" isPositive={false} />
+        <StatCard
+          title="Expenses"
+          amount="ETH 285"
+          change="23.75"
+          isPositive={false}
+        />
       </Grid>
     </Grid>
   </Box>
@@ -94,7 +99,7 @@ export default function Balance() {
             fontFamily: "Gabarito",
           }}
         >
-          Your Financial Overview Value × 10⁻⁷
+          Your Financial Overview
         </Typography>
         <FinanceSummary />
       </Box>

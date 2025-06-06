@@ -1,10 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  Button,
-  Box,
-  Typography,
-  
-} from "@mui/material";
+import { Button, Box, Typography } from "@mui/material";
 import ProductsData from "../../Data/ProductData.js";
 import BrandCard from "./Brand Card/BrandCard.js";
 import CardGrid from "./ProductLayout/ProductRow.js";
@@ -16,9 +11,8 @@ export default function Market() {
   const [search, setSearch] = useState(""); // <-- Add this
 
   // Filter products by title
-  const filteredProducts = ProductsData.filter(
-    (item) =>
-      (item.title?.toLowerCase() || "").includes(search.toLowerCase())
+  const filteredProducts = ProductsData.filter((item) =>
+    (item.title?.toLowerCase() || "").includes(search.toLowerCase())
   );
 
   return (
@@ -50,15 +44,23 @@ export default function Market() {
             boxShadow: "0 10px 20px rgba(22, 27, 23, 0.25)",
           }}
         >
-         + Connect Wallet
+          + Connect Wallet
         </Button>
       </Box>
-      <Typography variant={"h4"} fontSize={40} fontWeight={600} marginLeft={2}>Welcome back!</Typography>
-      <Typography variant={"h6"} fontSize={25} marginLeft={2}>Let’s go shopping</Typography>
-      <BrandCard data={BrandData} start={0} end={1} />
+      <Typography variant={"h4"} fontSize={40} fontWeight={600} marginLeft={2}>
+        Welcome back!
+      </Typography>
+      <Typography variant={"h6"} fontSize={25} marginLeft={2}>
+        Let’s go shopping
+      </Typography>
+      <BrandCard data={BrandData} id={1} />
       <CardGrid data={filteredProducts} start={0} end={6} />
-      <BrandCard data={BrandData} start={1} end={2} />
+      <BrandCard data={BrandData} id={2} />
       <CardGrid data={filteredProducts} start={10} end={16} />
+      <BrandCard data={BrandData} id={3} />
+      <CardGrid data={filteredProducts} start={20} end={26} />
+      <BrandCard data={BrandData} id={4} />
+      <CardGrid data={filteredProducts} start={30} end={36} />
     </Box>
   );
 }

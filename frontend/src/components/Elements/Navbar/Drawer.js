@@ -18,24 +18,20 @@ const pages = [
   { label: "Trace Products", path: "/trace" },
   { label: "Market", path: "/market" },
   { label: "Wallet", path: "/wallet" },
-  { label: "Manage", path: "/buy" },
-
-
-];   //array of availbable pages
+  { label: "Manage", path: "/manage-shop" },
+]; //array of availbable pages
 
 const DrawerComp = () => {
-
   //state management, useState(true) -> open
   //use setOpenDrawer method to chainge the value of openDrawer
-  const [openDrawer, setOpenDrawer] = useState(false);    
+  const [openDrawer, setOpenDrawer] = useState(false);
 
   return (
     <React.Fragment>
-
       <Drawer
-        anchor="left"   //left side of screen
-        open={openDrawer}       //component is controlled by state, openDrawer === true -> open
-        onClose={() => setOpenDrawer(false)}      //close the drawer when clicked outside range
+        anchor="left" //left side of screen
+        open={openDrawer} //component is controlled by state, openDrawer === true -> open
+        onClose={() => setOpenDrawer(false)} //close the drawer when clicked outside range
       >
         <List>
           {pages.map((page, index) => (
@@ -53,7 +49,7 @@ const DrawerComp = () => {
       </Drawer>
 
       {/* hamburger menu button */}
-      <IconButton       // toggle the state of openDrawer when clicked
+      <IconButton // toggle the state of openDrawer when clicked
         sx={{ color: "#FEFAE0", marginLeft: "auto" }}
         onClick={() => setOpenDrawer(!openDrawer)}
       >

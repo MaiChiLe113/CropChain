@@ -3,9 +3,7 @@ import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
-import theme from "../../../theme.js";
 import { Link } from "react-router-dom";
 
 const Img = styled("img")({
@@ -16,38 +14,37 @@ const Img = styled("img")({
   marginRight: 10,
 });
 
-export default function BrandCard({ data, start, end }) {
+export default function BrandCard({ data, id }) {
+  const brand = data.find((product) => product.id === Number(id));
   return (
     <>
-    {data.slice(start, end).map((brand) => (
-    <Paper
-      sx={{
-        width: "auto",
-        display: "flex",
-        justifyContent: "space-between",
-        gap: 2,
-        margin: "auto",
-        padding: 2,
-        marginTop: 4,
-        marginBottom: 2,
-      }}
-    >
-      <Box sx={{ display: "flex", alignItems: "Center", gap: 1 }}>
-        <Img src={brand.image} />
-        <Typography variant="h4" fontSize={40}>
-          {brand.name}
-        </Typography>
-      </Box>
-      <Button
-        sx={{ width: "auto" }}
-        color={"secondary"}
-        component={Link}
-        to={`/winmart/${brand.id}`}
+      <Paper
+        sx={{
+          width: "auto",
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 2,
+          margin: "auto",
+          padding: 2,
+          marginTop: 4,
+          marginBottom: 2,
+        }}
       >
-        Go To Shop &gt;
-      </Button>
-    </Paper>
-    ))}
+        <Box sx={{ display: "flex", alignItems: "Center", gap: 1 }}>
+          <Img src={brand.image} />
+          <Typography variant="h4" fontSize={40}>
+            {brand.name}
+          </Typography>
+        </Box>
+        <Button
+          sx={{ width: "auto" }}
+          color={"secondary"}
+          component={Link}
+          to={`/winmart/${brand.id}`}
+        >
+          Go To Shop &gt;
+        </Button>
+      </Paper>
     </>
   );
 }

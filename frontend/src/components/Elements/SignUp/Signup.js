@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from "react";
 import {
   Stepper,
   Step,
@@ -8,30 +8,30 @@ import {
   Typography,
   TextField,
   Radio,
-  ButtonBase,
   useTheme,
-} from '@mui/material';
+} from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom"; // <-- add useLocation
 import BackButton from "../BackButton/BackButton";
 
-const steps = ['Select Role', 'Account Info', 'Personal Info', 'Confirm'];
+const steps = ["Select Role", "Account Info", "Personal Info", "Confirm"];
 
-function Signup({ onLogin }) { // <-- add onLogin prop
+function Signup({ onLogin }) {
+  // <-- add onLogin prop
   const navigate = useNavigate();
   const location = useLocation(); // <-- get location
   const theme = useTheme();
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({
-    role: '',
-    email: '',
-    password: '',
-    name: '',
-    age: '',     
-    phone: '',
-    office: '',
+    role: "",
+    email: "",
+    password: "",
+    name: "",
+    age: "",
+    phone: "",
+    office: "",
   });
 
-  const [pendingRole, setPendingRole] = useState('');
+  const [pendingRole, setPendingRole] = useState("");
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const debounceTimers = useRef({});
@@ -62,7 +62,9 @@ function Signup({ onLogin }) { // <-- add onLogin prop
       case "phone":
         return regex.phone.test(value) ? "" : "Enter a valid phone number";
       case "office":
-        return regex.office.test(value) ? "" : "Office name must be at least 2 characters";
+        return regex.office.test(value)
+          ? ""
+          : "Office name must be at least 2 characters";
       default:
         return "";
     }
@@ -74,7 +76,8 @@ function Signup({ onLogin }) { // <-- add onLogin prop
     setFormData((prev) => ({ ...prev, [name]: value }));
     setTouched((prev) => ({ ...prev, [name]: true }));
 
-    if (debounceTimers.current[name]) clearTimeout(debounceTimers.current[name]);
+    if (debounceTimers.current[name])
+      clearTimeout(debounceTimers.current[name]);
     debounceTimers.current[name] = setTimeout(() => {
       setErrors((prev) => ({
         ...prev,
@@ -132,41 +135,26 @@ function Signup({ onLogin }) { // <-- add onLogin prop
   };
 
   const handleSubmit = () => {
-    console.log('Submitted:', formData);
+    console.log("Submitted:", formData);
     if (onLogin) {
       onLogin(formData.email); // Set user as logged in
     }
-    navigate('/'); // Navigate to home page after submit
+    navigate("/"); // Navigate to home page after submit
   };
 
   const roles = [
-    { label: 'I am a Customer', value: 'customer' },
-    { label: 'I work for the Company', value: 'employee' },
+    { label: "I am a Customer", value: "customer" },
+    { label: "I work for the Company", value: "employee" },
   ];
 
   // Dynamic steps based on role
   const getSteps = () => {
     if (pendingRole === "employee" || formData.role === "employee") {
-      return [
-        "Select Role",
-        "Account Info",
-        "Company Info",
-        "Confirm"
-      ];
+      return ["Select Role", "Account Info", "Company Info", "Confirm"];
     } else if (pendingRole === "customer" || formData.role === "customer") {
-      return [
-        "Select Role",
-        "Account Info",
-        "Personal Info",
-        "Confirm"
-      ];
+      return ["Select Role", "Account Info", "Personal Info", "Confirm"];
     }
-    return [
-      "Select Role",
-      "Account Info",
-      "Info",
-      "Confirm"
-    ];
+    return ["Select Role", "Account Info", "Info", "Confirm"];
   };
 
   const renderStepContent = (stepIndex) => {
@@ -207,22 +195,26 @@ function Signup({ onLogin }) { // <-- add onLogin prop
                       onChange={() => setPendingRole(role.value)}
                       sx={{
                         color: theme.palette.info,
-                        '&.Mui-checked': {
-                          color: theme.palette.secondary.main}
+                        "&.Mui-checked": {
+                          color: theme.palette.secondary.main,
+                        },
                       }}
                     />
-                    <Typography 
+                    <Typography
                       variant="h5"
                       sx={{
-                        color: selected ? theme.palette.secondary.main : theme.palette.info
+                        color: selected
+                          ? theme.palette.secondary.main
+                          : theme.palette.info,
                       }}
-                    >{role.label}</Typography>
+                    >
+                      {role.label}
+                    </Typography>
                   </Box>
                 );
               })}
             </Box>
           </>
-
         );
       case 1:
         return (
@@ -257,7 +249,8 @@ function Signup({ onLogin }) { // <-- add onLogin prop
         return (
           <>
             <Typography variant="h6" gutterBottom>
-              Step 3: {formData.role === "employee" ? "Company Info" : "Personal Info"}
+              Step 3:{" "}
+              {formData.role === "employee" ? "Company Info" : "Personal Info"}
             </Typography>
             {formData.role === "employee" ? (
               <>
@@ -315,23 +308,35 @@ function Signup({ onLogin }) { // <-- add onLogin prop
             <Typography variant="h6" gutterBottom>
               Step 4: Confirm Details
             </Typography>
-            <Typography><strong>Role:</strong> {formData.role}</Typography>
-            <Typography><strong>Email:</strong> {formData.email}</Typography>
+            <Typography>
+              <strong>Role:</strong> {formData.role}
+            </Typography>
+            <Typography>
+              <strong>Email:</strong> {formData.email}
+            </Typography>
             {formData.role === "employee" ? (
               <>
-                <Typography><strong>Office:</strong> {formData.office}</Typography>
-                <Typography><strong>Phone:</strong> {formData.phone}</Typography>
+                <Typography>
+                  <strong>Office:</strong> {formData.office}
+                </Typography>
+                <Typography>
+                  <strong>Phone:</strong> {formData.phone}
+                </Typography>
               </>
             ) : (
               <>
-                <Typography><strong>Name:</strong> {formData.name}</Typography>
-                <Typography><strong>Age:</strong> {formData.age}</Typography>
+                <Typography>
+                  <strong>Name:</strong> {formData.name}
+                </Typography>
+                <Typography>
+                  <strong>Age:</strong> {formData.age}
+                </Typography>
               </>
             )}
           </>
         );
       default:
-        return 'Unknown step';
+        return "Unknown step";
     }
   };
 
@@ -343,10 +348,21 @@ function Signup({ onLogin }) { // <-- add onLogin prop
   }, [location.state]);
 
   return (
-    <Box sx={{ width: '100%', maxWidth: 500, mx: 'auto', p: 3, alignContent:'center', marginTop:'5%' }}>
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: 500,
+        mx: "auto",
+        p: 3,
+        alignContent: "center",
+        marginTop: "5%",
+      }}
+    >
       <BackButton sx={{ width: "auto" }} />
 
-      <Typography variant="h4" fontSize={50} sx={{ margin: '20px' }}>Sign Up</Typography>
+      <Typography variant="h4" fontSize={50} sx={{ margin: "20px" }}>
+        Sign Up
+      </Typography>
 
       <Stepper activeStep={step} alternativeLabel>
         {getSteps().map((label) => (
@@ -358,7 +374,7 @@ function Signup({ onLogin }) { // <-- add onLogin prop
 
       <Box mt={4}>{renderStepContent(step)}</Box>
 
-      <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
+      <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
         <Button
           color="inherit"
           disabled={step === 0}
@@ -367,7 +383,7 @@ function Signup({ onLogin }) { // <-- add onLogin prop
         >
           Back to previous step
         </Button>
-        <Box sx={{ flex: '1 1 auto' }} />
+        <Box sx={{ flex: "1 1 auto" }} />
         {step < getSteps().length - 1 && (
           <Button
             variant="contained"
@@ -383,20 +399,26 @@ function Signup({ onLogin }) { // <-- add onLogin prop
             Submit
           </Button>
         )}
-
-
       </Box>
-        <Box sx={{display:"flex", justifyContent: 'center', alignItems:'center', mt: 1}}>
-          <Typography 
-            variant="h5"
-            color="theme.palette.primary"
-          >Already have an account?</Typography>
-          <Button 
-            variant="text" 
-            sx={{width:'auto', ml:1}}
-            onClick={() => navigate('/login')}
-            >Log in!</Button>
-        </Box>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          mt: 1,
+        }}
+      >
+        <Typography variant="h5" color="theme.palette.primary">
+          Already have an account?
+        </Typography>
+        <Button
+          variant="text"
+          sx={{ width: "auto", ml: 1 }}
+          onClick={() => navigate("/login")}
+        >
+          Log in!
+        </Button>
+      </Box>
     </Box>
   );
 }

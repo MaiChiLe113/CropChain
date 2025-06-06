@@ -1,17 +1,14 @@
 import React from "react";
-import Card from "../ProductLayout/ProductCard";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import { styled } from "@mui/material/styles";
 import ProductsData from "../../../Data/ProductData";
 import { Typography } from "@mui/material";
-import { Title } from "@mui/icons-material";
 import Button from "@mui/material/Button";
 import EthIcon from "../../../images/icons/EthIcon.svg";
 import CopyIcon from "../../../images/icons/CopyIcon.svg";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
-import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import BackButton from "../../Elements/BackButton/BackButton";
@@ -28,15 +25,17 @@ const Img = styled("img")({
 
 export default function ProductDetail() {
   // Get the product with its id from ProductsData
-  const {id} = useParams();
+  const { id } = useParams();
   const item = ProductsData.find((product) => product.id === Number(id));
-  const navigate = useNavigate();
+  const handleCopy = () => {
+    navigator.clipboard.writeText(item.code);
+  };
 
   return (
     <Box padding={2}>
       {/* Back button */}
-      <BackButton/>
-      
+      <BackButton />
+
       {/* Main container */}
       <Box
         padding={2}
@@ -45,7 +44,7 @@ export default function ProductDetail() {
         alignItems="center"
       >
         {/* Centered grid for image and product details */}
-        <Box display="flex" justifyContent="center">
+        <Box display="flex">
           <Grid container spacing={4} alignItems="center">
             {/* Left column: product image */}
             <Grid item xs={12} md={6}>
@@ -67,7 +66,11 @@ export default function ProductDetail() {
                   <Typography variant="h6" fontSize={50}>
                     {item.price}
                   </Typography>
-                  <img src={EthIcon} style={{ width: 40, height: 40 }} />
+                  <img
+                    src={EthIcon}
+                    alt="eth"
+                    style={{ width: 40, height: 40 }}
+                  />
                 </Box>
 
                 {/* Product category, unit and stock */}
@@ -81,11 +84,43 @@ export default function ProductDetail() {
                   Remaining: {item.stock}
                 </Typography>
 
+                {/* Copy product code button */}
+                <Box
+                  marginBottom={2}
+                  display="flex"
+                  alignItems="center"
+                  gap={2}
+                >
+                  <Typography
+                    variant="h4"
+                    sx={{ fontSize: 15, fontWeight: 300 }}
+                  >
+                    Product code: {item.code}
+                  </Typography>
+                  <Button
+                    sx={{ width: "auto" }}
+                    color="info"
+                    variant="outlined"
+                    onClick={handleCopy}
+                  >
+                    <img
+                      src={CopyIcon}
+                      alt="Copy icon"
+                      style={{ width: 15, height: 15, marginRight: 10 }}
+                    />{" "}
+                    Copy
+                  </Button>
+                </Box>
+
                 {/* Divider line */}
                 <Divider></Divider>
 
                 {/* Quantity input */}
-                <TextField label={"Quantity"} type="number" sx={{ marginTop: 2 }}></TextField>
+                <TextField
+                  label={"Quantity"}
+                  type="number"
+                  sx={{ marginTop: 2 }}
+                ></TextField>
 
                 {/* Buy and Add to Cart buttons */}
                 <Box
@@ -97,27 +132,16 @@ export default function ProductDetail() {
                     gap: 1,
                   }}
                 >
-                  <Button component={Link}
-          to="/pay" fullWidth sx={{ fontSize: 20, height: 60 }}>
+                  <Button
+                    component={Link}
+                    to="/pay"
+                    fullWidth
+                    sx={{ fontSize: 20, height: 60 }}
+                  >
                     Buy Now
                   </Button>
                   <Button fullWidth sx={{ height: 60 }} color="secondary">
                     Add To Cart
-                  </Button>
-                </Box>
-
-                {/* Copy product code button */}
-                <Box display="flex" alignItems="center" gap={2}>
-                  <Button
-                    sx={{ width: "auto", marginTop: 2 }}
-                    color="info"
-                    variant="text"
-                  >
-                    <img
-                      src={CopyIcon}
-                      style={{ width: 15, height: 15, marginRight: 10 }}
-                    />{" "}
-                    Copy Product Code
                   </Button>
                 </Box>
               </Box>
@@ -127,7 +151,7 @@ export default function ProductDetail() {
 
         {/* Description section (placed below the Grid) */}
         <Box
-          marginTop={2}
+          marginTop={4}
           maxWidth={870}
           padding={2}
           borderRadius={5}

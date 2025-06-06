@@ -1,6 +1,6 @@
 import "./App.css";
 import React, { useState } from "react";
-import { Route, Routes, useNavigate } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
 import Navbar from "./components/Elements/Navbar/Navbar";
@@ -13,13 +13,14 @@ import Market from "./components/Market/Market";
 import Signup from "./components/Elements/SignUp/Signup";
 import Wallet from "./components/Pages/Wallet/Wallet";
 import Winmart from "./components/Market/Winmart/Winmart";
-import SupplyChainFlow from './components/Pages/Trace/SupplyChainFlow';
+import SupplyChainFlow from "./components/Pages/Trace/SupplyChainFlow";
 import UpdateStatus from "./components/Pages/Trace/UpdateStatus";
 import ProductForm from "./components/Pages/Manage/Product";
 import ProductDetail from "./components/Market/ProductDetail/ProductDetail";
-import ManageShop from "./components/Pages/Manage/ManageShop"
+import ManageShop from "./components/Pages/Manage/ManageShop";
 import Pay from "./components/Market/Pay/Pay";
 import ProtectedRoute from "./components/Elements/Navbar/ProtectedRoute";
+import PayDone from "./components/Market/Pay/PayDone";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -28,16 +29,18 @@ function App() {
     setUser(email);
   };
   const handleLogout = () => {
-    setUser(null); 
-  
+    setUser(null);
   };
 
   const location = useLocation();
-  const hideNavAndFooter = location.pathname === '/login' || location.pathname === '/signup';
+  const hideNavAndFooter =
+    location.pathname === "/login" ||
+    location.pathname === "/signup" ||
+    location.pathname === "/paydone";
 
   return (
     <>
-    {!hideNavAndFooter && <Navbar user={user} onLogout={handleLogout}/>}
+      {!hideNavAndFooter && <Navbar user={user} onLogout={handleLogout} />}
       <Routes>
         {/* Public routes */}
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
@@ -45,14 +48,22 @@ function App() {
 
         <Route path="/" element={<Home />} />
         <Route path="/About" element={<About />} />
-        
+
         <Route path="/Trace" element={<Trace />} />
         <Route path="/supply" element={<SupplyChainFlow />} />
-        <Route path="/update" element={<UpdateStatus onUpdate={(stepIndex, data) => console.log(stepIndex, data)} />} />
+        <Route
+          path="/update"
+          element={
+            <UpdateStatus
+              onUpdate={(stepIndex, data) => console.log(stepIndex, data)}
+            />
+          }
+        />
 
         <Route path="/Market" element={<Market />} />
         <Route path="/buy/:id" element={<ProductDetail />} />
         <Route path="/pay" element={<Pay />} />
+        <Route path="/paydone" element={<PayDone />} />
 
         {/* Protected routes */}
         <Route element={<ProtectedRoute user={user} />}>
@@ -60,9 +71,8 @@ function App() {
           <Route path="/manage-shop" element={<ManageShop />} />
           <Route path="/winmart/:id" element={<Winmart />} />
           <Route path="/product-form" element={<ProductForm />} />
-          <Route path="/product-form/:id" element={<ProductForm/>} />
+          <Route path="/product-form/:id" element={<ProductForm />} />
         </Route>
-
       </Routes>
       {!hideNavAndFooter && <Footer />}
     </>

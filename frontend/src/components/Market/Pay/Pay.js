@@ -11,7 +11,7 @@ import {
   Checkbox,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
-import { useParams, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import ProductsData from "../../../Data/ProductData";
 import EthIcon from "../../../images/icons/EthIcon.svg";
 import BackButton from "../../Elements/BackButton/BackButton";
@@ -36,16 +36,24 @@ const TextColumn = ({ label, value }) => (
 );
 
 const Price = ({ price }) => (
-  <Typography variant="h6" fontSize={20}>
-    {price} <img src={EthIcon} alt="eth" style={{ width: 20, height: 20 }} />
+  <Typography
+    sx={{ display: "flex", alignItems: "center" }}
+    variant="h6"
+    fontSize={20}
+  >
+    {price}{" "}
+    <img
+      src={EthIcon}
+      alt="eth"
+      style={{ width: 18, height: 18, marginLeft: 4 }}
+    />
   </Typography>
 );
 
-export default function Pay() {
-  const { id } = useParams();
-  const item = ProductsData.find((product) => product.id === 3);
-  const navigate = useNavigate();
-
+export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
+  const item = ProductsData.find((product) => product.id === Number(id));
+  const productTotal = quantity * item.price;
+  const totalPrice = productTotal + ship;
   return (
     <Box padding={2} maxWidth={600} mx="auto">
       <BackButton />
@@ -77,12 +85,9 @@ export default function Pay() {
               label="Price/Unit"
               value={<Price price={item.price} />}
             />
-            <TextColumn label="Quantity" value={`3 ${item.unit}`} />
+            <TextColumn label="Quantity" value={`${quantity} ${item.unit}`} />
             <Divider sx={{ my: 2 }} />
-            <TextColumn fontWeight="bold"
-              label="TOTAL"
-              value={<Price price={item.price} />}
-            />
+            <TextColumn label="TOTAL" value={<Price price={productTotal} />} />
           </Box>
         </Box>
       </Paper>
@@ -95,6 +100,12 @@ export default function Pay() {
         <TextField label="First name *" placeholder="Jenny" fullWidth />
         <TextField label="Last name *" placeholder="Wilson" fullWidth />
       </Box>
+      <TextField
+        label="Your phone number *"
+        placeholder="09xxxxxxxx"
+        fullWidth
+        sx={{ mb: 2 }}
+      />
       <TextField
         label="Your address line 1 *"
         placeholder="Street name & number"
@@ -127,8 +138,8 @@ export default function Pay() {
       <Typography mt={4} mb={1} variant="h4" fontSize={30}>
         3. Review Your Order
       </Typography>
-      <TextColumn label="Products" value={<Price price={item.price} />} />
-      <TextColumn label="Shipping" value={<Price price={"0"} />} />
+      <TextColumn label="Products" value={<Price price={productTotal} />} />
+      <TextColumn label="Shipping" value={<Price price={ship} />} />
       <Box
         display="flex"
         justifyContent="space-between"
@@ -139,8 +150,8 @@ export default function Pay() {
           TOTAL
         </Typography>
         <Typography fontWeight={"bold"} variant="h6" fontSize={25}>
-          {item.price}
-          <img src={EthIcon} style={{ width: 20, height: 20 }} />
+          {totalPrice}
+          <img src={EthIcon} alt="eth" style={{ width: 20, height: 20 }} />
         </Typography>
       </Box>
 
@@ -149,7 +160,8 @@ export default function Pay() {
         sx={{ height: 50, mt: 2 }}
         variant="contained"
         color="primary"
-        onClick={() => navigate("/confirmation")}
+        component={NavLink}
+        to="/paydone"
       >
         Confirm Payment
       </Button>

@@ -14,10 +14,9 @@ import {
 
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import QrCode2Icon from "../../../images/QRtoGit.png";
-import avatar from "../../../images/avatar.jpg"; 
+import avatar from "../../../images/avatar.jpg";
 
 import { Link } from "react-router-dom";
-
 
 export default function Account() {
   const theme = useTheme();
@@ -49,12 +48,22 @@ export default function Account() {
       />
 
       {/* Account Name */}
-      <Typography variant="h3" fontWeight="bold" gutterBottom fontFamily={'Gabarito'}>
+      <Typography
+        variant="h3"
+        fontWeight="bold"
+        gutterBottom
+        fontFamily={"Gabarito"}
+      >
         Cardi B
       </Typography>
 
       {/* Wallet Address */}
-      <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="center"
+        spacing={1}
+      >
         <Typography
           variant="body2"
           sx={{
@@ -74,24 +83,24 @@ export default function Account() {
       <Divider sx={{ my: 2 }} />
 
       {/* QR Code */}
-      <Box         
+      <Box
         component={Link}
         to="https://github.com/COS30049-SUVHN/group-project-may-2025-gr6/tree/main/frontend"
         target="_blank"
-        >
-      <Box
-        component="img"
-        src={QrCode2Icon}
-        alt="QR Code"
-        sx={{
-          width: isMobile ? 180 : 220,
-          height: isMobile ? 180 : 220,
-          mx: "auto",
-          mb: 2,
-          borderRadius: 2,
-          border: "2px solid #ccc",
-        }}
-      />
+      >
+        <Box
+          component="img"
+          src={QrCode2Icon}
+          alt="QR Code"
+          sx={{
+            width: isMobile ? 180 : 220,
+            height: isMobile ? 180 : 220,
+            mx: "auto",
+            mb: 2,
+            borderRadius: 2,
+            border: "2px solid #ccc",
+          }}
+        />
       </Box>
 
       {/* Full address */}
@@ -104,15 +113,15 @@ export default function Account() {
           display: "block",
         }}
       >
-      Wallet address:  {walletAddress}
+        Wallet address: {walletAddress}
       </Typography>
 
       {/* Buttons */}
       <Stack spacing={2}>
-        <Button variant="outlined"  fullWidth>
+        <Button variant="outlined" fullWidth>
           Show private key
         </Button>
-        <Button variant="outlined"  fullWidth>
+        <Button variant="outlined" fullWidth>
           Show Secret Recovery Phrase
         </Button>
       </Stack>

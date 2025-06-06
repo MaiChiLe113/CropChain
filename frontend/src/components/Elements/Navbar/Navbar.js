@@ -2,7 +2,7 @@ import React from "react";
 import theme from "../../../theme.js"; //custom MUI theme
 import Box from "@mui/material/Box";
 import DrawerComp from "./Drawer.js"; // responsive drawer component
-import { NavLink, Routes, Route } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 import logo from "../../../images/Logo_1.png"; //web logo
 import {
@@ -12,10 +12,7 @@ import {
   Tabs,
   Toolbar,
   useMediaQuery,
-  Typography,
 } from "@mui/material";
-import Snackbar from "@mui/material/Snackbar";
-import MuiAlert from "@mui/material/Alert";
 import { useProtectedNavAlert } from "./ProtectedNavAlert";
 
 export default function Header({ user, onLogout }) {
@@ -29,9 +26,6 @@ export default function Header({ user, onLogout }) {
 
   //bool value fo isMatch, depending on screen width
   const isMatch = useMediaQuery(theme.breakpoints.down("lg"));
-
-  // Snackbar state
-  const [openWarning, setOpenWarning] = React.useState(false);
 
   const { handleProtectedNav, AlertSnackbar } = useProtectedNavAlert(user);
 

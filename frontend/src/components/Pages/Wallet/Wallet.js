@@ -1,19 +1,6 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
-import {
-  Box,
-  Tabs,
-  Tab,
-  Typography,
-  Button,
-  Drawer,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { Box, Tabs, Tab, Typography } from "@mui/material";
 
 import Account from "./Account";
 import Balance from "./Balance";
@@ -48,61 +35,33 @@ TabPanel.propTypes = {
 
 export default function Wallet() {
   const [value, setValue] = useState(0);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const theme = useTheme();
-  const isMdDown = useMediaQuery(theme.breakpoints.down("md"));
-
-  const handleChange = (event, newValue) => {
+  const handleChange = (newValue) => {
     setValue(newValue);
-    setDrawerOpen(false); 
   };
 
-  const tabLabels = ["Balance", "History", "Account", "Blog"];
+  const tabLabels = ["Balance", "History", "Blog", "Account"];
 
   return (
-    <Box sx={{ flexGrow: 1, bgcolor: "background.paper", display: "flex", minHeight: "100vh", position: "relative" }}>
-      {isMdDown ? (
-        <>
-          <Button
-            variant="contained"
-            onClick={() => setDrawerOpen(true)}
-            sx={{ position: "absolute", top: 16, right: 16, zIndex: 1000, width: '100px' }}
-          >
-            Pages
-          </Button>
-
-          <Drawer
-            anchor="right"
-            open={drawerOpen}
-            onClose={() => setDrawerOpen(false)}
-          >
-            <List sx={{ width: 250 }}>
-              {tabLabels.map((label, index) => (
-                <ListItem key={label} disablePadding>
-                  <ListItemButton onClick={() => handleChange(null, index)}>
-                    <ListItemText primary={label} />
-                  </ListItemButton>
-                </ListItem>
-              ))}
-            </List>
-          </Drawer>
-        </>
-      ) : (
-        <Tabs
-          orientation="vertical"
-          variant="scrollable"
-          value={value}
-          onChange={handleChange}
-          aria-label="Vertical tabs"
-          sx={{ borderRight: 1, borderColor: "divider", backgroundColor: "#295331" }}
-        >
-          {tabLabels.map((label, index) => (
-            <Tab key={index} label={label} />
-          ))}
-        </Tabs>
-      )}
-
+    <Box sx={{ display: "flex", width: "100%" }}>
       <Box sx={{ flexGrow: 1 }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            backgroundColor: "#295331",
+          }}
+        >
+          <Tabs
+            display="flex"
+            orientation="horizontal"
+            value={value}
+            onChange={handleChange}
+          >
+            {tabLabels.map((label, index) => (
+              <Tab key={index} label={label} />
+            ))}
+          </Tabs>
+        </Box>
         <TabPanel value={value} index={0}>
           <Balance />
         </TabPanel>
@@ -110,10 +69,10 @@ export default function Wallet() {
           <TransactionHistory />
         </TabPanel>
         <TabPanel value={value} index={2}>
-          <Account/>
+          <Blog />
         </TabPanel>
         <TabPanel value={value} index={3}>
-          <Blog/>
+          <Account />
         </TabPanel>
       </Box>
     </Box>

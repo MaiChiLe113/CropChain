@@ -2,7 +2,6 @@ import React from "react";
 import Snackbar from "@mui/material/Snackbar";
 import MuiAlert from "@mui/material/Alert";
 
-
 export function useProtectedNavAlert(user) {
   const [openWarning, setOpenWarning] = React.useState(false);
 
@@ -25,8 +24,12 @@ export function useProtectedNavAlert(user) {
       onClose={handleCloseWarning}
       anchorOrigin={{ vertical: "top", horizontal: "center" }}
     >
-      <MuiAlert onClose={handleCloseWarning} severity="warning" sx={{ width: "100%" }}>
-        You must be logged in to access this page!
+      <MuiAlert
+        onClose={handleCloseWarning}
+        severity="warning"
+        sx={{ width: "100%" }}
+      >
+        You must be logged in as a partner to access this page
       </MuiAlert>
     </Snackbar>
   );
