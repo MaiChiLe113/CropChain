@@ -1,14 +1,15 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Button, Box, Typography } from "@mui/material";
 import ProductsData from "../../Data/ProductData.js";
 import BrandCard from "./Brand Card/BrandCard.js";
 import CardGrid from "./ProductLayout/ProductRow.js";
 import BrandData from "../../Data/BrandData.js";
 import TextField from "@mui/material/TextField";
-import React, { useState } from "react"; // <-- Add this
+import React, { useState } from "react"; 
 
-export default function Market() {
-  const [search, setSearch] = useState(""); // <-- Add this
+export default function Market({ user }) {
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate(); 
 
   // Filter products by title
   const filteredProducts = ProductsData.filter((item) =>
@@ -35,8 +36,7 @@ export default function Market() {
           />
         </Box>
         <Button
-          component={Link}
-          to="/wallet"
+          onClick={() => navigate(user ? "/wallet" : "/login")}
           sx={{
             width: "auto",
             height: 56,
