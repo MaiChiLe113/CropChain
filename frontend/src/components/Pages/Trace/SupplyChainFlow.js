@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Stepper,
   Step,
@@ -10,7 +9,7 @@ import {
   StepConnector,
   stepConnectorClasses,
 } from '@mui/material';
-import Button from "@mui/material/Button";
+
 import { styled } from '@mui/material/styles';
 import { useNavigate } from "react-router-dom";
 
