@@ -119,7 +119,7 @@ export default function Account() {
       {/* Buttons */}
       <Stack spacing={2}>
         <Button variant="outlined" fullWidth>
-          Show private key
+          Import a new Wallet
         </Button>
         <Button variant="outlined" fullWidth>
           Show Secret Recovery Phrase
