@@ -9,6 +9,7 @@ import {
   Box,
   Avatar,
   Stack,
+  Button,
 } from '@mui/material';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
@@ -110,6 +111,7 @@ export default function TransactionHistory() {
             </Box>
           ))}
         </Stack>
+        <Button>View More</Button>
       </CardContent>
     </Card>
   );
