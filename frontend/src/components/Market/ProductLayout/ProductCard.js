@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai, Tran Minh Hai
+ * - Student ID: 104808635
+ * - File: ProductCard.js
+ * - description: reusable product card components
+ */
 import * as React from "react";
 import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";

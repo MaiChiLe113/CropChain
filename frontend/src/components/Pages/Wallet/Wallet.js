@@ -1,3 +1,9 @@
+/**
+ * - Author: Le Mai Chi
+ * - Student ID: 105555880
+ * - File: Wallet.js
+ * - Description: wallet page
+ */
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { Box, Tabs, Tab, Typography } from "@mui/material";

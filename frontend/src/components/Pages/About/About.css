@@ -1,4 +1,10 @@
-  .container {
+/**
+ * - Author: Tran Minh Hai
+ * - Student ID:105550542
+ * - File: About.css
+ * - Description: scc styling for the about page
+ */
+.container {
     height: 100vh;
     width: 100%;
   }

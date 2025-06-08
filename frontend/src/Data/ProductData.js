@@ -1,3 +1,11 @@
+/**
+ * - Author: 
+ *    1. Tran Minh Hai - 105550542
+ *    2. Nguyen Duc Nam - 
+ * 
+ * - File: ProductData.js
+ * - Description: storing data of products 
+ */
 const ProductsData = [
   {
     id: 1,

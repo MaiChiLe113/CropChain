@@ -1,3 +1,9 @@
+/**
+ * - Author: Le Mai Chi
+ * - Student ID: 105555880
+ * - File: TransactonHistory.js
+ * - Description: History tab in wallet page
+ */
 import React from 'react';
 import {
   Card,

@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: SupplyData.js
+ * - Description: data file for traceability
+ */
 import HomeWorkIcon from '@mui/icons-material/HomeWork';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import WarehouseIcon from '@mui/icons-material/Warehouse';

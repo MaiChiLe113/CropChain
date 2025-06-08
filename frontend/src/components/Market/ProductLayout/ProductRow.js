@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai, Tran Minh Hai
+ * - Student ID: 104808635
+ * - File: ProductRow.js
+ * - description: layout for reusable product card components
+ */
 import React from "react";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";

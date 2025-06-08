@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: Market.js
+ * - Description: the market page
+ */
 import { useNavigate } from "react-router-dom"; // Navigation hook for routing
 import { Button, Box, Typography } from "@mui/material"; // UI components
 import ProductsData from "../../Data/ProductData.js"; // Product dataset

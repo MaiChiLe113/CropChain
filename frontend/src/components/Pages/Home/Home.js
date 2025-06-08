@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai, Le Mai Chi
+ * - Student ID: 104808635
+ * - File: Home.js
+ * - description: Home page
+ */
 import {
   Button,
   Typography,

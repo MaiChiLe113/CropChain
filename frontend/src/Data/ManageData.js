@@ -1,4 +1,9 @@
-
+/**
+ * - Author: Le Mai Chi
+ * - Student ID: 105555880
+ * - File: ManageData
+ * - Description: numbers for manage section in manage page
+ */
 
 // data1: earnings throughout a single day (hourly)
 export const data1 = Array.from({ length: 24 }, (_, hour) => ({

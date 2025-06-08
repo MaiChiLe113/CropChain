@@ -1,3 +1,9 @@
+/**
+ * - Author: Tran Minh Hai, Le Mai Chi
+ * - Student ID:105550542
+ * - File: ManageShop.js
+ * - Description: the manage page for business
+ */
 import React, { useState } from "react";
 import {
   Chart as ChartJS,

@@ -1,3 +1,9 @@
+/**
+ * - Author: Tran Minh Hai
+ * - Student ID:105550542
+ * - File: Login.js
+ * - Description: the login page
+ */
 import { Typography } from "@mui/material"; // Used for text styling
 import React, { useState } from "react"; // React hooks for state management
 import { useNavigate } from "react-router-dom"; // Used for navigation

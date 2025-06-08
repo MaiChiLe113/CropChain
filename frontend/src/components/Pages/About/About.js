@@ -1,3 +1,9 @@
+/**
+ * - Author: Tran Minh Hai
+ * - Student ID:105550542
+ * - File: About.js
+ * - Description: the about page
+ */
 import {
     Typography,
     Grid,

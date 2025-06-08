@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai
+ * - Student ID: 104808635
+ * - File: BrandData.js
+ * - description: data for brand in market page
+ */
 const BrandData = [
   {
     id: 1,

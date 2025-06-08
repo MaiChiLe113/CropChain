@@ -1,3 +1,9 @@
+/**
+ * - Author: Le Mai Chi
+ * - Student ID: 105555880
+ * - File: Balance.js
+ * - Description: balance tab for wallet page
+ */
 import React from "react";
 import {
   Box,

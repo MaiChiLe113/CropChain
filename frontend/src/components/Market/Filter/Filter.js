@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai
+ * - Student ID: 104808635
+ * - File: Filter.js
+ * - description: Filter function used in shop and manage
+ */
 import React, { useState } from "react";
 import { MenuItem, FormControl, Select } from "@mui/material";
 

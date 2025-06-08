@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai, Le Mai Chi
+ * - Student ID: 104808635
+ * - File: App.js
+ * - description: Global routing 
+ */
 import "./App.css";
 import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";

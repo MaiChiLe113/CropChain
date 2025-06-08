@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: ProductDetail.js
+ * - Description: for customer viewing product
+ */
 import React from "react";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";

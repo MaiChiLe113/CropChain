@@ -1,3 +1,9 @@
+/**
+ * - Author: Tran Minh Hai
+ * - Student ID:105550542
+ * - File: Signup.js
+ * - Description: the sign up page
+ */
 import React, { useState, useRef, useEffect } from "react";
 import {
   Stepper,

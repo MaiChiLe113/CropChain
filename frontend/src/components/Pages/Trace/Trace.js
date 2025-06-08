@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: Trace.js
+ * - Description: the Trace Product page
+ */
 import Box from "@mui/material/Box";
 import * as React from "react";
 import { styled } from "@mui/material/styles";

@@ -1,3 +1,9 @@
+/**
+ * - Author: Tran Minh Hai
+ * - Student ID:105550542
+ * - File: PartnerData.js
+ * - Description: storing data displayed on the partner section on about page
+ */
 const partners = [
   {
     name: "Winmart",

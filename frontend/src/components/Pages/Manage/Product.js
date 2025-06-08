@@ -1,6 +1,11 @@
+/**
+ * - Author: Tran Minh Hai
+ * - Student ID:105550542
+ * - File: Product.js
+ * - Description: the page to add or edit products
+ */
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-//import ProducData from "../../Data/ProductData";
 import ProductsData from "../../../Data/ProductData";
 import {
   Stepper,

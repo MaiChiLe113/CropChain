@@ -1,3 +1,9 @@
+/**
+ * - Author: Le Mai Chi
+ * - Student ID: 105555880
+ * - File: Account.js
+ * - Description: account tab in wallet page
+ */
 import React from "react";
 import {
   Box,

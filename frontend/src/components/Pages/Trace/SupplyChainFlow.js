@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: SupplyChainFlow.js
+ * - Description: the flow of supply chain management in Trace product page
+ */
 import {
   Stepper,
   Step,

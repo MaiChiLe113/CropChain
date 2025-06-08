@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: Update status.js
+ * - Description: update the location of the product through the supply chain
+ */
 import React, { useState } from "react";
 import {
   Box,

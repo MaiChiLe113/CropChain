@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai
+ * - Student ID: 104808635
+ * - File: BackButton.js
+ * - description: reuable code for a button that reverse 1 page back
+ */
 import Button from "@mui/material/Button";
 import { useNavigate } from "react-router-dom";
 

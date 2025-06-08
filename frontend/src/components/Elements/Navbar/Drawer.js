@@ -1,3 +1,9 @@
+/**
+ * - Author: Le Mai Chi
+ * - Student ID: 105555880
+ * - File: Drawer.js
+ * - Description: drawer component to display navbar in smaller screen size
+ */
 // this component is used to display a different menu bar for smaller screen size,
 // when triggered by a hamburger menu icon will display navigation tab as a
 // slide-in menu drawer from the left side of the screen

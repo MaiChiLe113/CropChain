@@ -1,3 +1,9 @@
+/**
+ * - Author: Le Mai Chi
+ * - Student ID: 105555880
+ * - File: Navbar.js
+ * - Description: Navigation bar
+ */
 import React from "react";
 import theme from "../../../theme.js"; //custom MUI theme
 import Box from "@mui/material/Box";

@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: Pay.js
+ * - Description: page to confirm buying and shipping detail
+ */
 import React, { useState } from "react";
 import {
   Box,

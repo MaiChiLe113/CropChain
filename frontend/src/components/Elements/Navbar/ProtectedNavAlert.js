@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai
+ * - Student ID: 104808635
+ * - File: ProtectedNavAlert.js
+ * - description: Popup notification when accessing manage and log in page without log in
+ */
 import React from "react";
 import Snackbar from "@mui/material/Snackbar";
 import MuiAlert from "@mui/material/Alert";

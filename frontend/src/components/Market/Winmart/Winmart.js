@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Duc Nam
+ * - Student ID: 105544406
+ * - File: Winmart.js
+ * - Description: sample page when visitting a shop through market
+ */
 import React, { useState } from "react";
 import Box from "@mui/material/Box";
 import ProductsData from "../../../Data/ProductData";

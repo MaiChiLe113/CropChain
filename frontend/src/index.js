@@ -1,3 +1,9 @@
+/**
+ * - Author: Nguyen Thanh Tai
+ * - Student ID: 104808635
+ * - File: index.js
+ * - description: js entry point
+ */
 import {ThemeProvider} from "@mui/material/styles";
 import theme from "./theme";
 import App from "./App";
