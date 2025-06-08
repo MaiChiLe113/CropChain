@@ -1,5 +1,9 @@
-// Generally styling theme that overwrites mui styling,
-//ensure consistent style between pages
+/**
+ * - Author: Nguyen Duc Nam 
+ * - Student ID: 105544406
+ * - File: theme.js
+ * - description: Creat a global theme for the application 
+ */
 
 import { createTheme } from "@mui/material/styles";
 
