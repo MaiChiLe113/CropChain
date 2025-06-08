@@ -1,7 +1,7 @@
 /**
  * - Author: 
  *    1. Tran Minh Hai - 105550542
- *    2. Nguyen Duc Nam - 
+ *    2. Nguyen Duc Nam - 105544406
  * 
  * - File: ProductData.js
  * - Description: storing data of products 
