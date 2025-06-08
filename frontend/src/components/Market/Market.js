@@ -4,14 +4,20 @@
  * - File: Market.js
  * - Description: the market page
  */
-import { useNavigate } from "react-router-dom"; // Navigation hook for routing
-import { Button, Box, Typography } from "@mui/material"; // UI components
-import ProductsData from "../../Data/ProductData.js"; // Product dataset
-import BrandCard from "./Brand Card/BrandCard.js"; // Component for displaying brand details
-import CardGrid from "./ProductLayout/ProductRow.js"; // Grid layout for products
-import BrandData from "../../Data/BrandData.js"; // Brand dataset
-import TextField from "@mui/material/TextField"; // Input field for search
-import React, { useState } from "react"; // React state management
+
+// Import react and MUI 
+import { useNavigate } from "react-router-dom"; 
+import { Button, Box, Typography } from "@mui/material"; 
+import { useState } from "react";
+import TextField from "@mui/material/TextField"; 
+
+// Import product data and components for displaying products and brands
+import ProductsData from "../../Data/ProductData.js"; 
+import BrandCard from "./Brand Card/BrandCard.js"; 
+import CardGrid from "./ProductLayout/ProductRow.js"; 
+import BrandData from "../../Data/BrandData.js"; 
+
+
 
 export default function Market({ user }) {
   const [search, setSearch] = useState(""); // State to track search input

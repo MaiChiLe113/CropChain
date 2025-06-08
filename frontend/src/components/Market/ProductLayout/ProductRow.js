@@ -4,9 +4,12 @@
  * - File: ProductRow.js
  * - description: layout for reusable product card components
  */
-import React from "react";
+
+// import MUI components
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
+
+// Import component
 import Card from "./ProductCard.js";
 
 // A grid layout to render product cards in a responsive format

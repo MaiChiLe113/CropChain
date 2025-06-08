@@ -4,20 +4,24 @@
  * - File: ProductDetail.js
  * - Description: for customer viewing product
  */
-import React from "react";
+
+// Import React and MUI components
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import { styled } from "@mui/material/styles";
-import ProductsData from "../../../Data/ProductData";
 import { Typography } from "@mui/material";
 import Button from "@mui/material/Button";
-import EthIcon from "../../../images/icons/EthIcon.svg";
-import CopyIcon from "../../../images/icons/CopyIcon.svg";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
-import { useParams } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useParams, Link} from "react-router-dom";
+
+// Import components and data
+import ProductsData from "../../../Data/ProductData";
 import BackButton from "../../Elements/BackButton/BackButton";
+
+// Import icons
+import EthIcon from "../../../images/icons/EthIcon.svg";
+import CopyIcon from "../../../images/icons/CopyIcon.svg";
 
 // Custom styled image component
 const Img = styled("img")({

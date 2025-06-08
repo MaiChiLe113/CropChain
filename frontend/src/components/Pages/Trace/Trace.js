@@ -4,10 +4,11 @@
  * - File: Trace.js
  * - Description: the Trace Product page
  */
+
 import Box from "@mui/material/Box";
 import * as React from "react";
 import { styled } from "@mui/material/styles";
-import { Button, Grid, TextField } from "@mui/material";
+import { Button, TextField } from "@mui/material";
 import { Link } from "react-router-dom";
 
 import "./Trace.css";

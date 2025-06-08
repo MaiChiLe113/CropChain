@@ -6,7 +6,6 @@
  */
 
 // Import react and MUI components
-import React from "react";
 import {
   Box,
   Typography,

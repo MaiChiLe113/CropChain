@@ -4,7 +4,8 @@
  * - File: ProductCard.js
  * - description: reusable product card components
  */
-import * as React from "react";
+
+// Import react and MUI components
 import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";

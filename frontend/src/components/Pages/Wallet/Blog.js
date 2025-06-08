@@ -6,8 +6,7 @@
  */
 
 // Import react and MUI components
-import * as React from 'react';
-import { Box, Typography, Avatar, Card, CardContent, CardMedia, Grid, Chip } from '@mui/material';
+import { Box, Typography, Avatar, Card, CardContent, CardMedia, Chip } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 

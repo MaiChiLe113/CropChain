@@ -1,29 +1,24 @@
 /**
  * - Author: Nguyen Thanh Tai, Le Mai Chi
- * - Student ID: 104808635
+ * - Student ID: 104808635, 105555880
  * - File: Home.js
  * - description: Home page
  */
-import {
-  Button,
-  Typography,
-} from "@mui/material";
-import theme from "../../../theme.js";
-import Box from '@mui/material/Box';
+
+// Import React and MUI components
+import {Button,Typography} from "@mui/material";
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import { styled } from '@mui/material/styles';
 import { Link as RouterLink, useNavigate } from "react-router-dom"; // <-- Add useNavigate
 
+// Import images for icons and backgrounds
 import iconitem1 from "../../../images/Homeicon1.png";
 import iconitem2 from "../../../images/Homeicon2.png";
 import iconitem3 from "../../../images/Homeicon3.png";
-
-
 import image7 from "../../../images/homeimg7.jpg";
 import image2 from "../../../images/homeimg2.jpg";
 import tick_icon from "../../../images/Tickiconhome.jpg";
-
 
 import "./Home.css";
 

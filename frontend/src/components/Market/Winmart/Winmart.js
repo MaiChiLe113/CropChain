@@ -4,19 +4,18 @@
  * - File: Winmart.js
  * - Description: sample page when visitting a shop through market
  */
-import React, { useState } from "react";
+// Import react and MUI components
+import { useState } from "react";
 import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import TextField from "@mui/material/TextField";
+
+// Import product data and components for displaying products 
 import ProductsData from "../../../Data/ProductData";
 import Filter from "../Filter/Filter";
 import CardGrid from "../ProductLayout/ProductRow";
-import Button from "@mui/material/Button";
-import { Grid } from "@mui/material";
-import InputAdornment from "@mui/material/InputAdornment";
-import TextField from "@mui/material/TextField";
 import BrandData from "../../../Data/BrandData";
-import Typography from "@mui/material/Typography";
-import { styled } from "@mui/material/styles";
-import { useNavigate } from "react-router-dom";
 import BackButton from "../../Elements/BackButton/BackButton";
 
 // Styled image for brand logo, neat and small, height fixed at 80px
