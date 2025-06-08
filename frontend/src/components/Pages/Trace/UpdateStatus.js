@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Box,
   TextField,
@@ -7,10 +7,12 @@ import {
   Typography,
   useTheme,
   useMediaQuery,
-} from '@mui/material';
-import { useNavigate } from 'react-router-dom';
-import steps from '../../../Data/SupplyData';
+  styled,
+} from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import steps from "../../../Data/SupplyData";
 import BackButton from "../../Elements/BackButton/BackButton";
+import ProductsData from "../../../Data/ProductData";
 
 // Define a CSS keyframes animation for a pulsing effect
 const pulseAnimation = `
@@ -29,15 +31,15 @@ if (typeof document !== "undefined") {
 }
 
 // Main component for updating the product status
-export default function UpdateStatus({ onUpdate }) {
+export default function UpdateStatus({ onUpdate, id = 3 }) {
   // State for the selected step, date, and location
-  const [stepIndex, setStepIndex] = useState('');
-  const [date, setDate] = useState('');
-  const [location, setLocation] = useState('');
+  const [stepIndex, setStepIndex] = useState("");
+  const [date, setDate] = useState("");
+  const [location, setLocation] = useState("");
 
   // Theme and responsive breakpoint hooks
   const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down('lg'));
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down("lg"));
   const navigate = useNavigate();
 
   // The current step index (hardcoded to 6 for now)
@@ -45,37 +47,80 @@ export default function UpdateStatus({ onUpdate }) {
 
   // Handle form submission: validate and call onUpdate prop
   const handleSubmit = () => {
-    if (stepIndex === '' || !date || !location) return;
+    if (stepIndex === "" || !date || !location) return;
 
     onUpdate(stepIndex, { date, location });
-    setStepIndex('');
-    setDate('');
-    setLocation('');
+    setStepIndex("");
+    setDate("");
+    setLocation("");
   };
+
+  // Create image style
+  const Img = styled("img")({
+    width: "100%",
+    height: "100%",
+    objectFit: "cover", // Ensures proper scaling
+    margin: "auto",
+    display: "flex",
+  });
+
+  const item = ProductsData.find((product) => product.id === Number(id));
 
   return (
     <>
       <BackButton sx={{ width: "auto" }} />
-      <Typography className="Title" variant="h4" fontSize={40} sx={{ textAlign: 'center', mb: 3 }}>
+      <Typography
+        className="Title"
+        variant="h4"
+        fontSize={40}
+        sx={{ textAlign: "center" }}
+      >
         Update Product Status
       </Typography>
 
       {/* Stepper visualization of the supply chain steps */}
       <Box
         sx={{
-          width: '100%',
-          overflowX: 'none',
+          width: "100%",
+          overflowX: "none",
           p: 3,
-          minHeight: '40vh',
-          left: '5vw',
+          minHeight: "40vh",
+          left: "5vw",
         }}
       >
         <Box
           sx={{
-            display: isSmallScreen ? 'block' : 'flex',
-            flexDirection: isSmallScreen ? 'column' : 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
+            alignItems: "center",
+            display: "flex",
+            flexDirection: "column",
+            gap: 2,
+          }}
+          margin={4}
+        >
+          <Box
+            maxWidth={250}
+            maxHeight={250}
+            p={1}
+            borderRadius={5}
+            border="1px solid #89B35C"
+          >
+            <Img src={item.image} fit="contain" />
+          </Box>
+          <Box>
+            <Typography variant="h5" fontSize={30}>
+              {item.title}
+            </Typography>
+            <Typography variant="h6" fontSize={20}>
+              {item.type}
+            </Typography>
+          </Box>
+        </Box>
+        <Box
+          sx={{
+            display: isSmallScreen ? "block" : "flex",
+            flexDirection: isSmallScreen ? "column" : "row",
+            alignItems: "center",
+            justifyContent: "center",
             mt: 4,
             gap: 2,
           }}
@@ -83,7 +128,7 @@ export default function UpdateStatus({ onUpdate }) {
           {/* Render each step in the supply chain */}
           {steps.map((step, index) => (
             <React.Fragment key={index}>
-              <Box sx={{ textAlign: 'center', minWidth: 64 }}>
+              <Box sx={{ textAlign: "center", minWidth: 64 }}>
                 {/* Completed or current steps */}
                 {index <= currentStep ? (
                   <>
@@ -91,12 +136,12 @@ export default function UpdateStatus({ onUpdate }) {
                     <Box
                       sx={{
                         backgroundColor: theme.palette.primary.main,
-                        borderRadius: '50%',
+                        borderRadius: "50%",
                         p: 1,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#fff',
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#fff",
                         width: 32,
                         height: 32,
                         mb: 1,
@@ -125,11 +170,11 @@ export default function UpdateStatus({ onUpdate }) {
                     sx={{
                       width: 32,
                       height: 32,
-                      borderRadius: '50%',
-                      backgroundColor: '#ccc',
+                      borderRadius: "50%",
+                      backgroundColor: "#ccc",
                       mb: 1,
-                      mx: 'auto',
-                      animation: 'pulse 1.2s infinite ease-in-out',
+                      mx: "auto",
+                      animation: "pulse 1.2s infinite ease-in-out",
                     }}
                   />
                 ) : null}
@@ -141,9 +186,12 @@ export default function UpdateStatus({ onUpdate }) {
                   sx={{
                     height: isSmallScreen ? 24 : 3,
                     width: isSmallScreen ? 3 : 40,
-                    backgroundColor: index >= currentStep ? '#ccc' : theme.palette.primary.main,
-                    mx: isSmallScreen ? 'auto' : 1,
-                    my: isSmallScreen ? 1 : 'auto',
+                    backgroundColor:
+                      index >= currentStep
+                        ? "#ccc"
+                        : theme.palette.primary.main,
+                    mx: isSmallScreen ? "auto" : 1,
+                    my: isSmallScreen ? 1 : "auto",
                     borderRadius: 1,
                   }}
                 />
@@ -154,7 +202,7 @@ export default function UpdateStatus({ onUpdate }) {
       </Box>
 
       {/* Form for updating the status of a step */}
-      <Box sx={{ maxWidth: 400, mx: 'auto', mt: 5, minHeight: '60vh' }}>
+      <Box sx={{ maxWidth: 400, mx: "auto", mt: 5, minHeight: "60vh" }}>
         {/* Dropdown to select which milestone to update */}
         <TextField
           select
@@ -192,7 +240,13 @@ export default function UpdateStatus({ onUpdate }) {
         />
 
         {/* Submit button */}
-        <Button variant="contained" color="primary" fullWidth onClick={handleSubmit} sx={{ mt: 2 }}>
+        <Button
+          variant="contained"
+          color="primary"
+          fullWidth
+          onClick={handleSubmit}
+          sx={{ mt: 2 }}
+        >
           Update Status
         </Button>
       </Box>
