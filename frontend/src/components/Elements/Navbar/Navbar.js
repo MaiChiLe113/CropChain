@@ -57,7 +57,7 @@ export default function Header({ user, onLogout }) {
                     }}
                     variant="text"
                   >
-                    {user}
+                    {user.length > 12 ? user.slice(0, 12) + "..." : user}
                   </Button>
                   <Button
                     sx={{ width: "auto" }}
@@ -134,7 +134,7 @@ export default function Header({ user, onLogout }) {
                       }}
                       variant="text"
                     >
-                      {user}
+                      {user.length > 12 ? user.slice(0, 12) + "..." : user}
                     </Button>
                     <Button
                       sx={{ width: "auto" }}

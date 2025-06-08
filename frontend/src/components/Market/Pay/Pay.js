@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   Paper,
@@ -64,6 +64,39 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
   const productTotal = quantity * item.price;
   const totalPrice = productTotal + ship;
 
+  // Form state
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    phone: "",
+    address1: "",
+    city: "",
+    state: "",
+    country: "",
+  });
+
+  const phoneRegex = /^\d{10,15}$/;
+  const nameRegex = /^[A-Za-z\s'-]{2,}$/;
+  const addressRegex = /^.{5,}$/;
+  const cityRegex = /^[A-Za-z\s'-]{2,}$/;
+  const stateRegex = /^[A-Za-z\s'-]{2,}$/;
+  const countryRegex = /^[A-Za-z\s'-]{2,}$/;
+
+  // Check if all required fields are filled and valid
+  const isFormValid =
+    nameRegex.test(form.firstName) &&
+    nameRegex.test(form.lastName) &&
+    phoneRegex.test(form.phone) &&
+    addressRegex.test(form.address1) &&
+    cityRegex.test(form.city) &&
+    stateRegex.test(form.state) &&
+    countryRegex.test(form.country);
+
+  // Handle input change
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
   return (
     <Box padding={2} maxWidth={600} mx="auto">
       <BackButton />
@@ -110,14 +143,51 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
         1. Shipping Address
       </Typography>
       <Box display="flex" gap={2} mb={2}>
-        <TextField required label="First name" placeholder="Jenny" fullWidth />
-        <TextField required label="Last name" placeholder="Wilson" fullWidth />
+        <TextField
+          required
+          label="First name"
+          placeholder="Jenny"
+          fullWidth
+          name="firstName"
+          value={form.firstName}
+          onChange={handleChange}
+          error={!!form.firstName && !nameRegex.test(form.firstName)}
+          helperText={
+            !!form.firstName && !nameRegex.test(form.firstName)
+              ? "Invalid name"
+              : ""
+          }
+        />
+        <TextField
+          required
+          label="Last name"
+          placeholder="Wilson"
+          fullWidth
+          name="lastName"
+          value={form.lastName}
+          onChange={handleChange}
+          error={!!form.lastName && !nameRegex.test(form.lastName)}
+          helperText={
+            !!form.lastName && !nameRegex.test(form.lastName)
+              ? "Invalid name"
+              : ""
+          }
+        />
       </Box>
       <TextField
         required
         label="Your phone number"
         placeholder="09xxxxxxxx"
         fullWidth
+        name="phone"
+        value={form.phone}
+        onChange={handleChange}
+        error={!!form.phone && !phoneRegex.test(form.phone)}
+        helperText={
+          !!form.phone && !phoneRegex.test(form.phone)
+            ? "Invalid phone"
+            : ""
+        }
         sx={{ mb: 2 }}
       />
       <TextField
@@ -125,22 +195,71 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
         label="Your address line 1"
         placeholder="Street name & number"
         fullWidth
+        name="address1"
+        value={form.address1}
+        onChange={handleChange}
+        error={!!form.address1 && !addressRegex.test(form.address1)}
+        helperText={
+          !!form.address1 && !addressRegex.test(form.address1)
+            ? "Invalid address"
+            : ""
+        }
         sx={{ mb: 2 }}
       />
       <TextField
         label="Your address line 2 (optional)"
         placeholder="Apartment, suite, unit, etc."
         fullWidth
+        name="address2"
+        value={form.address2 || ""}
+        onChange={handleChange}
         sx={{ mb: 2 }}
       />
       <Box display="flex" gap={2} mb={2}>
-        <TextField required label="City" placeholder="New York" fullWidth />
-        <TextField required label="State" placeholder="NY" fullWidth />
+        <TextField
+          required
+          label="City"
+          placeholder="New York"
+          fullWidth
+          name="city"
+          value={form.city}
+          onChange={handleChange}
+          error={!!form.city && !cityRegex.test(form.city)}
+          helperText={
+            !!form.city && !cityRegex.test(form.city)
+              ? "Invalid city"
+              : ""
+          }
+        />
+        <TextField
+          required
+          label="State"
+          placeholder="NY"
+          fullWidth
+          name="state"
+          value={form.state}
+          onChange={handleChange}
+          error={!!form.state && !stateRegex.test(form.state)}
+          helperText={
+            !!form.state && !stateRegex.test(form.state)
+              ? "Invalid state"
+              : ""
+          }
+        />
         <TextField
           required
           label="Country"
           placeholder="United States"
           fullWidth
+          name="country"
+          value={form.country}
+          onChange={handleChange}
+          error={!!form.country && !countryRegex.test(form.country)}
+          helperText={
+            !!form.country && !countryRegex.test(form.country)
+              ? "Invalid country"
+              : ""
+          }
         />
       </Box>
       {/* Payment Method Section */}
@@ -192,6 +311,7 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
         color="primary"
         component={NavLink}
         to="/paydone"
+        disabled={!isFormValid}
       >
         Confirm Payment
       </Button>
