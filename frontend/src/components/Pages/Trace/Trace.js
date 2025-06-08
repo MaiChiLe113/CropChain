@@ -7,18 +7,12 @@
 
 import Box from "@mui/material/Box";
 import * as React from "react";
-import { styled } from "@mui/material/styles";
 import { Button, TextField } from "@mui/material";
 import { Link } from "react-router-dom";
 
 import "./Trace.css";
 
-const Img = styled("img")({
-  margin: "auto",
-  display: "block",
-  maxWidth: "100%",
-  maxHeight: "100%",
-});
+
 export default function Trace() {
   const [qrCode, setQrCode] = React.useState("");
 

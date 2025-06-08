@@ -5,7 +5,7 @@
  * - Description: the login page
  */
 import { Typography } from "@mui/material"; // Used for text styling
-import React, { useState } from "react"; // React hooks for state management
+import { useState } from "react"; // React hooks for state management
 import { useNavigate } from "react-router-dom"; // Used for navigation
 import ChainIcon from "../../../images/icons/chain-icon"; // Importing a custom icon
 import "./Login.css"; // Importing styles
@@ -29,7 +29,7 @@ export default function Login({ onLogin }) {
   // State variables for email, password, errors, and touch tracking
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loggedIn, setLoggedIn] = useState(false);
+  const [setLoggedIn] = useState(false);
   const [errors, setErrors] = useState({ email: "", password: "" });
   const [touched, setTouched] = useState({ email: false, password: false });
 

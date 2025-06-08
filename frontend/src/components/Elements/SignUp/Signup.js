@@ -4,7 +4,7 @@
  * - File: Signup.js
  * - Description: the sign up page
  */
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Stepper,
   Step,
@@ -19,7 +19,6 @@ import {
 import { useNavigate, useLocation } from "react-router-dom"; 
 import BackButton from "../BackButton/BackButton";
 
-const steps = ["Select Role", "Account Info", "Personal Info", "Confirm"];
 
 function Signup({ onLogin }) {
   

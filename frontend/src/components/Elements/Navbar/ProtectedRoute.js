@@ -4,7 +4,7 @@
  * - File: ProtectedRoute.js
  * - description: redirect page to itself if not log in
  */
-import React from "react";
+
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 export default function ProtectedRoute({ user, redirectTo = "/login" }) {

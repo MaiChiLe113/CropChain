@@ -4,8 +4,8 @@
  * - File: Footer.js
  * - Description: footer component
  */
-import React from "react";
-import { Box, Typography, useTheme, Grid, useMediaQuery } from "@mui/material";
+
+import { Box, Typography, useTheme, Grid } from "@mui/material";
 import PhoneIcon from "../../../images/icons/phone-icon";
 import MailIcon from "../../../images/icons/mail-icon";
 import AddrIcon from "../../../images/icons/addr-icon";

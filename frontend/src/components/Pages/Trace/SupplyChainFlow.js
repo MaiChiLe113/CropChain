@@ -17,7 +17,6 @@ import {
 } from "@mui/material";
 
 import { styled } from "@mui/material/styles";
-import { useNavigate } from "react-router-dom";
 import steps from "../../../Data/SupplyData";
 import BackButton from "../../Elements/BackButton/BackButton";
 import ProductsData from "../../../Data/ProductData";
@@ -83,7 +82,6 @@ function CustomStepIcon(props) {
 // Main component
 export default function ResponsiveSupplyChainStepper({ id = 3 }) {
   const theme = useTheme();
-  const navigate = useNavigate();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("md"));
   const currentStep = steps.length - 1; // Assume all steps are completed
   const item = ProductsData.find((product) => product.id === Number(id));

@@ -4,7 +4,7 @@
  * - File: Filter.js
  * - description: Filter function used in shop and manage
  */
-import React, { useState } from "react";
+
 import { MenuItem, FormControl, Select } from "@mui/material";
 
 // Filter component receives selection and setSelection from parent

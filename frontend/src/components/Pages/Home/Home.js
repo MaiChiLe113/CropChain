@@ -209,7 +209,7 @@ const Home = () => {
             </div>
             <div style={{ alignSelf: 'stretch', justifyContent: 'flex-start', alignItems: 'center', gap: 10, display: 'inline-flex' }}>
 
-              <img className="tick" src={tick_icon} />
+              <img className="tick" alt='img' src={tick_icon} />
 
               <h6>Build reputation for brands and businesses.</h6>
             </div>

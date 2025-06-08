@@ -4,7 +4,7 @@
  * - File: PayDone.js
  * - description: payment confirmation
  */
-import React from "react";
+
 import { Box, Typography, Button } from "@mui/material"; // UI components for layout and styling
 import { NavLink } from "react-router-dom"; // Enables navigation within the app
 import SuccessIcon from "../../../images/icons/SuccessIcon.svg"; // Success confirmation icon

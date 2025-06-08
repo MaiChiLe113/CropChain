@@ -4,7 +4,7 @@
  * - File: Pay.js
  * - Description: page to confirm buying and shipping detail
  */
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Box,
   Paper,
@@ -12,11 +12,8 @@ import {
   Divider,
   TextField,
   Button,
-  FormGroup,
   FormControlLabel,
-  Checkbox,
   Radio,
-  FormControl,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { NavLink } from "react-router-dom";

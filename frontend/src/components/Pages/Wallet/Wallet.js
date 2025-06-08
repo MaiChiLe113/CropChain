@@ -56,11 +56,6 @@ export default function Wallet() {
   // State to keep track of the currently selected tab
   const [value, setValue] = useState(0);
 
-  // Handler for changing tabs
-  const handleChange = (event, newValue) => {
-    setValue(newValue);
-  };
-
   // Labels for each tab
   const tabLabels = ["Balance", "History", "Blog", "Account"];
 

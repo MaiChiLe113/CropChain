@@ -8,14 +8,10 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import ProductsData from "../../../Data/ProductData";
 import {
-  Stepper,
-  Step,
-  StepLabel,
   Box,
   Button,
   Typography,
   TextField,
-  ButtonBase,
 } from "@mui/material";
 import BackButton from "../../Elements/BackButton/BackButton";
 

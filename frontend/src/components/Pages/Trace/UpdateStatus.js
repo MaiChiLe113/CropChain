@@ -15,7 +15,6 @@ import {
   useMediaQuery,
   styled,
 } from "@mui/material";
-import { useNavigate } from "react-router-dom";
 import steps from "../../../Data/SupplyData";
 import BackButton from "../../Elements/BackButton/BackButton";
 import ProductsData from "../../../Data/ProductData";
@@ -46,7 +45,6 @@ export default function UpdateStatus({ onUpdate, id = 3 }) {
   // Theme and responsive breakpoint hooks
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("lg"));
-  const navigate = useNavigate();
 
   // The current step index (hardcoded to 6 for now)
   const currentStep = 6;

@@ -4,7 +4,7 @@
  * - File: BrandCard.js
  * - Description: reusable component of displaying card for brands
  */
-import React from "react";
+
 import { styled } from "@mui/material/styles"; // Material UI's styling utility
 import Paper from "@mui/material/Paper"; // Styled container for the brand card
 import Typography from "@mui/material/Typography"; // Text styling component
