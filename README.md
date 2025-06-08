@@ -65,4 +65,3 @@ Frontend
     reportWebVitals.js
     setupTests.js
     theme.js
-

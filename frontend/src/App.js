@@ -4,11 +4,14 @@
  * - File: App.js
  * - description: Global routing 
  */
+
+// import functions from react
 import "./App.css";
 import React, { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
+// import components in the app
 import Navbar from "./components/Elements/Navbar/Navbar";
 import Footer from "./components/Elements/Footer/Footer";
 import Login from "./components/Elements/Login/Login";
@@ -28,22 +31,22 @@ import Pay from "./components/Market/Pay/Pay";
 import ProtectedRoute from "./components/Elements/Navbar/ProtectedRoute";
 import PayDone from "./components/Market/Pay/PayDone";
 
-// import Account from "./components/Pages/Wallet/Account";
-// import Balance from "./components/Pages/Wallet/Balance";
-// import TransactionHistory from "./components/Pages/Wallet/TransactionHistory";
-// import Blog from "./components/Pages/Wallet/Blog";
-
 function App() {
+  // State to track the current user (null if not logged in)
   const [user, setUser] = useState(null);
 
+  // Called when a user logs in; sets the user state to the email
   const handleLogin = (email) => {
     setUser(email);
   };
+  // Called when a user logs out; resets the user state to null
   const handleLogout = () => {
     setUser(null);
   };
-
+  // Get the current route location
   const location = useLocation();
+
+  // Determine if Navbar and Footer should be hidden on these routes
   const hideNavAndFooter =
     location.pathname === "/login" ||
     location.pathname === "/signup" ||
@@ -51,7 +54,10 @@ function App() {
 
   return (
     <>
+      {/* Show Navbar unless on login, signup, or paydone pages */}
       {!hideNavAndFooter && <Navbar user={user} onLogout={handleLogout} />}
+
+       {/* Define application routes */}
       <Routes>
         {/* Public routes */}
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
@@ -85,6 +91,7 @@ function App() {
           <Route path="/paydone" element={<PayDone />} /> 
         </Route>
       </Routes>
+       {/* Show Footer unless on login, signup, or paydone pages */}
       {!hideNavAndFooter && <Footer />}
     </>
   );
