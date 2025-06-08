@@ -67,8 +67,6 @@ function App() {
 
         <Route path="/Market" element={<Market />} />
         <Route path="/buy/:id" element={<ProductDetail />} />
-        <Route path="/pay" element={<Pay />} />
-        <Route path="/paydone" element={<PayDone />} />
         <Route path="/winmart/:id" element={<Winmart />} />
 
         {/* Protected routes */}
@@ -77,6 +75,8 @@ function App() {
           <Route path="/manage-shop" element={<ManageShop />} />
           <Route path="/product-form" element={<ProductForm />} />
           <Route path="/product-form/:id" element={<ProductForm />} />
+          <Route path="/pay" element={<Pay />} />
+          <Route path="/paydone" element={<PayDone />} /> 
         </Route>
       </Routes>
       {!hideNavAndFooter && <Footer />}

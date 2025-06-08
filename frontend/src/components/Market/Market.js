@@ -39,7 +39,7 @@ export default function Market({ user }) {
         </Box>
         {/* Connect Wallet button */}
         <Button
-          onClick={() => navigate(user ? "/wallet" : "/login")}
+          onClick={() => navigate("/wallet")}
           sx={{
             width: "auto",
             height: 56,
