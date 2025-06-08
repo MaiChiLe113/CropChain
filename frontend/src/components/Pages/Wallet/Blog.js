@@ -4,10 +4,14 @@
  * - File: Blog.js
  * - Description: Blog tab in wallet page
  */
+
+// Import react and MUI components
 import * as React from 'react';
 import { Box, Typography, Avatar, Card, CardContent, CardMedia, Grid, Chip } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
+
+// Data for the blog post
 const blogPost = {
   img: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=800&q=80',
   tag: 'Blockchain & Agriculture',
@@ -61,25 +65,30 @@ const StyledCard = styled(Card)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
 }));
 
+// Main Blog component for the Wallet page
 const Blog = () => {
   return (
     <Box sx={{ padding: 4 }}>
       <StyledCard>
+        {/* Blog image */}
         <CardMedia
           component="img"
           image={blogPost.img}
           alt={blogPost.title}
           sx={{ borderRadius: 2, marginBottom: 2, maxHeight: 400, objectFit: 'cover' }}
         />
+        {/* Blog tag */}
         <Chip label={blogPost.tag} color="primary" sx={{ mb: 1 }} />
         <CardContent>
+          {/* Blog title */}
           <Typography variant="h4" gutterBottom>
             {blogPost.title}
           </Typography>
+          {/* Blog description */}
           <Typography variant="subtitle1" gutterBottom color="text.secondary">
             {blogPost.description}
           </Typography>
-
+          {/* Blog content sections */}
           {blogPost.content.map((section, index) => (
             <Box key={index} sx={{ my: 3 }}>
               <Typography variant="h4" gutterBottom fontFamily={'Gabarito'}>
@@ -90,7 +99,7 @@ const Blog = () => {
               </Typography>
             </Box>
           ))}
-
+          {/* Author info */}
           <Box sx={{ display: 'flex', alignItems: 'center', mt: 4 }}>
             <Avatar src={blogPost.author.avatar} alt={blogPost.author.name} />
             <Box sx={{ ml: 2 }}>

@@ -4,6 +4,8 @@
  * - File: Balance.js
  * - Description: balance tab for wallet page
  */
+
+// Import react and MUI components
 import React from "react";
 import {
   Box,
@@ -18,7 +20,6 @@ import {
 } from "@mui/material";
 import { BarChart } from "@mui/x-charts";
 
-// ─────────────────────────────
 // Stat card for summary
 const StatCard = ({ title, amount, change, isPositive }) => (
   <Paper elevation={3} sx={{ borderRadius: 3, p: 2, height: "100%" }}>
@@ -59,7 +60,6 @@ const StatCard = ({ title, amount, change, isPositive }) => (
   </Paper>
 );
 
-// ─────────────────────────────
 // Financial Summary section
 const FinanceSummary = () => (
   <Box sx={{ flexGrow: 1 }}>
@@ -82,7 +82,6 @@ const FinanceSummary = () => (
   </Box>
 );
 
-// ─────────────────────────────
 // Main Balance Component
 export default function Balance() {
   const theme = useTheme();
