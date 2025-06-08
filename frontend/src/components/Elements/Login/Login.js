@@ -29,7 +29,7 @@ export default function Login({ onLogin }) {
   // State variables for email, password, errors, and touch tracking
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [setLoggedIn] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
   const [errors, setErrors] = useState({ email: "", password: "" });
   const [touched, setTouched] = useState({ email: false, password: false });
 

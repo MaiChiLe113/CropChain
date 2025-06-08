@@ -48,9 +48,9 @@ const Home = () => {
             <div style={{ maxWidth: '54%', left: '10%', top: '15%', position: 'absolute', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', gap: 40, display: 'inline-flex' }}>
 
               <div><h1>Welcome To CropChain!</h1></div>
-              <div><h3>A project using blockchain technology to trace the origin of agricultural products for businesses.</h3></div>
+              <div><h3>A project using blockchain technology to trace the origin of agricultural products.</h3></div>
               <div data-property-1="Frame 15">
-                <Button>Discover Now</Button>
+                <Button onClick={() => navigate("/trace")}>Discover Now</Button>
               </div>
             </div>
           </div>
