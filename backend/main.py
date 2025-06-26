@@ -1,11 +1,10 @@
-
 from fastapi import FastAPI, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import pymysql
 
 app = FastAPI()
 
-# Allow frontend access (adjust in production)
+# CORS for frontend development
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -14,25 +13,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# DB connection
 def get_db():
     return pymysql.connect(
         host="localhost",
         user="root",
-        password="",  # XAMPP default
-        database="cropchaindata",
+        password="",  
+        database="cropchain",
         cursorclass=pymysql.cursors.DictCursor
     )
 
 @app.post("/signup")
-def signup(
-    email: str = Form(...),
-    password: str = Form(...),
-    role: str = Form(...),
-    name: str = Form(None),
-    age: int = Form(None),
-    phone: str = Form(None),
-    office: str = Form(None),
-):
+def signup(email: str = Form(...), password: str = Form(...), role: str = Form("user")):
     db = get_db()
     try:
         with db.cursor() as cursor:
@@ -41,8 +33,8 @@ def signup(
                 raise HTTPException(status_code=400, detail="Email already exists")
 
             cursor.execute(
-                "INSERT INTO users (email, password, role, name, age, phone, office) VALUES (%s, %s, %s, %s, %s, %s, %s)",
-                (email, password, role, name, age, phone, office)
+                "INSERT INTO users (email, password, role) VALUES (%s, %s, %s)",
+                (email, password, role)
             )
             db.commit()
         return {"message": "Signup successful", "email": email, "role": role}

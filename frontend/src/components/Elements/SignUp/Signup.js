@@ -40,11 +40,11 @@ function Signup({ onLogin }) {
   const debounceTimers = useRef({});
 
   const regex = {
-    name: /^[a-zA-Z\s]{2,}$/,
-    age: /^(?:[1-9]|[1-9]\d|1[01]\d|120)$/,
-    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-    password: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/,
-    phone: /^\d{10,15}$/,
+    name: /^[a-zA-Z\s]{2,}$/, 
+    age: /^(?:[1-9]|[1-9]\d|1[01]\d|120)$/, 
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 
+    password: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/, 
+    phone: /^\d{10,15}$/, 
     office: /^.{2,}$/,
   };
 
@@ -135,7 +135,7 @@ function Signup({ onLogin }) {
         if (formData[key]) payload.append(key, formData[key]);
       }
 
-     const response = await fetch("http://localhost:8000/signup", {
+      const response = await fetch("http://localhost:8000/signup", {
         method: "POST",
         body: payload,
       });
@@ -150,10 +150,6 @@ function Signup({ onLogin }) {
 
       if (onLogin) onLogin(result.email);
       navigate("/");
-
-
-      if (onLogin) onLogin(result.email);
-      navigate("/");
     } catch (error) {
       alert("Server error");
       console.error("Signup error:", error);
@@ -163,6 +159,7 @@ function Signup({ onLogin }) {
   const roles = [
     { label: "I am a Customer", value: "customer" },
     { label: "I work for the Company", value: "employee" },
+    { label: "I am a Supplier", value: "supply" },
   ];
 
   const getSteps = () => {
@@ -170,9 +167,13 @@ function Signup({ onLogin }) {
       return ["Select Role", "Account Info", "Company Info", "Confirm"];
     } else if (pendingRole === "customer" || formData.role === "customer") {
       return ["Select Role", "Account Info", "Personal Info", "Confirm"];
+    } else if (pendingRole === "supplier" || formData.role === "supply") {
+      return ["Select Role", "Account Info", "Confirm"];
     }
     return ["Select Role", "Account Info", "Info", "Confirm"];
   };
+
+
 
   const renderStepContent = (stepIndex) => {
     switch (stepIndex) {
