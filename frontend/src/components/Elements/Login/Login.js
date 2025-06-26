@@ -1,41 +1,39 @@
 /**
  * - Author: Tran Minh Hai
- * - Student ID:105550542
+ * - Student ID: 105550542
  * - File: Login.js
  * - Description: the login page
  */
-import { Typography } from "@mui/material"; // Used for text styling
-import { useState } from "react"; // React hooks for state management
-import { useNavigate } from "react-router-dom"; // Used for navigation
-import ChainIcon from "../../../images/icons/chain-icon"; // Importing a custom icon
-import "./Login.css"; // Importing styles
-import BasketIcon from "../../../images/icons/basket-icon"; // Another custom icon
-import Button from "@mui/material/Button"; // Material UI button component
-import TextField from "@mui/material/TextField"; // Material UI text field component
-import Box from "@mui/material/Box"; // Box component for layout
-import Checkbox from "@mui/material/Checkbox"; // Checkbox component
-import BackButton from "../BackButton/BackButton"; // Custom back button component
 
-const label = { inputProps: { "aria-label": "Checkbox demo" } }; // Accessibility label for the checkbox
+import { Select, MenuItem, FormControl } from "@mui/material";
+import { Typography } from "@mui/material";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import ChainIcon from "../../../images/icons/chain-icon";
+import "./Login.css";
+import BasketIcon from "../../../images/icons/basket-icon";
+import Button from "@mui/material/Button";
+import TextField from "@mui/material/TextField";
+import Box from "@mui/material/Box";
+import Checkbox from "@mui/material/Checkbox";
+import BackButton from "../BackButton/BackButton";
 
-// Regular expressions for input validation
+const label = { inputProps: { "aria-label": "Checkbox demo" } };
+
 const regex = {
-  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, // Validates email format
-  password: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/, // Ensures password is at least 8 chars, includes letters and numbers
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  password: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/,
 };
 
-// Login component handles user authentication
 export default function Login({ onLogin }) {
-  // State variables for email, password, errors, and touch tracking
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [errors, setErrors] = useState({ email: "", password: "" });
   const [touched, setTouched] = useState({ email: false, password: false });
 
-  const navigate = useNavigate(); // Hook for navigation
+  const navigate = useNavigate();
 
-  // Function to validate input fields based on regex patterns
   const validate = (field, value) => {
     switch (field) {
       case "email":
@@ -49,7 +47,6 @@ export default function Login({ onLogin }) {
     }
   };
 
-  // Handles input changes and updates state accordingly
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === "email") setEmail(value);
@@ -61,24 +58,54 @@ export default function Login({ onLogin }) {
       [name]: value === "" ? "" : validate(name, value),
     }));
   };
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-  // Handles form submission, validates inputs, and manages login logic
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const emailError = validate("email", email);
-    const passwordError = validate("password", password);
-    setErrors({ email: emailError, password: passwordError });
-    setTouched({ email: true, password: true });
+  // Validate role before continuing
+  if (!selectedRole) {
+    alert("Please select your role");
+    return;
+  }
 
-    if (emailError || passwordError) return; // Stops submission if errors exist
-    setLoggedIn(true); // Updates logged-in state
+  const emailError = validate("email", email);
+  const passwordError = validate("password", password);
+  setErrors({ email: emailError, password: passwordError });
+  setTouched({ email: true, password: true });
 
-    if (onLogin) {
-      onLogin(email); // Calls the provided login function
+  if (emailError || passwordError) return;
+
+  try {
+    const formData = new FormData();
+    formData.append("email", email);
+    formData.append("password", password);
+
+    const response = await fetch("http://localhost:8000/login", {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      alert(result.detail || "Login failed");
+      return;
     }
 
-    navigate("/"); // Redirects to homepage after login
-  };
+    alert("Login successful");
+    setLoggedIn(true);
+    localStorage.setItem("userRole", result.role || selectedRole);
+    if (onLogin) onLogin(result.email);
+    navigate("/");
+
+  } catch (error) {
+    console.error("Login error:", error);
+    alert("Server error");
+  }
+};
+
+
+  const [selectedRole, setSelectedRole] = useState("customer");
+
 
   return (
     <Box className="login">
@@ -90,7 +117,6 @@ export default function Login({ onLogin }) {
               className="group"
               sx={{ position: "relative", width: 323, height: 323, overflow: "hidden" }}
             >
-              {/* Icon placements */}
               <ChainIcon style={{ position: "absolute", top: "2%", left: "35%", zIndex: 5 }} />
               <ChainIcon style={{ position: "absolute", top: "20%", left: 0 }} />
             </Box>
@@ -99,7 +125,7 @@ export default function Login({ onLogin }) {
             <BasketIcon style={{ top: "50%", left: "50%" }} />
           </div>
           <Typography className="welcome" variant="h1" fontSize={"6rem"} color="primary.contrastText">
-            Welcome <br></br> back!
+            Welcome <br /> back!
           </Typography>
         </Box>
       </Box>
@@ -109,14 +135,30 @@ export default function Login({ onLogin }) {
         <Box className="form">
           <form onSubmit={handleSubmit}>
             <Box sx={{ display: "flex", justifyContent: "flex-start", mb: 2 }}>
-              <BackButton sx={{ width: "auto" }} /> {/* Custom back button */}
+              <BackButton sx={{ width: "auto" }} />
             </Box>
 
             <Typography className="Title" variant="h4" fontSize={50}>
               Log In
             </Typography>
-
-            {/* Email and password fields */}
+              <FormControl fullWidth sx={{ mt: 2, mb: 2 }} required>
+                <Select
+                  value={selectedRole}
+                  onChange={(e) => {
+                    setSelectedRole(e.target.value);
+                    localStorage.setItem("userRole", e.target.value);
+                  }}
+                  displayEmpty
+                  error={!selectedRole}
+                >
+                  <MenuItem value="">
+                    <em>Select your role</em>
+                  </MenuItem>
+                  <MenuItem value="customer">Customer</MenuItem>
+                  <MenuItem value="merchant">Merchant</MenuItem>
+                  <MenuItem value="supply">Supply Chain</MenuItem>
+                </Select>
+              </FormControl>
             <Box className="input" sx={{ "& > :not(style)": { m: 1, width: "25ch" } }} noValidate autoComplete="off">
               <TextField
                 label="Email"
@@ -138,8 +180,7 @@ export default function Login({ onLogin }) {
                 helperText={touched.password && errors.password}
               />
             </Box>
-
-            {/* Remember me and forgot password options */}
+            
             <div className="options">
               <div className="remember">
                 <Checkbox {...label} defaultChecked />
@@ -148,13 +189,17 @@ export default function Login({ onLogin }) {
               <Button variant="text" sx={{ width: "auto" }}>Forgot Password?</Button>
             </div>
 
-            {/* Login button */}
-            <Button type="submit" sx={{ mt: 2, mb: 2 }}>Log In</Button>
+            <Button type="submit" sx={{ mt: 2, mb: 2 }}>
+              Log In
+            </Button>
 
-            {/* Signup option */}
             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-              <Typography variant="h5" color="theme.palette.primary">Don't have an account?</Typography>
-              <Button variant="text" sx={{ width: "auto", ml: 1 }} onClick={() => navigate("/signup")}>Create one now!</Button>
+              <Typography variant="h5" color="theme.palette.primary">
+                Don't have an account?
+              </Typography>
+              <Button variant="text" sx={{ width: "auto", ml: 1 }} onClick={() => navigate("/signup")}>
+                Create one now!
+              </Button>
             </Box>
           </form>
         </Box>
