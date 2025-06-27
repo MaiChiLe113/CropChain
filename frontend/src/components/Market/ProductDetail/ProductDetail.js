@@ -13,7 +13,7 @@ import { Typography } from "@mui/material";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
-import { useParams, Link} from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 // Import components and data
 import ProductsData from "../../../Data/ProductData";
@@ -119,6 +119,14 @@ export default function ProductDetail() {
                       style={{ width: 15, height: 15, marginRight: 10 }}
                     />{" "}
                     Copy
+                  </Button>
+                  <Button
+                    sx={{ width: "auto" }}
+                    color="info"
+                    //variant="outlined"
+                    onClick={handleCopy}
+                  >
+                    Trace Now &gt;
                   </Button>
                 </Box>
 
