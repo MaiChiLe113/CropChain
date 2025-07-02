@@ -5,19 +5,17 @@
  * - Description: the market page
  */
 
-// Import react and MUI 
-import { useNavigate } from "react-router-dom"; 
-import { Button, Box, Typography } from "@mui/material"; 
+// Import react and MUI
+import { useNavigate } from "react-router-dom";
+import { Button, Box, Typography } from "@mui/material";
 import { useState } from "react";
-import TextField from "@mui/material/TextField"; 
+import TextField from "@mui/material/TextField";
 
 // Import product data and components for displaying products and brands
-import ProductsData from "../../Data/ProductData.js"; 
-import BrandCard from "./Brand Card/BrandCard.js"; 
-import CardGrid from "./ProductLayout/ProductRow.js"; 
-import BrandData from "../../Data/BrandData.js"; 
-
-
+import ProductsData from "../../Data/ProductData.js";
+import BrandCard from "./Brand Card/BrandCard.js";
+import CardGrid from "./ProductLayout/ProductRow.js";
+import BrandData from "../../Data/BrandData.js";
 
 export default function Market({ user }) {
   const [search, setSearch] = useState(""); // State to track search input
@@ -68,7 +66,7 @@ export default function Market({ user }) {
         Welcome back!
       </Typography>
       <Typography variant="h6" fontSize={25} marginLeft={2}>
-        Let’s go shopping
+        Let's go shopping
       </Typography>
 
       {/* Display brand sections with product grids */}
