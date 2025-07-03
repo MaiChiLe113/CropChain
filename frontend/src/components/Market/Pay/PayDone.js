@@ -1,20 +1,29 @@
-/**
- * - Author: Nguyen Thanh Tai
- * - Student ID: 104808635
- * - File: PayDone.js
- * - description: payment confirmation
- */
+// /**
+//  * - Author: Nguyen Thanh Tai
+//  * - Student ID: 104808635
+//  * - File: PayDone.js
+//  * - Description: payment confirmation page
+//  */
 
-import { Box, Typography, Button } from "@mui/material"; // UI components for layout and styling
-import { NavLink } from "react-router-dom"; // Enables navigation within the app
-import SuccessIcon from "../../../images/icons/SuccessIcon.svg"; // Success confirmation icon
-import CopyIcon from "../../../images/icons/CopyIcon.svg"; // Copy button icon
+import React, { useState, useEffect } from "react";
+import { Box, Typography, Button } from "@mui/material";
+import { NavLink } from "react-router-dom";
+import SuccessIcon from "../../../images/icons/SuccessIcon.svg";
+import CopyIcon from "../../../images/icons/CopyIcon.svg";
 
-// PayDone Component - Displays a success message after completing a transaction
-export default function PayDone({ transactionCode = "38dfsuh46228f3gby" }) {
-  // Function to copy the transaction code to clipboard
+export default function PayDone() {
+  const [txData, setTxData] = useState({});
+
+  useEffect(() => {
+    const stored = localStorage.getItem("txData");
+    if (stored) {
+      setTxData(JSON.parse(stored));
+      localStorage.removeItem("txData"); // Clean up
+    }
+  }, []);
+
   const handleCopy = () => {
-    navigator.clipboard.writeText(transactionCode);
+    navigator.clipboard.writeText(txData.txHash);
   };
 
   return (
@@ -26,24 +35,28 @@ export default function PayDone({ transactionCode = "38dfsuh46228f3gby" }) {
       maxWidth={600}
       mx="auto"
     >
-      {/* Transaction success message */}
       <Typography marginBottom={2} variant="h3" sx={{ fontSize: 60 }}>
         Ding ting!
       </Typography>
       <Typography variant="h6" sx={{ fontSize: 20 }}>
         Your transaction has been successful.
       </Typography>
-      {/* Success confirmation icon */}
       <img
         src={SuccessIcon}
         alt="Success"
         style={{ width: 150, height: 150, margin: 30 }}
       />
 
-      {/* Transaction code display with copy button */}
+      <Typography fontSize={20} sx={{ mb: 1 }}>
+        Product: <strong>{txData.product}</strong>
+      </Typography>
+      <Typography fontSize={20} sx={{ mb: 1 }}>
+        Price: <strong>{txData.price} ETH</strong>
+      </Typography>
+
       <Box marginBottom={2} display="flex" alignItems="center" gap={2}>
         <Typography variant="h4" sx={{ fontSize: 20, fontWeight: 300 }}>
-          Transaction code: {transactionCode}
+          Transaction hash: {txData.txHash}
         </Typography>
         <Button
           sx={{ width: "auto" }}
@@ -60,7 +73,6 @@ export default function PayDone({ transactionCode = "38dfsuh46228f3gby" }) {
         </Button>
       </Box>
 
-      {/* Navigation back to market */}
       <Button sx={{ height: 60, fontSize: 20 }} component={NavLink} to="/Market">
         Back To Market
       </Button>
