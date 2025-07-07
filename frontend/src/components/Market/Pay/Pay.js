@@ -17,13 +17,15 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
-import ProductsData from "../../../Data/ProductData";
+
 import EthIcon from "../../../images/icons/EthIcon.svg";
 import BackButton from "../../Elements/BackButton/BackButton";
 import { ethers } from "ethers";
 import {
   TRADE_ABI,
   TRADE_ADDRESS,
+  DONE_ABI,
+  DONE_ADDRESS,
 } from "../../../constants/constants";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
@@ -102,50 +104,62 @@ export default function Pay({ ship = 0.5 }) {
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
-  const handlePayment = async () => {
-    try {
-      if (!window.ethereum) {
-        alert("Please install MetaMask!");
-        return;
-      }
-
-      const provider = new ethers.BrowserProvider(window.ethereum);
-      const signer = await provider.getSigner();
-      const contract = new ethers.Contract(
-        TRADE_ADDRESS,
-        TRADE_ABI,
-        signer
-      );
-
-      const tx = await contract.buyProduct(item.id, {
-        value: ethers.parseEther(totalPrice.toString()),
-      });
-      await tx.wait();
-      await axios.post("http://localhost:8000/api/purchases", {
-        product_id: item.id,
-        eth_paid: totalPrice,
-        tx_hash: tx.hash,
-        full_name: `${form.firstName} ${form.lastName}`,
-        phone: form.phone,
-        address: `${form.address1}, ${form.city}, ${form.state}, ${form.country}`,
-      });
-
-      // Save for confirmation screen
-      localStorage.setItem(
-        "txData",
-        JSON.stringify({
-          txHash: tx.hash,
-          product: item.title,
-          price: totalPrice,
-        })
-      );
-
-      navigate("/paydone");
-    } catch (error) {
-      console.error("Payment failed:", error);
-      alert("Payment failed: " + (error?.message || "Unknown error"));
+const handlePayment = async () => {
+  try {
+    if (!window.ethereum) {
+      alert("Please install MetaMask!");
+      return;
     }
-  };
+
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const signer = await provider.getSigner();
+    const fromAddress = await signer.getAddress(); 
+
+    const toAddress = "0x1111111111111111111111111111111111111111"; // WinEco
+    if (fromAddress === toAddress) {
+      alert("You cannot buy your own products!");
+      return;
+    }
+
+    const tradeContract = new ethers.Contract(TRADE_ADDRESS, TRADE_ABI, signer);
+    const doneContract = new ethers.Contract(DONE_ADDRESS, DONE_ABI, signer);
+
+    const note = `Product #${item.id} - ${item.title}`;
+
+    const tx = await doneContract.pay(note, {
+      value: ethers.parseEther(totalPrice.toString()),
+    });
+
+
+    await tx.wait();
+
+    await axios.post("http://localhost:8000/api/purchases", {
+      product_id: item.id,
+      eth_paid: item.price * quantity, 
+      tx_hash: tx.hash,
+      full_name: `${form.firstName} ${form.lastName}`,
+      phone: form.phone,
+      address: `${form.address1}, ${form.city}, ${form.state}, ${form.country}`,
+      from_address: fromAddress,
+      to_address: toAddress
+    });
+
+    localStorage.setItem(
+      "txData",
+      JSON.stringify({
+        txHash: tx.hash,
+        product: item.title,
+        price: item.price * quantity,
+      })
+    );
+
+    navigate("/paydone");
+  } catch (error) {
+    console.error("Payment failed:", error);
+    alert("Payment failed: " + (error?.message || "Unknown error"));
+  }
+};
+
 
   return (
     <Box padding={2} maxWidth={600} mx="auto">

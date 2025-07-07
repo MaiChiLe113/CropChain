@@ -14,5 +14,6 @@ npx hardhat ignition deploy ./ignition/modules/Lock.js
 
 
 npx hardhat compile
-npx hardhat test (instead of scripts/deploy.js)
-npx hardhat ignition deploy ignition/modules/Trade.js --network sepolia
+
+npx hardhat ignition deploy ignition/modules/Trade.js --network localhost
+ (instead of scripts/deploy.js)

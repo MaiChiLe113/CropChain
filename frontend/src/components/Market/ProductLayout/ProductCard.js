@@ -66,7 +66,7 @@ export default function Card({
         <Typography variant="h4">{price}</Typography>
 
         {/* Product unit */}
-        <Typography variant="h6">eth/{unit}</Typography>
+        <Typography variant="h6">eth{unit}</Typography>
       </Box>
 
       {/* Button to view more details */}

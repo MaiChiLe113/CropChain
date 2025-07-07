@@ -101,6 +101,9 @@ export default function Header({ user, onLogout }) {
                   <NavLink to="/market" style={LinkStyles}>
                     <Tab label="Market" value="4" />
                   </NavLink>
+                  <NavLink to="/blog" style={LinkStyles}>
+                    <Tab label="Blog" value="4" />
+                  </NavLink>
                   <NavLink
                     to="/wallet"
                     style={LinkStyles}

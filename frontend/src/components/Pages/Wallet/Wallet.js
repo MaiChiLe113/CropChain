@@ -14,7 +14,6 @@ import { Box, Tabs, Tab, Typography } from "@mui/material";
 import Account from "./Account";
 import Balance from "./Balance";
 import TransactionHistory from "./TransactionHistory";
-import Blog from "./Blog";
 
 /*
  * TabPanel is a helper component for rendering the content of each tab.
@@ -57,7 +56,7 @@ export default function Wallet() {
   const [value, setValue] = useState(0);
 
   // Labels for each tab
-  const tabLabels = ["Balance", "History", "Blog", "Account"];
+  const tabLabels = ["Balance", "History", "Account"];
 
   return (
     <Box sx={{ display: "flex", width: "100%" }}>
@@ -90,9 +89,6 @@ export default function Wallet() {
           <TransactionHistory />
         </TabPanel>
         <TabPanel value={value} index={2}>
-          <Blog />
-        </TabPanel>
-        <TabPanel value={value} index={3}>
           <Account />
         </TabPanel>
       </Box>

@@ -1,3 +1,4 @@
+from backend.wapp import routers
 from fastapi import FastAPI, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -83,32 +84,26 @@ class Product(BaseModel):
     supermarket_id: int
 
 # --- Add Products ---
-@app.post("/products")
-def add_products(products: List[Product] = Body(...)):
+@routers.post("/products")
+def add_product(product: dict):
     db = get_db()
     try:
         with db.cursor() as cursor:
-            for product in products:
-                cursor.execute(
-                    "INSERT INTO products (name, description, price, unit, type, stock, img, supermarket_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
-                    (
-                        product.name,
-                        product.description,
-                        product.price,
-                        product.unit,
-                        product.type,
-                        product.stock,
-                        product.img,
-                        product.supermarket_id,
-                    ),
-                )
+            cursor.execute("""
+                INSERT INTO products (id, title, price, unit, image, seller)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                ON DUPLICATE KEY UPDATE title=%s, price=%s, unit=%s, image=%s, seller=%s
+            """, (
+                product["id"], product["title"], product["price"], product.get("unit", "unit"),
+                product.get("image", ""), product["seller"],
+                product["title"], product["price"], product.get("unit", "unit"),
+                product.get("image", ""), product["seller"]
+            ))
             db.commit()
-        return {
-            "message": "Products added successfully",
-            "Number of products": len(products),
-        }
+            return {"message": "Product inserted/updated"}
     finally:
         db.close()
+
 
 # --- Get Products ---
 @app.get("/products")

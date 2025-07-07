@@ -8,6 +8,10 @@
 // Import React and MUI 
 import React from 'react';
 import {Card,CardContent,Typography,IconButton,Menu, MenuItem, Box,Avatar,Stack,Button} from '@mui/material';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import { ethers } from "ethers";
+
 
 // Import icons used in the component
 import MoreVertIcon from '@mui/icons-material/MoreVert';         
@@ -15,40 +19,28 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';     
 import DownloadIcon from '@mui/icons-material/Download';           
 
-// Hardcoded list of transaction data for demonstration
-const transactions = [
-  {
-    id: 1,
-    name: 'WinEco',
-    date: '2025-06-01',
-    type: 'debit',    
-    amount: 4.99,
-  },
-  {
-    id: 2,
-    name: 'WinEco Discount',
-    date: '2025-06-02',
-    type: 'credit',   
-    amount: 1.5,
-  },
-  {
-    id: 3,
-    name: 'Bác Tôm',
-    date: '2025-06-03',
-    type: 'debit',
-    amount: 6.5,
-  },
-  {
-    id: 4,
-    name: 'Bác Tôm',
-    date: '2025-06-03',
-    type: 'debit',
-    amount: 4.5,
-  },
-];
 
 // Main component for displaying transaction history
 export default function TransactionHistory() {
+
+const [transactions, setTransactions] = useState([]);
+
+useEffect(() => {
+  const fetchTransactions = async () => {
+    try {
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const signer = await provider.getSigner();
+      const address = await signer.getAddress(); 
+      const res = await axios.get(`http://localhost:8000/api/purchases?address=${address}`);
+      setTransactions(res.data);
+    } catch (err) {
+      console.error("Failed to fetch transactions:", err);
+    }
+  };
+  fetchTransactions();
+}, []);
+
+
   // State for managing the anchor element of the filter menu
   const [anchorEl, setAnchorEl] = React.useState(null);
 

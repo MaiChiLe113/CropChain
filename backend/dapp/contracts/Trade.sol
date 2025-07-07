@@ -1,6 +1,23 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
+
+contract PaymentReceiver {
+    event PaymentReceived(
+        address indexed from,
+        address indexed to,
+        uint amount,
+        string note
+    );
+
+    function pay(string calldata note) external payable {
+        require(msg.value > 0, "No ETH sent");
+
+        emit PaymentReceived(msg.sender, address(this), msg.value, note);
+    }
+}
+
+
 contract Trade {
     struct Product {
         uint id;
@@ -33,6 +50,8 @@ contract Trade {
 
     function buyProduct(uint id) public payable {
         Product storage product = products[id];
+
+        require(product.seller != address(0), "Product does not exist");
         require(!product.isSold, "Already sold");
         require(msg.value >= product.price, "Not enough ETH sent");
 
@@ -41,6 +60,7 @@ contract Trade {
 
         emit ProductPurchased(id, msg.sender, product.price);
     }
+
 
     function getProduct(uint id) public view returns (
         string memory name,

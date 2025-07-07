@@ -10,9 +10,11 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
 import TextField from "@mui/material/TextField";
+import { useEffect } from "react";
+import axios from "axios";
+
 
 // Import product data and components for displaying products 
-import ProductsData from "../../../Data/ProductData";
 import Filter from "../Filter/Filter";
 import CardGrid from "../ProductLayout/ProductRow";
 import BrandData from "../../../Data/BrandData";
@@ -38,21 +40,30 @@ export default function Winmart({ id = 1 }) {
   const [search, setSearch] = useState("");
 
   // Filter products based on selection and search query
-  const filteredData = ProductsData.filter((item) => {
-    // Check if product matches the current selection
-    const matchesSelection =
-      selection === "all"
-        ? item.id >= 0 && item.id <= 10
-        : item.type === selection && item.id >= 0 && item.id <= 10;
+  const filteredData = products.filter((item) => {
+  const matchesShop = item.shop_id === id; // only show this brand's products
+  const matchesSelection =
+    selection === "all" ? true : item.type === selection;
+  const matchesSearch =
+    (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
+    (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
 
-    // Check if product title or shop name includes search text (case-insensitive)
-    const matchesSearch =
-      (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
-      (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
+  return matchesShop && matchesSelection && (search === "" || matchesSearch);
+});
 
-    // Return true only if both conditions satisfy
-    return matchesSelection && (search === "" || matchesSearch);
-  });
+const [products, setProducts] = useState([]);
+
+useEffect(() => {
+  axios
+    .get("http://localhost:8000/api/products")  
+    .then((res) => {
+      setProducts(res.data);
+    })
+    .catch((err) => {
+      console.error("Failed to load products", err);
+    });
+}, []);
+
 
   return (
     <Box sx={{ padding: 2 }}>
@@ -92,7 +103,7 @@ export default function Winmart({ id = 1 }) {
       </Box>
 
       {/* Display the filtered product cards in a grid */}
-      <CardGrid data={filteredData} />
+      <CardGrid data={filteredData} start={0} end={filteredData.length} path="/buy/" label="View Details" />
     </Box>
   );
 }

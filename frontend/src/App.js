@@ -28,6 +28,7 @@ import ManageShop from "./components/Pages/Manage/ManageShop";
 import Pay from "./components/Market/Pay/Pay";
 import PayDone from "./components/Market/Pay/PayDone";
 import ProtectedRoute from "./components/Elements/Navbar/ProtectedRoute";
+import Blog from "./components/Pages/Blog/Blog";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -64,6 +65,7 @@ function App() {
         <Route path="/supply" element={<SupplyChainFlow />} />
         <Route path="/update" element={<UpdateStatus onUpdate={(stepIndex, data) => console.log(stepIndex, data)} />} />
         <Route path="/market" element={<Market />} />
+        <Route path="/blog" element={<Blog />} />
         <Route path="/buy/:id" element={<ProductDetail />} />
         <Route path="/winmart/:id" element={<Winmart />} />
 
@@ -89,7 +91,7 @@ function App() {
           />
         </Route>
       </Routes>
-      
+
 
       {/* Footer */}
       {!hideNavAndFooter && <Footer />}
