@@ -160,16 +160,13 @@ export default function ProductDetail() {
                   }}
                 >
                   <Button
-                    component={Link}
-                    //to="/pay"
                     fullWidth
                     sx={{ fontSize: 20, height: 60 }}
-                    onClick={() =>
-                      navigate("/pay", { state: { item, quantity } })
-                    } // Navigate to Pay page with item and quantity
+                    onClick={() => navigate("/pay", { state: { item, quantity } })}
                   >
                     Buy Now
                   </Button>
+
                   <Button fullWidth sx={{ height: 60 }} color="secondary">
                     Add To Cart
                   </Button>

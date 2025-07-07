@@ -78,6 +78,7 @@ function App() {
             path="/paydone"
             element={
               <PayDone
+              // not real, example data
                 state={{
                   txHash: "0x123456abcdef",
                   product: "Test Beetroot Juice",
@@ -88,6 +89,7 @@ function App() {
           />
         </Route>
       </Routes>
+      
 
       {/* Footer */}
       {!hideNavAndFooter && <Footer />}

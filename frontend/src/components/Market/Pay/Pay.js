@@ -22,8 +22,8 @@ import EthIcon from "../../../images/icons/EthIcon.svg";
 import BackButton from "../../Elements/BackButton/BackButton";
 import { ethers } from "ethers";
 import {
-  MARKET_TRADE_ABI,
-  MARKET_TRADE_ADDRESS,
+  TRADE_ABI,
+  TRADE_ADDRESS,
 } from "../../../constants/constants";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
@@ -112,8 +112,8 @@ export default function Pay({ ship = 0.5 }) {
       const provider = new ethers.BrowserProvider(window.ethereum);
       const signer = await provider.getSigner();
       const contract = new ethers.Contract(
-        MARKET_TRADE_ADDRESS,
-        MARKET_TRADE_ABI,
+        TRADE_ADDRESS,
+        TRADE_ABI,
         signer
       );
 

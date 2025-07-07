@@ -1,4 +1,4 @@
-import MarketTrade from "./MarketTrade.json"; 
+import Trade from "./Trade.json"; 
 
-export const MARKET_TRADE_ADDRESS = "0x00BdeCb9C0c69E03646713F879BAac239052128d"; // Replace
-export const MARKET_TRADE_ABI = MarketTrade.abi;
+export const TRADE_ADDRESS = "0xC6c809bc95483013de51bB1Fa7B981B85e517F98"; // Replace
+export const TRADE_ABI = Trade.abi;
