@@ -21,8 +21,12 @@ import ProductsData from "../../../Data/ProductData";
 import EthIcon from "../../../images/icons/EthIcon.svg";
 import BackButton from "../../Elements/BackButton/BackButton";
 import { ethers } from "ethers";
-import { MARKET_TRADE_ABI, MARKET_TRADE_ADDRESS } from "../../../constants/constants";
+import {
+  MARKET_TRADE_ABI,
+  MARKET_TRADE_ADDRESS,
+} from "../../../constants/constants";
 import axios from "axios";
+import { useLocation } from "react-router-dom";
 
 // Styled component for product images
 const Img = styled("img")({
@@ -36,28 +40,48 @@ const Img = styled("img")({
 // Reusable info row
 const TextColumn = ({ label, value }) => (
   <Box display="flex" justifyContent="space-between" alignItems="center">
-    <Typography variant="h5" fontSize={20}>{label}</Typography>
-    <Typography variant="h6" fontSize={20}>{value}</Typography>
+    <Typography variant="h5" fontSize={20}>
+      {label}
+    </Typography>
+    <Typography variant="h6" fontSize={20}>
+      {value}
+    </Typography>
   </Box>
 );
 
 // ETH price display
 const Price = ({ price }) => (
-  <Typography sx={{ display: "flex", alignItems: "center" }} variant="h6" fontSize={20}>
+  <Typography
+    sx={{ display: "flex", alignItems: "center" }}
+    variant="h6"
+    fontSize={20}
+  >
     {price}{" "}
-    <img src={EthIcon} alt="eth" style={{ width: 18, height: 18, marginLeft: 4 }} />
+    <img
+      src={EthIcon}
+      alt="eth"
+      style={{ width: 18, height: 18, marginLeft: 4 }}
+    />
   </Typography>
 );
 
 // Main Component
-export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
-  const item = ProductsData.find((p) => p.id === Number(id));
-  const productTotal = quantity * item.price;
-  const totalPrice = productTotal + ship;
+export default function Pay({ ship = 0.5 }) {
+  const location = useLocation();
+  const { item, quantity } = location.state || {};
 
   const [form, setForm] = useState({
-    firstName: "", lastName: "", phone: "", address1: "", city: "", state: "", country: "",
+    firstName: "",
+    lastName: "",
+    phone: "",
+    address1: "",
+    city: "",
+    state: "",
+    country: "",
   });
+
+  const productTotal = quantity * item.price;
+  const totalPrice = productTotal + ship;
 
   const navigate = useNavigate();
 
@@ -76,7 +100,8 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
     regex.name.test(form.state) &&
     regex.name.test(form.country);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
   const handlePayment = async () => {
     try {
       if (!window.ethereum) {
@@ -86,12 +111,16 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
 
       const provider = new ethers.BrowserProvider(window.ethereum);
       const signer = await provider.getSigner();
-      const contract = new ethers.Contract(MARKET_TRADE_ADDRESS, MARKET_TRADE_ABI, signer);
+      const contract = new ethers.Contract(
+        MARKET_TRADE_ADDRESS,
+        MARKET_TRADE_ABI,
+        signer
+      );
 
       const tx = await contract.buyProduct(item.id, {
         value: ethers.parseEther(totalPrice.toString()),
       });
-      await tx.wait(); 
+      await tx.wait();
       await axios.post("http://localhost:8000/api/purchases", {
         product_id: item.id,
         eth_paid: totalPrice,
@@ -102,11 +131,14 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
       });
 
       // Save for confirmation screen
-      localStorage.setItem("txData", JSON.stringify({
-        txHash: tx.hash,
-        product: item.title,
-        price: totalPrice,
-      }));
+      localStorage.setItem(
+        "txData",
+        JSON.stringify({
+          txHash: tx.hash,
+          product: item.title,
+          price: totalPrice,
+        })
+      );
 
       navigate("/paydone");
     } catch (error) {
@@ -115,23 +147,38 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
     }
   };
 
-
   return (
     <Box padding={2} maxWidth={600} mx="auto">
       <BackButton />
-      <Typography mt={1} gutterBottom variant="h4" fontSize={40}>Check Out</Typography>
+      <Typography mt={1} gutterBottom variant="h4" fontSize={40}>
+        Check Out
+      </Typography>
       <Divider />
 
       {/* Product Info */}
       <Paper sx={{ p: 2, my: 4 }}>
-        <Box display="flex" gap={4} flexDirection={{ xs: "column", md: "row" }} alignItems="center">
-          <Box maxWidth={200} maxHeight={200} p={1} borderRadius={5} border="1px solid #89B35C">
+        <Box
+          display="flex"
+          gap={4}
+          flexDirection={{ xs: "column", md: "row" }}
+          alignItems="center"
+        >
+          <Box
+            maxWidth={200}
+            maxHeight={200}
+            p={1}
+            borderRadius={5}
+            border="1px solid #89B35C"
+          >
             <Img src={item.image} fit="contain" />
           </Box>
           <Box width={300}>
             <TextColumn label="Product" value={item.title} />
             <TextColumn label="Category" value={item.type} />
-            <TextColumn label="Price/Unit" value={<Price price={item.price} />} />
+            <TextColumn
+              label="Price/Unit"
+              value={<Price price={item.price} />}
+            />
             <TextColumn label="Quantity" value={`${quantity} ${item.unit}`} />
             <Divider sx={{ my: 2 }} />
             <TextColumn label="TOTAL" value={<Price price={productTotal} />} />
@@ -140,38 +187,124 @@ export default function Pay({ id = 3, quantity = 12, ship = 0.5 }) {
       </Paper>
 
       {/* Shipping Address */}
-      <Typography mt={2} mb={1} variant="h4" fontSize={30}>1. Shipping Address</Typography>
+      <Typography mt={2} mb={1} variant="h4" fontSize={30}>
+        1. Shipping Address
+      </Typography>
       <Box display="flex" gap={2} mb={2}>
-        <TextField fullWidth name="firstName" label="First name" placeholder="Jenny" value={form.firstName} onChange={handleChange} error={!!form.firstName && !regex.name.test(form.firstName)} />
-        <TextField fullWidth name="lastName" label="Last name" placeholder="Wilson" value={form.lastName} onChange={handleChange} error={!!form.lastName && !regex.name.test(form.lastName)} />
+        <TextField
+          fullWidth
+          name="firstName"
+          label="First name"
+          placeholder="Jenny"
+          value={form.firstName}
+          onChange={handleChange}
+          error={!!form.firstName && !regex.name.test(form.firstName)}
+        />
+        <TextField
+          fullWidth
+          name="lastName"
+          label="Last name"
+          placeholder="Wilson"
+          value={form.lastName}
+          onChange={handleChange}
+          error={!!form.lastName && !regex.name.test(form.lastName)}
+        />
       </Box>
-      <TextField fullWidth name="phone" label="Your phone number" value={form.phone} onChange={handleChange} error={!!form.phone && !regex.phone.test(form.phone)} sx={{ mb: 2 }} />
-      <TextField fullWidth name="address1" label="Your address line 1" value={form.address1} onChange={handleChange} error={!!form.address1 && !regex.address.test(form.address1)} sx={{ mb: 2 }} />
-      <TextField fullWidth name="address2" label="Your address line 2 (optional)" value={form.address2 || ""} onChange={handleChange} sx={{ mb: 2 }} />
+      <TextField
+        fullWidth
+        name="phone"
+        label="Your phone number"
+        value={form.phone}
+        onChange={handleChange}
+        error={!!form.phone && !regex.phone.test(form.phone)}
+        sx={{ mb: 2 }}
+      />
+      <TextField
+        fullWidth
+        name="address1"
+        label="Your address line 1"
+        value={form.address1}
+        onChange={handleChange}
+        error={!!form.address1 && !regex.address.test(form.address1)}
+        sx={{ mb: 2 }}
+      />
+      <TextField
+        fullWidth
+        name="address2"
+        label="Your address line 2 (optional)"
+        value={form.address2 || ""}
+        onChange={handleChange}
+        sx={{ mb: 2 }}
+      />
       <Box display="flex" gap={2} mb={2}>
-        <TextField fullWidth name="city" label="City" value={form.city} onChange={handleChange} error={!!form.city && !regex.name.test(form.city)} />
-        <TextField fullWidth name="state" label="State" value={form.state} onChange={handleChange} error={!!form.state && !regex.name.test(form.state)} />
-        <TextField fullWidth name="country" label="Country" value={form.country} onChange={handleChange} error={!!form.country && !regex.name.test(form.country)} />
+        <TextField
+          fullWidth
+          name="city"
+          label="City"
+          value={form.city}
+          onChange={handleChange}
+          error={!!form.city && !regex.name.test(form.city)}
+        />
+        <TextField
+          fullWidth
+          name="state"
+          label="State"
+          value={form.state}
+          onChange={handleChange}
+          error={!!form.state && !regex.name.test(form.state)}
+        />
+        <TextField
+          fullWidth
+          name="country"
+          label="Country"
+          value={form.country}
+          onChange={handleChange}
+          error={!!form.country && !regex.name.test(form.country)}
+        />
       </Box>
 
       {/* Payment & Order Review */}
-      <Typography mt={4} mb={1} variant="h4" fontSize={30}>2. Payment Method</Typography>
-      <FormControlLabel control={<Radio checked />} label="Your linked wallet (0x1234abcd...)" />
+      <Typography mt={4} mb={1} variant="h4" fontSize={30}>
+        2. Payment Method
+      </Typography>
+      <FormControlLabel
+        control={<Radio checked />}
+        label="Your linked wallet (0x1234abcd...)"
+      />
       <Typography marginLeft={4}>Wallet Balance: 937.45 eth</Typography>
 
-      <Typography mt={4} mb={1} variant="h4" fontSize={30}>3. Review Your Order</Typography>
+      <Typography mt={4} mb={1} variant="h4" fontSize={30}>
+        3. Review Your Order
+      </Typography>
       <TextColumn label="Total products" value="1" />
-      <TextColumn label="Products Price" value={<Price price={productTotal} />} />
+      <TextColumn
+        label="Products Price"
+        value={<Price price={productTotal} />}
+      />
       <TextColumn label="Shipping Price" value={<Price price={ship} />} />
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
-        <Typography fontWeight="bold" variant="h5" fontSize={25}>TOTAL</Typography>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        mb={1}
+      >
+        <Typography fontWeight="bold" variant="h5" fontSize={25}>
+          TOTAL
+        </Typography>
         <Typography fontWeight="bold" variant="h6" fontSize={25}>
-          {totalPrice} <img src={EthIcon} alt="eth" style={{ width: 20, height: 20 }} />
+          {totalPrice}{" "}
+          <img src={EthIcon} alt="eth" style={{ width: 20, height: 20 }} />
         </Typography>
       </Box>
       <Divider />
 
-      <Button sx={{ height: 50, mt: 2 }} variant="contained" color="primary" disabled={!isFormValid} onClick={handlePayment}>
+      <Button
+        sx={{ height: 50, mt: 2 }}
+        variant="contained"
+        color="primary"
+        disabled={!isFormValid}
+        onClick={handlePayment}
+      >
         Confirm Payment
       </Button>
     </Box>

@@ -14,6 +14,8 @@ import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import { useParams, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 // Import components and data
 import ProductsData from "../../../Data/ProductData";
@@ -40,6 +42,9 @@ export default function ProductDetail() {
   const handleCopy = () => {
     navigator.clipboard.writeText(item.code);
   };
+
+  const [quantity, setQuantity] = useState(1);
+  const navigate = useNavigate();
 
   return (
     <Box padding={2}>
@@ -137,6 +142,10 @@ export default function ProductDetail() {
                 <TextField
                   label={"Quantity"}
                   type="number"
+                  value={quantity}
+                  onChange={(e) =>
+                    setQuantity(Math.max(1, parseInt(e.target.value) || 1))
+                  }
                   sx={{ marginTop: 2 }}
                 ></TextField>
 
@@ -152,9 +161,12 @@ export default function ProductDetail() {
                 >
                   <Button
                     component={Link}
-                    to="/pay"
+                    //to="/pay"
                     fullWidth
                     sx={{ fontSize: 20, height: 60 }}
+                    onClick={() =>
+                      navigate("/pay", { state: { item, quantity } })
+                    } // Navigate to Pay page with item and quantity
                   >
                     Buy Now
                   </Button>
