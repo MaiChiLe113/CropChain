@@ -1,12 +1,14 @@
-from backend.wapp import routers
+from routers import purchases
+
 from fastapi import FastAPI, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List
 import pymysql
 
-from routers import purchases  
+from fastapi import APIRouter
 
+router = APIRouter()
 app = FastAPI()
 
 # --- CORS Middleware ---
@@ -84,7 +86,7 @@ class Product(BaseModel):
     supermarket_id: int
 
 # --- Add Products ---
-@routers.post("/products")
+@router.post("/products")
 def add_product(product: dict):
     db = get_db()
     try:

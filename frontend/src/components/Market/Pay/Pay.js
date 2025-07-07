@@ -133,6 +133,22 @@ const handlePayment = async () => {
 
     await tx.wait();
 
+
+    const payload = {
+  product_id: item.id,
+  eth_paid: item.price * quantity,
+  tx_hash: tx.hash,
+  full_name: `${form.firstName} ${form.lastName}`,
+  phone: form.phone,
+  address: `${form.address1}, ${form.city}, ${form.state}, ${form.country}`,
+  from_address: fromAddress,
+  to_address: toAddress,
+};
+
+console.log("Sending purchase payload:", payload);
+await axios.post("http://localhost:8000/api/purchases", payload);
+
+
     await axios.post("http://localhost:8000/api/purchases", {
       product_id: item.id,
       eth_paid: item.price * quantity, 
