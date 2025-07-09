@@ -185,12 +185,12 @@ const Home = () => {
 
 
       {/* Page 5 */}
-      <div style={{ marginTop: '7%', height: '120%', position: 'relative', flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ marginTop: '7%', height: '100vh', position: 'relative', flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
 
         <div style={{ width: '100%', height: '80vh', left: 0, top: '8vh', position: 'relative', background: '#89B35C' }} />
         <div>
-          <img alt="img" className="img5" style={{ width: '34vw', height: '46vh', left: '5vw', top: 0, position: 'absolute', borderRadius: 20 }} src={image7} />
-          <img alt="img" className="img5" style={{ width: '34vw', height: '46vh', left: '5vw', top: '48vh', position: 'absolute', borderRadius: 20 }} src={image2} />
+          <img alt="img" className="img5" style={{ width: '34vw', height: '46vh', left: '5vw', top: 0, position: 'absolute', borderRadius: 20, maxHeight: '60vh' }} src={image7} />
+          <img alt="img" className="img5" style={{ width: '34vw', height: '46vh', left: '5vw', top: '48vh', position: 'absolute', borderRadius: 20, maxHeight: '60vh' }} src={image2} />
         </div>
 
         <div className="textgroup">
