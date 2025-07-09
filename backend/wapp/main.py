@@ -1,4 +1,5 @@
 from routers import purchases
+from routers import search
 
 from fastapi import FastAPI, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
@@ -153,3 +154,6 @@ def get_brands():
 
 # --- Mount purchases router ---
 app.include_router(purchases.router, prefix="/api")
+
+# --- Mount search router ---
+app.include_router(search.router, prefix="/api")
