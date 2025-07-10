@@ -23,7 +23,7 @@ const Img = styled("img")({
 // BrandCard component displays brand details and a navigation button
 export default function BrandCard({ data, id }) {
   // Finds the matching brand object based on the provided ID
-  const brand = data.find((product) => product.id === Number(id));
+  const brand = data
 
   return (
     <>
@@ -41,7 +41,7 @@ export default function BrandCard({ data, id }) {
       >
         {/* Brand logo and name */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Img src={brand.image} />
+          <Img src={brand.img} />
           <Typography variant="h4" fontSize={40}>
             {brand.name}
           </Typography>

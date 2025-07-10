@@ -29,8 +29,8 @@ export default function CardGrid({ data, start, end, path, label }) {
             {/* Render product card with relevant props */}
             <Card
               id={product.id}
-              title={product.title}
-              image={product.image}
+              title={product.name}
+              image={product.img}
               price={product.price}
               unit={product.unit}
               path={path}
