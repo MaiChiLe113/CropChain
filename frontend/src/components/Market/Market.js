@@ -24,6 +24,8 @@ export default function Market({ user }) {
   const [brands, setBrands] = useState([]);
   const [products, setProducts] = useState([]);
 
+  const [filteredProducts, setFilteredProducts] = useState([]);
+
   // Filters product list based on search input
   // const filteredProducts = ProductsData.filter((item) =>
   //   (item.title?.toLowerCase() || "").includes(search.toLowerCase())
@@ -49,9 +51,24 @@ export default function Market({ user }) {
     fetchData();
   }, [])
 
+  
+  useEffect(() => {
+    if (search.trim() === "") {
+      setFilteredProducts(products);
+    } else {
+      const lowerSearch = search.toLowerCase();
+      const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(lowerSearch) ||
+        (product.description && product.description.toLowerCase().includes(lowerSearch))
+      );
+      setFilteredProducts(filtered);
+    }
+  }, [search, products]);
+
+
   //group producst by brands
   const getProductsByBrand = (brandId) => {
-    return products.filter(product => product.supermarket_id === brandId);
+    return filteredProducts.filter(product => product.supermarket_id === brandId);
   };
 
 
