@@ -1,5 +1,7 @@
 from routers import purchases
 from routers import search
+from routers import products
+from routers import brands
 
 from fastapi import FastAPI, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
@@ -75,85 +77,16 @@ def login(email: str = Form(...), password: str = Form(...)):
     finally:
         db.close()
 
-# --- Product Model ---
-class Product(BaseModel):
-    name: str
-    description: Optional[str] = ""
-    price: float
-    unit: str
-    type: str
-    stock: int
-    img: str
-    supermarket_id: int
-
-# --- Add Products ---
-@router.post("/products")
-def add_product(product: dict):
-    db = get_db()
-    try:
-        with db.cursor() as cursor:
-            cursor.execute("""
-                INSERT INTO products (id, title, price, unit, image, seller)
-                VALUES (%s, %s, %s, %s, %s, %s)
-                ON DUPLICATE KEY UPDATE title=%s, price=%s, unit=%s, image=%s, seller=%s
-            """, (
-                product["id"], product["title"], product["price"], product.get("unit", "unit"),
-                product.get("image", ""), product["seller"],
-                product["title"], product["price"], product.get("unit", "unit"),
-                product.get("image", ""), product["seller"]
-            ))
-            db.commit()
-            return {"message": "Product inserted/updated"}
-    finally:
-        db.close()
-
-
-# --- Get Products ---
-@app.get("/products")
-def get_products():
-    db = get_db()
-    try:
-        with db.cursor() as cursor:
-            cursor.execute("SELECT * FROM products")
-            return cursor.fetchall()
-    finally:
-        db.close()
-
-# --- Brand Model ---
-class Brand(BaseModel):
-    name: str
-    description: Optional[str] = ""
-    img: str
-
-# --- Add Brands ---
-@app.post("/brands")
-def add_brands(brands: List[Brand] = Body(...)):
-    db = get_db()
-    try:
-        with db.cursor() as cursor:
-            for brand in brands:
-                cursor.execute(
-                    "INSERT INTO brands (name, description, img) VALUES (%s, %s, %s)",
-                    (brand.name, brand.description, brand.img),
-                )
-            db.commit()
-        return {"message": "Brands added successfully"}
-    finally:
-        db.close()
-
-# --- Get Brands ---
-@app.get("/brands")
-def get_brands():
-    db = get_db()
-    try:
-        with db.cursor() as cursor:
-            cursor.execute("SELECT * FROM brands")
-            return cursor.fetchall()
-    finally:
-        db.close()
 
 # --- Mount purchases router ---
 app.include_router(purchases.router, prefix="/api")
 
 # --- Mount search router ---
 app.include_router(search.router, prefix="/api")
+
+# --- Mount products router ---
+app.include_router(products.router, prefix="/api")
+
+# --- Mount brands router ---
+app.include_router(brands.router, prefix="/api")
+
