@@ -38,6 +38,7 @@ export default function Winmart({ id = 1 }) {
 
   // State for search input, initially empty
   const [search, setSearch] = useState("");
+  const [products, setProducts] = useState([]);
 
   // Filter products based on selection and search query
   const filteredData = products.filter((item) => {
@@ -51,7 +52,7 @@ export default function Winmart({ id = 1 }) {
   return matchesShop && matchesSelection && (search === "" || matchesSearch);
 });
 
-const [products, setProducts] = useState([]);
+
 
 useEffect(() => {
   axios

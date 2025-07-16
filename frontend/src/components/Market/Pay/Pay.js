@@ -104,7 +104,8 @@ export default function Pay({ ship = 0.5 }) {
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
-const handlePayment = async () => {
+
+  const handlePayment = async () => {
   try {
     if (!window.ethereum) {
       alert("Please install MetaMask!");
@@ -122,19 +123,16 @@ const handlePayment = async () => {
     }
 
     const tradeContract = new ethers.Contract(TRADE_ADDRESS, TRADE_ABI, signer);
-    const doneContract = new ethers.Contract(DONE_ADDRESS, DONE_ABI, signer);
 
     const note = `Product #${item.id} - ${item.title}`;
 
-    const tx = await doneContract.pay(note, {
-      value: ethers.parseEther(totalPrice.toString()),
+    const tx = await tradeContract.buyProduct(item.id, note, {
+      value: ethers.parseEther(totalPrice.toString())
     });
-
 
     await tx.wait();
 
-
-    const payload = {
+const payload = {
   product_id: item.id,
   eth_paid: item.price * quantity,
   tx_hash: tx.hash,
@@ -144,6 +142,17 @@ const handlePayment = async () => {
   from_address: fromAddress,
   to_address: toAddress,
 };
+
+await axios.post("http://localhost:8000/api/purchases", payload);
+
+localStorage.setItem("txData", JSON.stringify({
+  txHash: tx.hash,
+  product: item.title,
+  price: item.price * quantity,
+}));
+
+navigate("/paydone");
+
 
 console.log("Sending purchase payload:", payload);
 await axios.post("http://localhost:8000/api/purchases", payload);

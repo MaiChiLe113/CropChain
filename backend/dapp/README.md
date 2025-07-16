@@ -16,4 +16,5 @@ npx hardhat ignition deploy ./ignition/modules/Lock.js
 npx hardhat compile
 
 npx hardhat ignition deploy ignition/modules/Trade.js --network localhost
+npx hardhat ignition deploy ignition/modules/Done.js --network localhost
  (instead of scripts/deploy.js)

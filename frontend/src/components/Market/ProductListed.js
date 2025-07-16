@@ -16,9 +16,9 @@ useEffect(() => {
         image: "https://via.placeholder.com/300", // default or optional
         seller: seller.toLowerCase(),
       });
-      console.log("✅ Synced new product to DB:", name);
+      console.log(" Synced new product to DB:", name);
     } catch (err) {
-      console.error("❌ Sync failed:", err);
+      console.error(" Sync failed:", err);
     }
   });
 
