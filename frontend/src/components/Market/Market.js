@@ -5,6 +5,8 @@
  * - Description: the market page
  */
 
+//
+import axios from "axios"
 // Import react and MUI
 import { useNavigate } from "react-router-dom";
 import { Button, Box, Typography } from "@mui/material";
@@ -36,14 +38,14 @@ export default function Market({ user }) {
     const fetchData = async () => {
       try{
         const [brandsRes, productsRes] = await Promise.all([
-          fetch("http://localhost:8000/api/brands"),
-          fetch("http://localhost:8000/api/products")
+          axios.get("http://localhost:8000/api/brands"),
+          axios.get("http://localhost:8000/api/products")
         ]);
-        const brandsData = await brandsRes.json()
-        const productsData = await productsRes.json()
+        // const brandsData = await brandsRes.json()
+        // const productsData = await productsRes.json()
 
-        setBrands(brandsData)
-        setProducts(productsData)
+        setBrands(brandsRes.data)
+        setProducts(productsRes.data)
       } catch(error) {
         console.error("Error fetching data: ", error)
       }

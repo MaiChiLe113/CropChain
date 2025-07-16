@@ -21,7 +21,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 // Import components and data
-import ProductsData from "../../../Data/ProductData";
+//import ProductsData from "../../../Data/ProductData";
 import BackButton from "../../Elements/BackButton/BackButton";
 
 // Import icons
@@ -56,15 +56,23 @@ export default function ProductDetail() {
     fetchProduct()
   }, [id])
   
+
+
+  const [quantity, setQuantity] = useState(1);
+  const navigate = useNavigate();
+  
+  if (!item) {
+    return <div>Loading...</div>;
+  }
   
   const handleCopy = () => {
     navigator.clipboard.writeText(item.code);
   };
 
-  const [quantity, setQuantity] = useState(1);
-  const navigate = useNavigate();
 
+  console.log(item)
   return (
+    
     <Box padding={2}>
       {/* Back button */}
       <BackButton />
