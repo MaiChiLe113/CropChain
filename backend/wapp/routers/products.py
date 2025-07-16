@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List
 import pymysql
@@ -58,5 +58,19 @@ def get_products():
         with db.cursor() as cursor:
             cursor.execute("SELECT * FROM products")
             return cursor.fetchall()
+    finally:
+        db.close()
+
+# --- GET /products/{id} ---- => detail of a product
+@router.get("/products/{product_id}")
+def get_product_by_id(product_id: int):
+    db = get_db()
+    try:
+        with db.cursor() as cursor:
+            cursor.execute ("SELECT * FROM products WHERE id =%s", (product_id,))
+            result = cursor.fetchone()
+            if not result:
+                raise HTTPException(status_code=404, detail="product not found :(")
+            return result
     finally:
         db.close()

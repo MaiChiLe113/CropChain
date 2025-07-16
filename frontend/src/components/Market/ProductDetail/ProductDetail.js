@@ -15,7 +15,10 @@ import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import { useParams, Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+//import axios
+import axios from "axios";
 
 // Import components and data
 import ProductsData from "../../../Data/ProductData";
@@ -38,7 +41,18 @@ const Img = styled("img")({
 export default function ProductDetail() {
   // Get the product with its id from ProductsData
   const { id } = useParams();
-  const item = ProductsData.find((product) => product.id === Number(id));
+  const [item, setItem] = useState(null);
+
+  useEffect(()=> {
+    const fetchProduct = async () => {
+      try {
+        const response = await axios.get(`http://localhost:8000/api/products/${id}`);
+
+      }
+    }
+  })
+  
+  
   const handleCopy = () => {
     navigator.clipboard.writeText(item.code);
   };
@@ -64,7 +78,7 @@ export default function ProductDetail() {
             {/* Left column: product image */}
             <Grid item xs={12} md={6}>
               <Box padding={2} borderRadius={5} border="1px solid #89B35C">
-                <Img src={item.image} fit="contain" />
+                <Img src={item.img} fit="contain" />
               </Box>
             </Grid>
 
