@@ -17,6 +17,7 @@ def get_db():
 
 # --- Product Model ---
 class Product(BaseModel):
+    id: int
     name: str
     description: str | None = None
     price: float

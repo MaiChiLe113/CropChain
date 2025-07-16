@@ -47,10 +47,14 @@ export default function ProductDetail() {
     const fetchProduct = async () => {
       try {
         const response = await axios.get(`http://localhost:8000/api/products/${id}`);
+        setItem(response.data);
 
+      } catch(error) {
+        console.error ("error fetching product: ", error)
       }
     }
-  })
+    fetchProduct()
+  }, [id])
   
   
   const handleCopy = () => {
