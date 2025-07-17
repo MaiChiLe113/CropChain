@@ -17,7 +17,7 @@ import axios from "axios";
 // Import product data and components for displaying products
 import Filter from "../Filter/Filter";
 import CardGrid from "../ProductLayout/ProductRow";
-import BrandData from "../../../Data/BrandData";
+
 import BackButton from "../../Elements/BackButton/BackButton";
 
 // Styled image for brand logo, neat and small, height fixed at 80px
@@ -29,12 +29,31 @@ const Img = styled("img")({
   marginRight: 10,
 });
 
-export default function Winmart({ id = 1 }) {
+export default function Shop() {
   const { name } = useParams(); // Get the brand name from URL parameters
+
+  const [brand, setBrand] = useState();
   // Find the brand info by id from BrandData
-  const brand = BrandData.find(
-    (b) => b.name.toLowerCase() === decodeURIComponent(name).toLowerCase()
-  );
+  // const brand = BrandData.find(
+  //   (b) => b.name.toLowerCase() === decodeURIComponent(name).toLowerCase()
+  // );
+  useEffect(() => {
+    const FetchBrand = async () => {
+      try{
+        const res = await axios.get(
+          `http://localhost:8000/api/brands/${name}`
+        );
+        setBrand(res.data)
+      } catch (err) {
+        console.error("error betching brand: ", err)
+      }
+    };
+    FetchBrand()
+  }, [name])
+
+
+
+
 
   // State to hold current product type selection; default to "all"
   const [selection, setSelection] = useState("all");
@@ -45,7 +64,7 @@ export default function Winmart({ id = 1 }) {
 
   // Filter products based on selection and search query
   const filteredData = products.filter((item) => {
-    const matchesShop = item.supermarket_id === id; // only show this brand's products
+    const matchesShop = item.supermarket_id === brand.id; // only show this brand's products
     const matchesSelection =
       selection === "all" ? true : item.type === selection;
     const matchesSearch =
@@ -66,6 +85,10 @@ export default function Winmart({ id = 1 }) {
       });
   }, []);
 
+    if (!brand) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <Box sx={{ padding: 2 }}>
       {/* Back button for user navigation */}
@@ -73,7 +96,7 @@ export default function Winmart({ id = 1 }) {
 
       {/* Brand info section with logo and brand name */}
       <Box sx={{ display: "flex", alignItems: "Center", gap: 2, padding: 2 }}>
-        <Img src={brand.image} />
+        <Img src={brand.img} />
         <Typography variant="h4" fontSize={40}>
           {brand.name}
         </Typography>

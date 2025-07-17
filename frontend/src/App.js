@@ -20,7 +20,7 @@ import Market from "./components/Market/Market";
 import Signup from "./components/Elements/SignUp/Signup";
 import Wallet from "./components/Pages/Wallet/Wallet";
 
-import Winmart from "./components/Market/Winmart/Winmart";
+import Shop from "./components/Market/Shop/Shop";
 
 import SupplyChainFlow from "./components/Pages/Trace/SupplyChainFlow";
 import UpdateStatus from "./components/Pages/Trace/UpdateStatus";
@@ -74,7 +74,7 @@ function App() {
         <Route path="/market" element={<Market />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/buy/:id" element={<ProductDetail />} />
-        <Route path="/winmart/:name" element={<Winmart />} />
+        <Route path="/shop/:name" element={<Shop />} />
 
         {/* Protected Routes */}
         <Route element={<ProtectedRoute user={user} />}>

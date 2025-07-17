@@ -52,7 +52,7 @@ export default function BrandCard({ data, id }) {
           sx={{ width: "auto" }}
           color={"secondary"}
           component={Link}
-          to={`/winmart/${encodeURIComponent(brand.name)}`}
+          to={`/shop/${encodeURIComponent(brand.name)}`}
         >
           Go To Shop &gt;
         </Button>
