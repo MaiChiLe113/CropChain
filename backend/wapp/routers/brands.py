@@ -47,3 +47,18 @@ def get_brands():
             return cursor.fetchall()
     finally:
         db.close()
+
+# --- Get brands/{brand.name)} ---
+@router.get("/brands/{brand_name}")
+def get_brand_by_name(brand_name: str):
+    db = get_db()
+    try:
+        with db.cursor() as cursor:
+            cursor.execute("SELECT * FROM brands WHERE name = %s", (brand_name))
+            result = cursor.fetchone()
+            if result: 
+                return result
+            else:
+                raise HTTPException(status_code=404, detail="brand not found :(")
+    finally:
+        db.close()
