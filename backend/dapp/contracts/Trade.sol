@@ -1,76 +1,52 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
-
-contract PaymentReceiver {
-    event PaymentReceived(
-        address indexed from,
-        address indexed to,
-        uint amount,
-        string note
-    );
-
-    function pay(string calldata note) external payable {
-        require(msg.value > 0, "No ETH sent");
-
-        emit PaymentReceived(msg.sender, address(this), msg.value, note);
-    }
-}
-
+pragma solidity ^0.8.30;
 
 contract Trade {
     struct Product {
         uint id;
-        address payable seller;
         string name;
-        uint price;
+        uint price; // in Wei
+        address payable seller;
         bool isSold;
     }
 
-    uint public productCount;
+    uint public productCount = 0;
     mapping(uint => Product) public products;
 
-    event ProductListed(uint id, string name, uint price, address seller);
-    event ProductPurchased(uint id, address buyer, uint price);
+    event ProductListed(uint id, string name, uint price, address indexed seller);
+    event ProductPurchased(uint id, address indexed buyer, address indexed seller, uint price);
+    event PaymentDone(address indexed buyer, address indexed seller, uint amount, string note);
 
-    function listProduct(string memory name, uint price) public {
-        require(price > 0, "Price must be greater than 0");
+    /// @notice List a new product
+    function listProduct(string memory name, uint priceInWei) public {
+        require(priceInWei > 0, "Price must be greater than 0");
 
         productCount++;
-        products[productCount] = Product(
-            productCount,
-            payable(msg.sender),
-            name,
-            price,
-            false
-        );
+        products[productCount] = Product({
+            id: productCount,
+            name: name,
+            price: priceInWei,
+            seller: payable(msg.sender),
+            isSold: false
+        });
 
-        emit ProductListed(productCount, name, price, msg.sender);
+        emit ProductListed(productCount, name, priceInWei, msg.sender);
     }
+function buyProduct(uint id, string calldata note) public payable {
+    Product storage product = products[id];
 
-    function buyProduct(uint id, string calldata note) public payable {
-        Product storage product = products[id];
+    require(product.id != 0, "Product does not exist");
+    require(!product.isSold, "Product already sold");
+    require(product.seller != address(0), "Product does not exist");
+    require(msg.value >= product.price, "Insufficient payment");
 
-        require(product.seller != address(0), "Product does not exist");
-        require(!product.isSold, "Already sold");
-        require(msg.value >= product.price, "Not enough ETH sent");
+    product.isSold = true;
 
-        product.seller.transfer(product.price);
-        product.isSold = true;
+    (bool success, ) = product.seller.call{value: product.price}("");
+    require(success, "Transfer failed");
 
-        emit ProductPurchased(id, msg.sender, product.price);
-        emit Done(msg.sender, address(this), msg.value, note); // ✅ Ghi lại lịch sử tại đây
-    }
-
-
-    function getProduct(uint id) public view returns (
-        string memory name,
-        uint price,
-        address seller,
-        bool isSold
-    ) {
-        Product memory p = products[id];
-        return (p.name, p.price, p.seller, p.isSold);
-    }
-    event Done(address indexed from, address indexed to, uint amount, string note);
+    emit ProductPurchased(id, msg.sender, product.seller, product.price);
+    emit PaymentDone(msg.sender, product.seller, msg.value, note);
 }
 
+}
