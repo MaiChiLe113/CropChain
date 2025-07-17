@@ -63,16 +63,18 @@ export default function Shop() {
   const [products, setProducts] = useState([]);
 
   // Filter products based on selection and search query
-  const filteredData = products.filter((item) => {
-    const matchesShop = item.supermarket_id === brand.id; // only show this brand's products
-    const matchesSelection =
-      selection === "all" ? true : item.type === selection;
-    const matchesSearch =
-      (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
-      (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
+  const filteredData = brand? 
+    products.filter((item) => {
+      const matchesShop = item.supermarket_id === brand.id; // only show this brand's products
+      const matchesSelection =
+        selection === "all" ? true : item.type === selection;
+      const matchesSearch =
+        (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
+        (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
 
     return matchesShop && matchesSelection && (search === "" || matchesSearch);
-  });
+    })
+  : [];
 
   useEffect(() => {
     axios
