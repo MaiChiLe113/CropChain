@@ -6,7 +6,7 @@
  */
 
 //
-import axios from "axios"
+import axios from "axios";
 // Import react and MUI
 import { useNavigate } from "react-router-dom";
 import { Button, Box, Typography } from "@mui/material";
@@ -36,45 +36,44 @@ export default function Market({ user }) {
   //Fetch data from backend
   useEffect(() => {
     const fetchData = async () => {
-      try{
+      try {
         const [brandsRes, productsRes] = await Promise.all([
           axios.get("http://localhost:8000/api/brands"),
-          axios.get("http://localhost:8000/api/products")
+          axios.get("http://localhost:8000/api/products"),
         ]);
         // const brandsData = await brandsRes.json()
         // const productsData = await productsRes.json()
 
-        setBrands(brandsRes.data)
-        setProducts(productsRes.data)
-      } catch(error) {
-        console.error("Error fetching data: ", error)
+        setBrands(brandsRes.data);
+        setProducts(productsRes.data);
+      } catch (error) {
+        console.error("Error fetching data: ", error);
       }
     };
     fetchData();
-  }, [])
+  }, []);
 
-  
   useEffect(() => {
     if (search.trim() === "") {
       setFilteredProducts(products);
     } else {
       const lowerSearch = search.toLowerCase();
-      const filtered = products.filter(product =>
-        product.name.toLowerCase().includes(lowerSearch) ||
-        (product.description && product.description.toLowerCase().includes(lowerSearch))
+      const filtered = products.filter(
+        (product) =>
+          product.name.toLowerCase().includes(lowerSearch) ||
+          (product.description &&
+            product.description.toLowerCase().includes(lowerSearch))
       );
       setFilteredProducts(filtered);
     }
   }, [search, products]);
 
-
   //group producst by brands
   const getProductsByBrand = (brandId) => {
-    return filteredProducts.filter(product => product.supermarket_id === brandId);
+    return filteredProducts
+      .filter((product) => product.supermarket_id === brandId)
+      .slice(0, 6);
   };
-
-
-
 
   return (
     <Box sx={{ padding: 2 }}>
@@ -131,8 +130,8 @@ export default function Market({ user }) {
 
       {brands.map((brand) => (
         <Box key={brand.id}>
-          <BrandCard data={brand}/>
-          <CardGrid data={getProductsByBrand(brand.id)}/>
+          <BrandCard data={brand} />
+          <CardGrid data={getProductsByBrand(brand.id)} />
         </Box>
       ))}
     </Box>

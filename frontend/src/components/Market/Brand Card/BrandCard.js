@@ -23,7 +23,7 @@ const Img = styled("img")({
 // BrandCard component displays brand details and a navigation button
 export default function BrandCard({ data, id }) {
   // Finds the matching brand object based on the provided ID
-  const brand = data
+  const brand = data;
 
   return (
     <>
@@ -52,7 +52,7 @@ export default function BrandCard({ data, id }) {
           sx={{ width: "auto" }}
           color={"secondary"}
           component={Link}
-          to={`/winmart/${brand.id}`}
+          to={`/winmart/${encodeURIComponent(brand.name)}`}
         >
           Go To Shop &gt;
         </Button>

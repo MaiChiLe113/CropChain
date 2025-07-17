@@ -43,36 +43,33 @@ export default function ProductDetail() {
   const { id } = useParams();
   const [item, setItem] = useState(null);
 
-  useEffect(()=> {
+  useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await axios.get(`http://localhost:8000/api/products/${id}`);
+        const response = await axios.get(
+          `http://localhost:8000/api/products/${id}`
+        );
         setItem(response.data);
-
-      } catch(error) {
-        console.error ("error fetching product: ", error)
+      } catch (error) {
+        console.error("error fetching product: ", error);
       }
-    }
-    fetchProduct()
-  }, [id])
-  
-
+    };
+    fetchProduct();
+  }, [id]);
 
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
-  
+
   if (!item) {
     return <div>Loading...</div>;
   }
-  
+
   const handleCopy = () => {
     navigator.clipboard.writeText(item.code);
   };
 
-
-  console.log(item)
+  console.log(item);
   return (
-    
     <Box padding={2}>
       {/* Back button */}
       <BackButton />
@@ -169,9 +166,8 @@ export default function ProductDetail() {
                   label={"Quantity"}
                   type="number"
                   value={quantity}
-                  onChange={(e) =>
-                    setQuantity(Math.max(1, parseInt(e.target.value) || 1))
-                  }
+                  onChange={(e) => setQuantity(e.target.value)}
+                  slotProps={{ input: { min: 1 } }}
                   sx={{ marginTop: 2 }}
                 ></TextField>
 
@@ -188,7 +184,9 @@ export default function ProductDetail() {
                   <Button
                     fullWidth
                     sx={{ fontSize: 20, height: 60 }}
-                    onClick={() => navigate("/pay", { state: { item, quantity } })}
+                    onClick={() =>
+                      navigate("/pay", { state: { item, quantity } })
+                    }
                   >
                     Buy Now
                   </Button>

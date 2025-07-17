@@ -106,85 +106,89 @@ export default function Pay({ ship = 0.5 }) {
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const handlePayment = async () => {
-  try {
-    if (!window.ethereum) {
-      alert("Please install MetaMask!");
-      return;
+    try {
+      if (!window.ethereum) {
+        alert("Please install MetaMask!");
+        return;
+      }
+
+      const provider = new ethers.BrowserProvider(window.ethereum);
+      const signer = await provider.getSigner();
+      const fromAddress = await signer.getAddress();
+
+      const toAddress = "0x1111111111111111111111111111111111111111"; // WinEco
+      if (fromAddress === toAddress) {
+        alert("You cannot buy your own products!");
+        return;
+      }
+
+      const tradeContract = new ethers.Contract(
+        TRADE_ADDRESS,
+        TRADE_ABI,
+        signer
+      );
+
+      const note = `Product #${item.id} - ${item.title}`;
+
+      const tx = await tradeContract.buyProduct(item.id, note, {
+        value: ethers.parseEther(totalPrice.toString()),
+      });
+
+      await tx.wait();
+
+      const payload = {
+        product_id: item.id,
+        eth_paid: item.price * quantity,
+        tx_hash: tx.hash,
+        full_name: `${form.firstName} ${form.lastName}`,
+        phone: form.phone,
+        address: `${form.address1}, ${form.city}, ${form.state}, ${form.country}`,
+        from_address: fromAddress,
+        to_address: toAddress,
+      };
+
+      await axios.post("http://localhost:8000/api/purchases", payload);
+
+      localStorage.setItem(
+        "txData",
+        JSON.stringify({
+          txHash: tx.hash,
+          product: item.title,
+          price: item.price * quantity,
+        })
+      );
+
+      navigate("/paydone");
+
+      console.log("Sending purchase payload:", payload);
+      await axios.post("http://localhost:8000/api/purchases", payload);
+
+      await axios.post("http://localhost:8000/api/purchases", {
+        product_id: item.id,
+        eth_paid: item.price * quantity,
+        tx_hash: tx.hash,
+        full_name: `${form.firstName} ${form.lastName}`,
+        phone: form.phone,
+        address: `${form.address1}, ${form.city}, ${form.state}, ${form.country}`,
+        from_address: fromAddress,
+        to_address: toAddress,
+      });
+
+      localStorage.setItem(
+        "txData",
+        JSON.stringify({
+          txHash: tx.hash,
+          product: item.title,
+          price: item.price * quantity,
+        })
+      );
+
+      navigate("/paydone");
+    } catch (error) {
+      console.error("Payment failed:", error);
+      alert("Payment failed: " + (error?.message || "Unknown error"));
     }
-
-    const provider = new ethers.BrowserProvider(window.ethereum);
-    const signer = await provider.getSigner();
-    const fromAddress = await signer.getAddress(); 
-
-    const toAddress = "0x1111111111111111111111111111111111111111"; // WinEco
-    if (fromAddress === toAddress) {
-      alert("You cannot buy your own products!");
-      return;
-    }
-
-    const tradeContract = new ethers.Contract(TRADE_ADDRESS, TRADE_ABI, signer);
-
-    const note = `Product #${item.id} - ${item.title}`;
-
-    const tx = await tradeContract.buyProduct(item.id, note, {
-      value: ethers.parseEther(totalPrice.toString())
-    });
-
-    await tx.wait();
-
-const payload = {
-  product_id: item.id,
-  eth_paid: item.price * quantity,
-  tx_hash: tx.hash,
-  full_name: `${form.firstName} ${form.lastName}`,
-  phone: form.phone,
-  address: `${form.address1}, ${form.city}, ${form.state}, ${form.country}`,
-  from_address: fromAddress,
-  to_address: toAddress,
-};
-
-await axios.post("http://localhost:8000/api/purchases", payload);
-
-localStorage.setItem("txData", JSON.stringify({
-  txHash: tx.hash,
-  product: item.title,
-  price: item.price * quantity,
-}));
-
-navigate("/paydone");
-
-
-console.log("Sending purchase payload:", payload);
-await axios.post("http://localhost:8000/api/purchases", payload);
-
-
-    await axios.post("http://localhost:8000/api/purchases", {
-      product_id: item.id,
-      eth_paid: item.price * quantity, 
-      tx_hash: tx.hash,
-      full_name: `${form.firstName} ${form.lastName}`,
-      phone: form.phone,
-      address: `${form.address1}, ${form.city}, ${form.state}, ${form.country}`,
-      from_address: fromAddress,
-      to_address: toAddress
-    });
-
-    localStorage.setItem(
-      "txData",
-      JSON.stringify({
-        txHash: tx.hash,
-        product: item.title,
-        price: item.price * quantity,
-      })
-    );
-
-    navigate("/paydone");
-  } catch (error) {
-    console.error("Payment failed:", error);
-    alert("Payment failed: " + (error?.message || "Unknown error"));
-  }
-};
-
+  };
 
   return (
     <Box padding={2} maxWidth={600} mx="auto">
@@ -209,7 +213,7 @@ await axios.post("http://localhost:8000/api/purchases", payload);
             borderRadius={5}
             border="1px solid #89B35C"
           >
-            <Img src={item.image} fit="contain" />
+            <Img src={item.img} fit="contain" />
           </Box>
           <Box width={300}>
             <TextColumn label="Product" value={item.title} />

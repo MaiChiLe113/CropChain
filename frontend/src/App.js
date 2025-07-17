@@ -2,7 +2,7 @@
  * - Author: Nguyen Thanh Tai, Le Mai Chi
  * - Student ID: 104808635
  * - File: App.js
- * - Description: Global routing 
+ * - Description: Global routing
  */
 
 import "./App.css";
@@ -45,11 +45,9 @@ function App() {
   };
 
   // Hide navbar/footer on these pages
-  const hideNavAndFooter = [
-    "/login",
-    "/signup",
-    "/paydone"
-  ].includes(location.pathname);
+  const hideNavAndFooter = ["/login", "/signup", "/paydone"].includes(
+    location.pathname
+  );
 
   return (
     <>
@@ -65,11 +63,18 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/trace" element={<Trace />} />
         <Route path="/supply" element={<SupplyChainFlow />} />
-        <Route path="/update" element={<UpdateStatus onUpdate={(stepIndex, data) => console.log(stepIndex, data)} />} />
+        <Route
+          path="/update"
+          element={
+            <UpdateStatus
+              onUpdate={(stepIndex, data) => console.log(stepIndex, data)}
+            />
+          }
+        />
         <Route path="/market" element={<Market />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/buy/:id" element={<ProductDetail />} />
-        <Route path="/winmart/:id" element={<Winmart />} />
+        <Route path="/winmart/:name" element={<Winmart />} />
 
         {/* Protected Routes */}
         <Route element={<ProtectedRoute user={user} />}>
@@ -82,11 +87,11 @@ function App() {
             path="/paydone"
             element={
               <PayDone
-              // not real, example data
+                // not real, example data
                 state={{
                   txHash: "0x123456abcdef",
                   product: "Test Beetroot Juice",
-                  price: 1.25
+                  price: 1.25,
                 }}
               />
             }
@@ -94,11 +99,9 @@ function App() {
         </Route>
       </Routes>
 
-
       {/* Footer */}
       {!hideNavAndFooter && <Footer />}
     </>
-
   );
 }
 
