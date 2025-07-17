@@ -64,6 +64,6 @@ def search_products(query: str = Query(..., min_length=1)):
                   "img": row["brand_img"],
                }
             })
-            return formatted
+         return formatted
    finally:
       db.close()

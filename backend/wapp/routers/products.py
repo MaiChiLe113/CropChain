@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from Models import Product
 from typing import List
 import pymysql
 
@@ -15,17 +15,7 @@ def get_db():
         cursorclass=pymysql.cursors.DictCursor,
     )
 
-# --- Product Model ---
-class Product(BaseModel):
-    id: int
-    name: str
-    description: str | None = None
-    price: float
-    unit: str
-    type: str
-    stock: int
-    img: str
-    supermarket_id: int
+
 
 # --- POST /products ---
 @router.post("/products")
@@ -63,7 +53,7 @@ def get_products():
         db.close()
 
 # --- GET /products/{id} ---- => detail of a product
-@router.get("/products/{product_id}")
+@router.get("/products/{product_id}", response_model=Product)
 def get_product_by_id(product_id: int):
     db = get_db()
     try:

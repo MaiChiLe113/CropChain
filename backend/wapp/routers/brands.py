@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from Models import Brand
 from fastapi import APIRouter, Form, HTTPException, Body
 from typing import List
 import pymysql
@@ -15,11 +15,6 @@ def get_db():
         cursorclass=pymysql.cursors.DictCursor,
     )
 
-# --- Brand Model ---
-class Brand(BaseModel):
-    name: str
-    description: str | None = None
-    img: str
 
     # --- Add Brands ---
 @router.post("/brands")
@@ -38,7 +33,7 @@ def add_brands(brands: List[Brand] = Body(...)):
         db.close()
 
 # --- Get Brands ---
-@router.get("/brands")
+@router.get("/brands", response_model=list[Brand])
 def get_brands():
     db = get_db()
     try:
@@ -49,7 +44,7 @@ def get_brands():
         db.close()
 
 # --- Get brands/{brand.name)} ---
-@router.get("/brands/{brand_name}")
+@router.get("/brands/{brand_name}", response_model=Brand)
 def get_brand_by_name(brand_name: str):
     db = get_db()
     try:
