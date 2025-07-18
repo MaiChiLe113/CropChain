@@ -51,7 +51,10 @@ async function main() {
   await tx2.wait();
   console.log(" Buyer purchased product");
 
-  console.log("🔎 Balances after purchase:");
+  const updatedProduct = await buyerContract.getProduct(productId);
+  console.log("🛒 Product details:", updatedProduct);
+
+  console.log(" Balances after purchase:");
   await printBalances();
 
   console.log("\n Purchase history from blockchain:");
@@ -60,6 +63,11 @@ const events = await buyerContract.queryFilter("ProductPurchased");
     const { id, buyer, seller, price } = e.args;
     console.log(` Product #${id} bought by ${buyer} from ${seller} for ${ethers.formatEther(price)} ETH`);
 }
+  // const receipt = await tx2.wait();
+
+  // console.log("Tx confirmed in block:", receipt.blockNumber);
+  // console.log("Logs:", receipt.logs);
+
 }
 
 main().catch(console.error);
