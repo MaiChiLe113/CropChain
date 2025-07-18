@@ -1,52 +1,57 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.30;
+pragma solidity ^0.8.0;
 
 contract Trade {
     struct Product {
-        uint id;
+        uint256 id;
         string name;
-        uint price; // in Wei
+        uint256 price;
         address payable seller;
+        address buyer;
         bool isSold;
     }
 
-    uint public productCount = 0;
-    mapping(uint => Product) public products;
+    uint256 public productCount;
+    mapping(uint256 => Product) public products;
 
-    event ProductListed(uint id, string name, uint price, address indexed seller);
-    event ProductPurchased(uint id, address indexed buyer, address indexed seller, uint price);
-    event PaymentDone(address indexed buyer, address indexed seller, uint amount, string note);
+    event ProductListed(uint256 id, string name, uint256 price, address indexed seller);
+    event ProductPurchased(uint256 id, address indexed buyer, address indexed seller, uint256 price);
 
-    /// @notice List a new product
-    function listProduct(string memory name, uint priceInWei) public {
-        require(priceInWei > 0, "Price must be greater than 0");
+    function listProduct(string memory name, uint256 priceInWei) public {
+        require(priceInWei > 0, "Price must be > 0");
 
-        productCount++;
         products[productCount] = Product({
             id: productCount,
             name: name,
             price: priceInWei,
             seller: payable(msg.sender),
+            buyer: address(0),
             isSold: false
         });
 
         emit ProductListed(productCount, name, priceInWei, msg.sender);
+        productCount++;
     }
-function buyProduct(uint id, string calldata note) public payable {
-    Product storage product = products[id];
 
-    require(product.id != 0, "Product does not exist");
-    require(!product.isSold, "Product already sold");
-    require(product.seller != address(0), "Product does not exist");
-    require(msg.value >= product.price, "Insufficient payment");
+    function getProduct(uint256 id) public view returns (
+        uint256, string memory, uint256, address, address, bool
+    ) {
+        Product memory p = products[id];
+        return (p.id, p.name, p.price, p.seller, p.buyer, p.isSold);
+    }
 
-    product.isSold = true;
+    function buyProduct(uint256 id, string memory note) public payable {
+        Product storage p = products[id];
 
-    (bool success, ) = product.seller.call{value: product.price}("");
-    require(success, "Transfer failed");
+        require(p.id == id, "Product does not exist");
+        require(!p.isSold, "Product already sold");
+        require(msg.sender != p.seller, "Seller cannot buy their own product");
+        require(msg.value >= p.price, "Insufficient payment");
 
-    emit ProductPurchased(id, msg.sender, product.seller, product.price);
-    emit PaymentDone(msg.sender, product.seller, msg.value, note);
-}
+        p.buyer = msg.sender;
+        p.isSold = true;
+        p.seller.transfer(msg.value);
 
+        emit ProductPurchased(id, msg.sender, p.seller, p.price);
+    }
 }

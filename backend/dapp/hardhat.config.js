@@ -1,22 +1,27 @@
+// module.exports = {
+//   solidity: "0.8.30",
+//   networks: {
+    // localhost: {
+    //   url: "http://127.0.0.1:7545",
+//     // },
+//     }
+//   },
+// };
+require("dotenv").config();
 require("@nomicfoundation/hardhat-toolbox");
 
-// module.exports = {
-//   solidity: "0.8.20",
-//   networks: {
-//     ganache: {
-//       url: "http://127.0.0.1:7545",
-//       accounts: [
-//         "0xa434f1c78a4dc320fc0a573e1b38b7d116a294f9fbd17a216f618a83fe561cd0"
-//       ]
-//     }
-//   }
-// };
-
 module.exports = {
-  solidity: "0.8.30",
   networks: {
-    localhost: {
-      url: "http://127.0.0.1:7545",
+    hardhat: {
     },
+    localhost: {
+      url: "http://127.0.0.1:8545"
+    },
+    // sepolia: {
+    //   url: "https://sepolia.infura.io/v3/YOUR_PROJECT_ID",
+    //   accounts: [process.env.MERCHANT_KEY]
+    // }
   },
+  solidity: "0.8.20"
 };
+

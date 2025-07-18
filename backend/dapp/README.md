@@ -17,3 +17,14 @@ npx hardhat compile
 
 npx hardhat ignition deploy ignition/modules/Trade.js --network localhost
  (instead of scripts/deploy.js)
+
+# local env
+npx hardhat node
+# deploy
+npx hardhat ignition deploy ignition/modules/Trade.js --network localhost
+# invoke
+npx hardhat run .\scripts\invokeTrade.js
+
+
+# if change contract
+rm -rf ./ignition/deployments/chain-1337
