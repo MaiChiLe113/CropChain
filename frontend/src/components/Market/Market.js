@@ -23,10 +23,17 @@ export default function Market({ user }) {
   const [search, setSearch] = useState(""); // State to track search input
   const navigate = useNavigate(); // Hook for navigating between pages
 
+  
   const [brands, setBrands] = useState([]);
   const [products, setProducts] = useState([]);
 
   const [filteredProducts, setFilteredProducts] = useState([]);
+
+  //const [noResults, setNoResults] = useState(false);
+
+  const [resultCount, setResultCount] = useState(null);
+
+  const [searchPerformed, setSearchPerformed] = useState(false);
 
 
   //Fetch data from backend
@@ -37,12 +44,11 @@ export default function Market({ user }) {
           axios.get("http://localhost:8000/api/brands"),
           axios.get("http://localhost:8000/api/products"),
         ]);
-        // const brandsData = await brandsRes.json()
-        // const productsData = await productsRes.json()
 
         setBrands(brandsRes.data);
         setProducts(productsRes.data);
         setFilteredProducts(productsRes.data)
+
       } catch (error) {
         console.error("Error fetching data: ", error);
       }
@@ -62,12 +68,25 @@ export default function Market({ user }) {
       });
 
       const result = response.data;
+      const totalCount = result.products.length + result.brands.length
 
       setBrands(result.brands)
       setFilteredProducts(result.products)
+      setResultCount(totalCount)
+      //setNoResults(totalCount === 0)
+      setSearchPerformed(true)
 
     } catch (err){
-      console.error("Search failed: ", err)
+      if (err.response && err.response.status === 404){
+        setBrands([]);
+        setFilteredProducts([]);
+        setResultCount(0)
+        //setNoResults(true);
+        setSearchPerformed(true)
+      } 
+      else{
+        console.error("Search failed: ", err)
+      }
     }
   }
 
@@ -132,12 +151,33 @@ export default function Market({ user }) {
         Let's go shopping
       </Typography>
 
-      {brands.map((brand) => (
-        <Box key={brand.id}>
-          <BrandCard data={brand} />
-          <CardGrid data={getProductsByBrand(brand.id)} />
+      {searchPerformed && resultCount ==0 ? (
+        <Box sx={{ display: "flex", justifyContent: "center", m: 2 }}>
+          <Typography variant="h4">No results found. Please try another keyword!</Typography>
         </Box>
-      ))}
+        
+      ) : (
+        <>
+          {searchPerformed && resultCount !== null && (
+            <Box sx={{ display: "flex", justifyContent: "center", m: 2 }}>
+              <Typography variant="h4">
+                {resultCount} result{resultCount !== 1 && 's'} found!
+              </Typography>
+            </Box>
+          )}
+          {
+            brands.map((brand) => (
+            <Box>
+                <Box key={brand.id}>
+                  <BrandCard data={brand} />
+                  <CardGrid data={getProductsByBrand(brand.id)} />
+                </Box>
+            </Box>
+            ))
+          }
+        </>
+  
+      )}
     </Box>
   );
 }
