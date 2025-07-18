@@ -39,7 +39,12 @@ def get_brands():
     try:
         with db.cursor() as cursor:
             cursor.execute("SELECT * FROM brands")
-            return cursor.fetchall()
+            res = cursor.fetchall()
+            if res:
+                return res
+            else:
+                raise HTTPException(status_code=404, detail="Can not get brands")
+                
     finally:
         db.close()
 

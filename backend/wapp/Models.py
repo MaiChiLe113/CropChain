@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import List
 
 # --- Product Model ---
 class Product(BaseModel):
@@ -18,3 +19,9 @@ class Brand(BaseModel):
     name: str
     description: str | None = None
     img: str
+
+# --- Seach result model ---
+class SearchResults(BaseModel):
+    brands: List[Brand]
+    products: List[Product]
+

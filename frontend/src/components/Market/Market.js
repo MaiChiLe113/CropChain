@@ -9,7 +9,7 @@
 import axios from "axios";
 // Import react and MUI
 import { useNavigate } from "react-router-dom";
-import { Button, Box, Typography } from "@mui/material";
+import { Button, Box, Typography, FormControl } from "@mui/material";
 import { useEffect, useState } from "react";
 import TextField from "@mui/material/TextField";
 
@@ -28,10 +28,6 @@ export default function Market({ user }) {
 
   const [filteredProducts, setFilteredProducts] = useState([]);
 
-  // Filters product list based on search input
-  // const filteredProducts = ProductsData.filter((item) =>
-  //   (item.title?.toLowerCase() || "").includes(search.toLowerCase())
-  // );
 
   //Fetch data from backend
   useEffect(() => {
@@ -46,6 +42,7 @@ export default function Market({ user }) {
 
         setBrands(brandsRes.data);
         setProducts(productsRes.data);
+        setFilteredProducts(productsRes.data)
       } catch (error) {
         console.error("Error fetching data: ", error);
       }
@@ -53,27 +50,34 @@ export default function Market({ user }) {
     fetchData();
   }, []);
 
-  useEffect(() => {
-    if (search.trim() === "") {
+  const handleSearch = async() => {
+    if (search.trim()=== "") {
       setFilteredProducts(products);
-    } else {
-      const lowerSearch = search.toLowerCase();
-      const filtered = products.filter(
-        (product) =>
-          product.name.toLowerCase().includes(lowerSearch) ||
-          (product.description &&
-            product.description.toLowerCase().includes(lowerSearch))
-      );
-      setFilteredProducts(filtered);
+      return;
     }
-  }, [search, products]);
+
+    try {
+      const response = await axios.get("http://localhost:8000/api/search", {
+        params:{query: search},
+      });
+
+      const result = response.data;
+
+      setBrands(result.brands)
+      setFilteredProducts(result.products)
+
+    } catch (err){
+      console.error("Search failed: ", err)
+    }
+  }
+
 
   //group producst by brands
-  const getProductsByBrand = (brandId) => {
-    return filteredProducts
-      .filter((product) => product.supermarket_id === brandId)
+  const getProductsByBrand = (brandId) => 
+    filteredProducts
+      .filter(p => p.supermarket_id === brandId)
       .slice(0, 6);
-  };
+  
 
   return (
     <Box sx={{ padding: 2 }}>
@@ -90,11 +94,21 @@ export default function Market({ user }) {
       >
         {/* Search input */}
         <Box sx={{ flexGrow: 1 }}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSearch();
+            console.log("ok")
+          }}
+        >
           <TextField
+            fullWidth
             placeholder="Search for products, shops"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
+
+        </form>
         </Box>
         {/* Connect Wallet button */}
         <Button
@@ -117,16 +131,6 @@ export default function Market({ user }) {
       <Typography variant="h6" fontSize={25} marginLeft={2}>
         Let's go shopping
       </Typography>
-
-      {/* Display brand sections with product grids */}
-      {/* <BrandCard data={BrandData} id={1} />
-      <CardGrid data={filteredProducts} start={0} end={6} />
-      <BrandCard data={BrandData} id={2} />
-      <CardGrid data={filteredProducts} start={10} end={16} />
-      <BrandCard data={BrandData} id={3} />
-      <CardGrid data={filteredProducts} start={20} end={26} />
-      <BrandCard data={BrandData} id={4} />
-      <CardGrid data={filteredProducts} start={30} end={36} /> */}
 
       {brands.map((brand) => (
         <Box key={brand.id}>
