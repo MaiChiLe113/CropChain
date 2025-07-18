@@ -5,6 +5,7 @@
     "hardhat": "^2.25.0"
   },
   "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
     "axios": "^1.10.0"
   }
 }

@@ -27,4 +27,7 @@ npx hardhat run .\scripts\invokeTrade.js
 
 
 # if change contract
-rm -rf ./ignition/deployments/chain-1337
+rmdir /s /q artifacts
+rmdir /s /q cache
+
+
