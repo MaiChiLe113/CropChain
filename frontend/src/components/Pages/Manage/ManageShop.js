@@ -18,8 +18,6 @@ import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
-import Paper from "@mui/material/Paper";
-import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
@@ -30,6 +28,12 @@ import BrandData from "../../../Data/BrandData";
 import Filter from "../../Market/Filter/Filter";
 import CardGrid from "../../Market/ProductLayout/ProductRow";
 import { data1, data2, data3 } from "../../../Data/ManageData";
+import FinanceSummary from "../../Elements/BalanceCard/BalanceCard";
+
+import { SELLER_KEY } from "../../../constants/constants";
+import { ethers } from "ethers";
+
+
 
 ChartJS.register(
   LineElement,
@@ -49,36 +53,6 @@ const Img = styled("img")({
   marginRight: 10,
 });
 
-const StatCard = ({ title, amount, change, isPositive }) => (
-  <Paper elevation={3} sx={{ borderRadius: 3, p: 2, height: "100%" }}>
-    <Grid container spacing={2} alignItems="center">
-      <Grid item xs={8}>
-        <Typography variant="body2" sx={{ mb: 2, color: "#295331", fontWeight: "bold", fontFamily: "Gabarito" }}>{title}</Typography>
-        <Typography variant="h3" fontWeight="bold" color="primary" sx={{ mb: 2, fontFamily: "Gabarito" }}>{amount}</Typography>
-      </Grid>
-      <Grid item xs={4} textAlign="right">
-        <Chip
-          label={`${isPositive ? "↑" : "↓"} ${change}%`}
-          sx={{
-            backgroundColor: isPositive ? "#E6F4EA" : "#FDECEA",
-            color: isPositive ? "#1A7F37" : "#D32F2F",
-            fontWeight: 500,
-            fontSize: "0.85rem",
-          }}
-        />
-      </Grid>
-    </Grid>
-  </Paper>
-);
-
-const FinanceSummary = () => (
-  <Grid container spacing={2}>
-    <Grid item xs={12} sm={6}><StatCard title="Balance" amount="ETH 915" change="12.5" isPositive /></Grid>
-    <Grid item xs={12} sm={6}><StatCard title="Incomes" amount="ETH 1200" change="27" isPositive /></Grid>
-    <Grid item xs={12} sm={6}><StatCard title="Expenses" amount="ETH 285" change="23.75" isPositive={false} /></Grid>
-  </Grid>
-);
-
 export default function ManageShop({ id = 1 }) {
   const Navigate = useNavigate();
   const brand = useMemo(() => BrandData.find((b) => b.id === id), [id]);
@@ -86,6 +60,9 @@ export default function ManageShop({ id = 1 }) {
   const [selection, setSelection] = useState("all");
   const [search, setSearch] = useState("");
   const [currentData, setCurrentData] = useState(data1);
+
+  const seller = new ethers.Wallet(SELLER_KEY);
+
 
   const filteredData = useMemo(() => ProductsData.filter((item) => {
     const matchesSelection = selection === "all"
@@ -140,12 +117,7 @@ export default function ManageShop({ id = 1 }) {
         </Box>
       </Box>
 
-      <Box p={2}>
-        <Typography variant="h3" sx={{ mb: 2, color: "#295331", fontWeight: "bold", fontFamily: "Gabarito" }}>
-          Your Financial Overview
-        </Typography>
-        <FinanceSummary />
-      </Box>
+      <FinanceSummary walletAddress={seller.address} />
 
       <Divider />
 

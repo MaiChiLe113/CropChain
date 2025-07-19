@@ -7,7 +7,7 @@ const {
   SELLER_KEY,
   BUYER_KEY,
   BACKEND_API
-} = require("./constants");
+} = require("../../../frontend/src/constants/constants");
 
 const provider = new ethers.JsonRpcProvider(RPC_URL);
 const seller = new ethers.Wallet(SELLER_KEY, provider);

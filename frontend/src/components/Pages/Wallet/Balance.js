@@ -9,8 +9,6 @@
 import {
   Box,
   Typography,
-  Paper,
-  Grid,
   Chip,
   useTheme,
   Stack,
@@ -18,72 +16,19 @@ import {
   CardContent,
 } from "@mui/material";
 import { BarChart } from "@mui/x-charts";
+import FinanceSummary from "../../Elements/BalanceCard/BalanceCard";
 
-// Stat card for summary
-const StatCard = ({ title, amount, change, isPositive }) => (
-  <Paper elevation={3} sx={{ borderRadius: 3, p: 2, height: "100%" }}>
-    <Grid container spacing={2} alignItems="center">
-      <Grid item xs={8}>
-        <Typography
-          variant="body2"
-          sx={{
-            mb: 2,
-            color: "#295331",
-            fontWeight: "bold",
-            fontFamily: "Gabarito",
-          }}
-        >
-          {title}
-        </Typography>
-        <Typography
-          variant="h3"
-          fontWeight="bold"
-          color="primary"
-          sx={{ mb: 2, fontFamily: "Gabarito" }}
-        >
-          {amount}
-        </Typography>
-      </Grid>
-      <Grid item xs={4} textAlign="right">
-        <Chip
-          label={`${isPositive ? "↑" : "↓"} ${change}%`}
-          sx={{
-            backgroundColor: isPositive ? "#E6F4EA" : "#FDECEA",
-            color: isPositive ? "#1A7F37" : "#D32F2F",
-            fontWeight: 500,
-            fontSize: "0.85rem",
-          }}
-        />
-      </Grid>
-    </Grid>
-  </Paper>
-);
+import { BUYER_KEY } from "../../../constants/constants";
+import { ethers } from "ethers";
 
-// Financial Summary section
-const FinanceSummary = () => (
-  <Box sx={{ flexGrow: 1 }}>
-    <Grid container spacing={2}>
-      <Grid item xs={12} sm={12} md={6}>
-        <StatCard title="Balance" amount="ETH 915" change="12.5" isPositive />
-      </Grid>
-      <Grid item xs={12} sm={12} md={6}>
-        <StatCard title="Incomes" amount="ETH 1200" change="27" isPositive />
-      </Grid>
-      <Grid item xs={12} sm={12} md={6}>
-        <StatCard
-          title="Expenses"
-          amount="ETH 285"
-          change="23.75"
-          isPositive={false}
-        />
-      </Grid>
-    </Grid>
-  </Box>
-);
+
+
 
 // Main Balance Component
 export default function Balance() {
   const theme = useTheme();
+  const buyer = new ethers.Wallet(BUYER_KEY);
+
   const colorPalette = [
     (theme.vars || theme).palette.primary.dark,
     (theme.vars || theme).palette.primary.main,
@@ -93,20 +38,7 @@ export default function Balance() {
   return (
     <>
       {/* Summary Section */}
-      <Box sx={{ p: 2 }}>
-        <Typography
-          variant="h3"
-          sx={{
-            mb: 2,
-            color: "#295331",
-            fontWeight: "bold",
-            fontFamily: "Gabarito",
-          }}
-        >
-          Your Financial Overview
-        </Typography>
-        <FinanceSummary />
-      </Box>
+        <FinanceSummary walletAddress={buyer.address} />
 
       {/* Bar Chart Section */}
       <Box sx={{ p: 2 }}>
