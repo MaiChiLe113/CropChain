@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, Query
-from Models import Product
+from wapp.Models import Product
 from typing import List, Optional
 import pymysql
 

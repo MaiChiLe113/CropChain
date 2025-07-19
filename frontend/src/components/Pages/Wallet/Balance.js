@@ -18,16 +18,13 @@ import {
 import { BarChart } from "@mui/x-charts";
 import FinanceSummary from "../../Elements/BalanceCard/BalanceCard";
 
-import { BUYER_KEY } from "../../../constants/constants";
+import { BUYER_PRIVATE_KEY } from "../../../constants/constants";
 import { ethers } from "ethers";
-
-
-
 
 // Main Balance Component
 export default function Balance() {
   const theme = useTheme();
-  const buyer = new ethers.Wallet(BUYER_KEY);
+  const buyer = new ethers.Wallet(BUYER_PRIVATE_KEY);
 
   const colorPalette = [
     (theme.vars || theme).palette.primary.dark,

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query, HTTPException
 import pymysql
-from Models import SearchResults
+from wapp.Models import SearchResults
 
 router = APIRouter()
 

@@ -59,7 +59,7 @@ export default function Form({
             <Img src={item.img} fit="contain" />
           </Box>
           <Box width={300}>
-            <TextColumn label="Product" value={item.title} />
+            <TextColumn label="Product" value={item.name} />
             <TextColumn label="Category" value={item.type} />
             <TextColumn label="Price/Unit" value={<Price price={item.price} />} />
             <TextColumn label="Quantity" value={`${quantity} ${item.unit}`} />

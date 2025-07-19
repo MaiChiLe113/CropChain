@@ -32,7 +32,7 @@ import CardGrid from "../../Market/ProductLayout/ProductRow";
 import { data1, data2, data3 } from "../../../Data/ManageData";
 import FinanceSummary from "../../Elements/BalanceCard/BalanceCard";
 
-import { SELLER_KEY } from "../../../constants/constants";
+import { SELLER_PRIVATE_KEY } from "../../../constants/constants";
 import { ethers } from "ethers";
 
 
@@ -63,7 +63,7 @@ export default function ManageShop({ id = 1 }) {
   const [search, setSearch] = useState("");
   const [currentData, setCurrentData] = useState(data1);
 
-  const seller = new ethers.Wallet(SELLER_KEY);
+  const seller = new ethers.Wallet(SELLER_PRIVATE_KEY);
 
     const {
       brands,
