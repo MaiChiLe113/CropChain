@@ -25,7 +25,7 @@ export default function useSearch({ brandName = null, type = null } = {}) {
       try {
         if (brandName) {
           const res = await axios.get(`http://localhost:8000/api/brands/${brandName}/products`, {
-            params: type ? { type } : {},
+            params: type && type !=="all" ? { type } : {},
           });
           setProducts(res.data);
           setFilteredProducts(res.data);

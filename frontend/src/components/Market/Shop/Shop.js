@@ -40,10 +40,7 @@ export default function Shop() {
   const [search, setSearch] = useState("");
 
   const [brand, setBrand] = useState();
-  // Find the brand info by id from BrandData
-  // const brand = BrandData.find(
-  //   (b) => b.name.toLowerCase() === decodeURIComponent(name).toLowerCase()
-  // );
+
   useEffect(() => {
     const FetchBrand = async () => {
       try{
