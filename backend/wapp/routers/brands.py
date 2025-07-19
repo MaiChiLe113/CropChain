@@ -1,6 +1,6 @@
-from Models import Brand
-from fastapi import APIRouter, Form, HTTPException, Body
-from typing import List
+from Models import Brand, Product
+from fastapi import APIRouter, Form, HTTPException, Body, Query
+from typing import List, Optional
 import pymysql
 
 router = APIRouter()
@@ -16,7 +16,7 @@ def get_db():
     )
 
 
-    # --- Add Brands ---
+# --- Add Brands ---
 @router.post("/brands")
 def add_brands(brands: List[Brand] = Body(...)):
     db = get_db()
@@ -60,5 +60,37 @@ def get_brand_by_name(brand_name: str):
                 return result
             else:
                 raise HTTPException(status_code=404, detail="brand not found :(")
+    finally:
+        db.close()
+
+# ---Get products from brand name ---
+@router.get("/brands/{brand_name}/products", response_model=List[Product])
+def get_product_by_brand(
+    brand_name: str, 
+    type: Optional[str] = Query(None, description ="Filter by product type")
+):
+    db = get_db()
+    try:
+        with db.cursor() as cursor:
+            #get brandID from name
+            cursor.execute("SELECT id FROM brands WHERE name = %s", (brand_name,))
+            brand = cursor.fetchone()
+
+            if not brand:
+                raise HTTPException(status_code=404, detail = "brand not found")
+
+            #query for products
+            if type:
+                cursor.execute("SELECT * FROM products WHERE supermarket_id = %s AND type = %s",
+                               (brand["id"], type)
+                               ) 
+            else:
+                cursor.execute(
+                    "SELECT * FROM products WHERE supermarket_id = %s",
+                    (brand["id"])
+                )
+
+            products = cursor.fetchall()
+            return products
     finally:
         db.close()

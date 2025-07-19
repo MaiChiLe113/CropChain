@@ -5,13 +5,14 @@
  * - Description: the market page
  */
 
-//
-import axios from "axios";
+
 // Import react and MUI
 import { useNavigate } from "react-router-dom";
-import { Button, Box, Typography, FormControl } from "@mui/material";
+import { Button, Box, Typography} from "@mui/material";
 import { useEffect, useState } from "react";
 import TextField from "@mui/material/TextField";
+import SearchBarWithFilter from "../Elements/SearchBar/SearchBar.js";
+import useSearch from "../Elements/UseSearch/UseSearch.js";
 
 // Import product data and components for displaying products and brands
 //import ProductsData from "../../Data/ProductData.js";
@@ -24,71 +25,20 @@ export default function Market({ user }) {
   const navigate = useNavigate(); // Hook for navigating between pages
 
   
-  const [brands, setBrands] = useState([]);
-  const [products, setProducts] = useState([]);
+ 
 
-  const [filteredProducts, setFilteredProducts] = useState([]);
+  // State to hold current product type selection; default to "all"
+  const [selection, setSelection] = useState("all");
 
-  //const [noResults, setNoResults] = useState(false);
-
-  const [resultCount, setResultCount] = useState(null);
-
-  const [searchPerformed, setSearchPerformed] = useState(false);
-
-
-  //Fetch data from backend
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [brandsRes, productsRes] = await Promise.all([
-          axios.get("http://localhost:8000/api/brands"),
-          axios.get("http://localhost:8000/api/products"),
-        ]);
-
-        setBrands(brandsRes.data);
-        setProducts(productsRes.data);
-        setFilteredProducts(productsRes.data)
-
-      } catch (error) {
-        console.error("Error fetching data: ", error);
-      }
-    };
-    fetchData();
-  }, []);
-
-  const handleSearch = async() => {
-    if (search.trim()=== "") {
-      setFilteredProducts(products);
-      return;
-    }
-
-    try {
-      const response = await axios.get("http://localhost:8000/api/search", {
-        params:{query: search},
-      });
-
-      const result = response.data;
-      const totalCount = result.products.length + result.brands.length
-
-      setBrands(result.brands)
-      setFilteredProducts(result.products)
-      setResultCount(totalCount)
-      //setNoResults(totalCount === 0)
-      setSearchPerformed(true)
-
-    } catch (err){
-      if (err.response && err.response.status === 404){
-        setBrands([]);
-        setFilteredProducts([]);
-        setResultCount(0)
-        //setNoResults(true);
-        setSearchPerformed(true)
-      } 
-      else{
-        console.error("Search failed: ", err)
-      }
-    }
-  }
+  
+  const {
+    brands,
+    products,
+    filteredProducts,
+    resultCount,
+    searchPerformed,
+    handleSearch,
+  } = useSearch(); // no brandId = global search
 
 
   //group producst by brands
@@ -101,47 +51,15 @@ export default function Market({ user }) {
   return (
     <Box sx={{ padding: 2 }}>
       {/* Search bar and wallet connection button */}
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: { xs: "column", sm: "row" },
-          justifyContent: "space-between",
-          width: "auto",
-          marginBottom: 4,
-          gap: 2,
-        }}
-      >
-        {/* Search input */}
-        <Box sx={{ flexGrow: 1 }}>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleSearch();
-            console.log("ok")
-          }}
-        >
-          <TextField
-            fullWidth
-            placeholder="Search for products, shops"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+      
+      <SearchBarWithFilter
+        search={search}
+        setSearch={setSearch}
+        selection={selection}
+        setSelection={setSelection}
+        onSearch={()=>handleSearch(search)}
+      />
 
-        </form>
-        </Box>
-        {/* Connect Wallet button */}
-        <Button
-          onClick={() => navigate("/wallet")}
-          sx={{
-            width: "auto",
-            height: 56,
-            borderRadius: 50,
-            boxShadow: "0 10px 20px rgba(22, 27, 23, 0.25)",
-          }}
-        >
-          + Connect Wallet
-        </Button>
-      </Box>
 
       {/* Welcome message */}
       <Typography variant="h4" fontSize={40} fontWeight={600} marginLeft={2}>

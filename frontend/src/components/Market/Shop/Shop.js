@@ -15,7 +15,9 @@ import { useEffect } from "react";
 import axios from "axios";
 
 // Import product data and components for displaying products
-import Filter from "../Filter/Filter";
+
+import useSearch from "../../Elements/UseSearch/UseSearch";
+import SearchBarWithFilter from "../../Elements/SearchBar/SearchBar";
 import CardGrid from "../ProductLayout/ProductRow";
 
 import BackButton from "../../Elements/BackButton/BackButton";
@@ -105,28 +107,13 @@ export default function Shop() {
       </Box>
 
       {/* Search input and filter selection placed side by side */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          width: "auto",
-          marginBottom: 2,
-          gap: 2,
-          flexDirection: { xs: "column", md: "row" },
-        }}
-      >
-        <Box sx={{ flexGrow: 1 }}>
-          {/* Search field to filter products by name or shop */}
-          <TextField
-            placeholder="Search for products, shops"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </Box>
-
-        {/* Filter component to choose product type */}
-        <Filter selection={selection} setSelection={setSelection} />
-      </Box>
+      <SearchBarWithFilter
+        search={search}
+        setSearch={setSearch}
+        selection={selection}
+        setSelection={setSelection}
+        onSearch={()=>handleSearch(search)}
+      />
 
       {/* Display the filtered product cards in a grid */}
       <CardGrid
