@@ -100,7 +100,7 @@ const handleSubmit = async (e) => {
 
   } catch (error) {
     console.error("Login error:", error);
-    alert("Server error");
+    setAlertMessage("Server error");
   }
 };
 

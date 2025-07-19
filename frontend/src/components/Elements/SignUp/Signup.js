@@ -146,7 +146,6 @@ function Signup({ onLogin }) {
         return;
       }
 
-      alert("Signup successful! You're now logged in.");
 
       if (onLogin) onLogin(result.email);
       navigate("/");

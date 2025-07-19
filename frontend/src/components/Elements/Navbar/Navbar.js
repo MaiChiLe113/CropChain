@@ -29,6 +29,9 @@ export default function Header({ user, onLogout }) {
   const isMatch = useMediaQuery(theme.breakpoints.down("lg"));
   const { handleProtectedNav, AlertSnackbars } = useProtectedNavAlert(user);
 
+  // Get role from localStorage
+  const role = localStorage.getItem("userRole");
+
   return (
     <>
       <AppBar position="static" color="info" sx={{ borderRadius: 0, width: "100%" }}>
@@ -88,9 +91,11 @@ export default function Header({ user, onLogout }) {
                   <NavLink to="/wallet" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
                     <Tab label="Wallet" />
                   </NavLink>
-                  <NavLink to="/manage-shop" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
-                    <Tab label="Manage" />
-                  </NavLink>
+                  {role !== "customer" && (
+                    <NavLink to="/manage-shop" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
+                      <Tab label="Manage" />
+                    </NavLink>
+                  )}
                 </Tabs>
               </Box>
 
