@@ -38,7 +38,7 @@ export default function Market({ user }) {
     resultCount,
     searchPerformed,
     handleSearch,
-  } = useSearch(); // no brandId = global search
+  } = useSearch({type: selection}); // no brandId = global search
 
 
   //group producst by brands

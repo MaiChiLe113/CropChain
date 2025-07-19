@@ -18,8 +18,8 @@ export default function useSearch({ brandName = null, type = null } = {}) {
   const [searchPerformed, setSearchPerformed] = useState(false);
 
   // Initial fetch
-  useEffect(() => {
-    const fetchInitialData = async () => {
+   useEffect(() => {
+   const fetchInitialData = async () => {
       //for loading screen (if apply later)
       setLoading(true);
       try {
@@ -53,6 +53,7 @@ export default function useSearch({ brandName = null, type = null } = {}) {
   // Search handler
   const handleSearch = async (query) => {
     if (!query || query.trim() === "") {
+      //reset to original filtered state
       setFilteredProducts(products);
       setSearchPerformed(false);
       setResultCount(null);
@@ -66,8 +67,8 @@ export default function useSearch({ brandName = null, type = null } = {}) {
         res = await axios.get(`http://localhost:8000/api/brands/${brandName}/search`, {
           params: { query },
         });
-        setFilteredProducts(res.data.products);
-        setResultCount(res.data.products.length);
+        setFilteredProducts(res.data);
+        setResultCount(res.data.length);
       } else {
         res = await axios.get("http://localhost:8000/api/search", {
           params: { query },
