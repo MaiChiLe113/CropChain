@@ -1,6 +1,6 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from Models import Product
-from typing import List
+from typing import List, Optional
 import pymysql
 
 router = APIRouter()
@@ -43,12 +43,19 @@ def add_product(product: Product):
 
 # --- GET /products ---
 @router.get("/products", response_model=List[Product])
-def get_products():
+def get_products(type: Optional[str] = Query(None, description="Filter by product type")):
     db = get_db()
     try:
         with db.cursor() as cursor:
-            cursor.execute("SELECT * FROM products")
-            return cursor.fetchall()
+            if type and type.lower() != "all":
+                cursor.execute("SELECT * FROM products WHERE type = %s", (type,))
+            else:
+                cursor.execute("SELECT * FROM products")
+
+            result = cursor.fetchall()
+            if not result:
+                raise HTTPException(status_code=404, detail="product not found :(")
+            return result
     finally:
         db.close()
 
