@@ -33,6 +33,11 @@ const Img = styled("img")({
 
 export default function Shop() {
   const { name } = useParams(); // Get the brand name from URL parameters
+    // State to hold current product type selection; default to "all"
+  const [selection, setSelection] = useState("all");
+
+  // State for search input, initially empty
+  const [search, setSearch] = useState("");
 
   const [brand, setBrand] = useState();
   // Find the brand info by id from BrandData
@@ -54,44 +59,24 @@ export default function Shop() {
   }, [name])
 
 
+  const {
+    products,
+    filteredProducts,
+    loading,
+    resultCount,
+    handleSearch,
+  } = useSearch({ brandName: name, type: selection });
 
 
 
-  // State to hold current product type selection; default to "all"
-  const [selection, setSelection] = useState("all");
 
-  // State for search input, initially empty
-  const [search, setSearch] = useState("");
-  const [products, setProducts] = useState([]);
 
-  // Filter products based on selection and search query
-  const filteredData = brand? 
-    products.filter((item) => {
-      const matchesShop = item.supermarket_id === brand.id; // only show this brand's products
-      const matchesSelection =
-        selection === "all" ? true : item.type === selection;
-      const matchesSearch =
-        (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
-        (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
-
-    return matchesShop && matchesSelection && (search === "" || matchesSearch);
-    })
-  : [];
-
-  useEffect(() => {
-    axios
-      .get("http://localhost:8000/api/products")
-      .then((res) => {
-        setProducts(res.data);
-      })
-      .catch((err) => {
-        console.error("Failed to load products", err);
-      });
-  }, []);
-
-    if (!brand) {
+  if (!brand) {
     return <div>Loading...</div>;
   }
+  
+console.log("Fetched products:", products);
+
 
   return (
     <Box sx={{ padding: 2 }}>
@@ -117,9 +102,9 @@ export default function Shop() {
 
       {/* Display the filtered product cards in a grid */}
       <CardGrid
-        data={filteredData}
+        data={filteredProducts}
         start={0}
-        end={filteredData.length}
+        end={filteredProducts.length}
         path="/buy/"
         label="View Details"
       />

@@ -25,7 +25,9 @@ import { useTheme } from "@mui/material/styles";
 
 import ProductsData from "../../../Data/ProductData";
 import BrandData from "../../../Data/BrandData";
-import Filter from "../../Market/Filter/Filter";
+//import Filter from "../../Market/Filter/Filter";
+import SearchBarWithFilter from "../../Elements/SearchBar/SearchBar";
+import useSearch from "../../Elements/UseSearch/UseSearch";
 import CardGrid from "../../Market/ProductLayout/ProductRow";
 import { data1, data2, data3 } from "../../../Data/ManageData";
 import FinanceSummary from "../../Elements/BalanceCard/BalanceCard";
@@ -63,18 +65,25 @@ export default function ManageShop({ id = 1 }) {
 
   const seller = new ethers.Wallet(SELLER_KEY);
 
+    const {
+      brands,
+      products,
+      filteredProducts,
+      resultCount,
+      searchPerformed,
+      handleSearch,
+    } = useSearch(); // no brandId = global search
+  // const filteredData = useMemo(() => ProductsData.filter((item) => {
+  //   const matchesSelection = selection === "all"
+  //     ? item.id >= 0 && item.id <= 10
+  //     : item.type === selection && item.id >= 0 && item.id <= 10;
 
-  const filteredData = useMemo(() => ProductsData.filter((item) => {
-    const matchesSelection = selection === "all"
-      ? item.id >= 0 && item.id <= 10
-      : item.type === selection && item.id >= 0 && item.id <= 10;
+  //   const matchesSearch = search === "" ||
+  //     (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
+  //     (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
 
-    const matchesSearch = search === "" ||
-      (item.title?.toLowerCase() || "").includes(search.toLowerCase()) ||
-      (item.shop?.toLowerCase() || "").includes(search.toLowerCase());
-
-    return matchesSelection && matchesSearch;
-  }), [selection, search]);
+  //   return matchesSelection && matchesSearch;
+  // }), [selection, search]);
 
   const chartData = {
     datasets: [
@@ -144,28 +153,15 @@ export default function ManageShop({ id = 1 }) {
           </Button>
         </Box>
 
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            width: "auto",
-            marginBottom: 2,
-            gap: 2,
-            flexDirection: { xs: "column", md: "row" },
-          }}
-        >
-          <Box sx={{ flexGrow: 1 }}>
-            <TextField
-              placeholder="Search for products, shops"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </Box>
+              <SearchBarWithFilter
+                search={search}
+                setSearch={setSearch}
+                selection={selection}
+                setSelection={setSelection}
+                onSearch={()=>handleSearch(search)}
+              />
 
-          <Filter selection={selection} setSelection={setSelection} />
-        </Box>
-
-        <CardGrid data={filteredData} path="/product-form/" label="Edit" />
+        <CardGrid data={filteredProducts} path="/product-form/" label="Edit" />
       </Box>
     </Box>
     </>
