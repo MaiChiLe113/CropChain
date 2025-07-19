@@ -185,7 +185,7 @@ export default function ProductDetail() {
                     fullWidth
                     sx={{ fontSize: 20, height: 60 }}
                     onClick={() =>
-                      navigate("/pay", { state: { item, quantity } })
+                      navigate("/pay", { state: { item, quantity: 1 } })
                     }
                   >
                     Buy Now

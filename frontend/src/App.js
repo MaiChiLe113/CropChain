@@ -108,18 +108,7 @@ function App() {
           <Route path="/product-form" element={<ProductForm />} />
           <Route path="/product-form/:id" element={<ProductForm />} />
           <Route path="/pay" element={<Pay />} />
-          <Route
-            path="/paydone"
-            element={
-              <PayDone
-                state={{
-                  txHash: "0x123456abcdef",
-                  product: "Test Beetroot Juice",
-                  price: 1.25,
-                }}
-              />
-            }
-          />
+          <Route path="/paydone" element={<PayDone />} />
         </Route>
       </Routes>
 
