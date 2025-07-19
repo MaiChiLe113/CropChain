@@ -9,7 +9,8 @@ import { useLocation } from "react-router-dom";
 import Form from "./Form";
 
 export default function Pay() {
-
+  const [provider, setProvider] = useState(null);
+  const [signer, setSigner] = useState(null);
   const [contract, setContract] = useState(null);
   const [walletAddress, setWalletAddress] = useState("0x");
   const [walletBalance, setWalletBalance] = useState("0");
@@ -31,8 +32,6 @@ export default function Pay() {
     address: /.+/,
   };
 
-
-
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -50,7 +49,6 @@ export default function Pay() {
   const productTotal = item?.price * quantity || 0;
   const totalPrice = (productTotal + ship).toFixed(2);
 
-  
   useEffect(() => {
     const init = async () => {
       if (window.ethereum) {
@@ -65,6 +63,8 @@ export default function Pay() {
         );
         const balance = await _provider.getBalance(_address);
 
+        setProvider(_provider);
+        setSigner(_signer);
         setWalletAddress(_address);
         setWalletBalance(ethers.formatEther(balance));
         setContract(_contract);
@@ -73,44 +73,23 @@ export default function Pay() {
     init();
   }, []);
 
-const handlePayment = async () => {
-  try {
-    if (!contract) throw new Error("Smart contract not ready.");
-    if (!item || typeof item.id === "undefined") throw new Error("Product not found.");
+  const handlePayment = async () => {
+    try {
+      if (!contract) throw new Error("Contract not ready");
 
-    // Fetch product details from blockchain
-    const productId = item.id;
-    const product = await contract.getProduct(productId);
-    const productPrice = ethers.toBigInt(product[2]); 
-    const shippingFee = ethers.parseUnits("0.1", "ether");
-    const totalPrice = productPrice + shippingFee;
-
-    console.log(" Buying product:", {
-      id: productId,
-      name: product[1],
-      price: productPrice.toString(),
-      shipping: shippingFee.toString(),
-      total: totalPrice.toString(),
-    });
-
-    // Perform transaction
-    const tx = await contract.buyProduct(productId, "Buying from frontend", {
-      value: totalPrice,
-      gasLimit: 3_000_000,
-    });
-
-    console.log(" Transaction submitted:", tx.hash);
-    await tx.wait();
-    console.log(" Transaction confirmed!");
-
-    alert(" Payment successful!");
-    // Optionally update UI, reset form, or show success component
-  } catch (err) {
-    console.error(" Payment failed:", err);
-    alert("Payment failed. Check console for details.");
-  }
-};
-
+      const productId = item.id;
+      const tx = await contract.buyProduct(productId, "Buying from frontend", {
+        value: ethers.parseEther(totalPrice.toString()),
+        gasLimit: 3000000 
+      });
+      console.log("totalPrice", totalPrice);
+      await tx.wait();
+      alert("Payment successful!");
+    } catch (err) {
+      console.error("Payment failed:", err);
+      alert("Payment failed. See console for details.");
+    }
+  };
 
   if (!item) {
     return (

@@ -54,7 +54,7 @@ def get_brand_by_name(brand_name: str):
     db = get_db()
     try:
         with db.cursor() as cursor:
-            cursor.execute("SELECT * FROM brands WHERE name = %s", (brand_name,))
+            cursor.execute("SELECT * FROM brands WHERE name = %s", (brand_name))
             result = cursor.fetchone()
             if result: 
                 return result
@@ -92,40 +92,5 @@ def get_product_by_brand(
 
             products = cursor.fetchall()
             return products
-    finally:
-        db.close()
-
-#--- search for products in brand
-@router.get("/brands/{brand_name}/search", response_model=List[Product])
-def search_products_by_brand(
-    brand_name: str,
-    query: str = Query(..., description="Search query")
-):
-    db = get_db()
-    try:
-        with db.cursor() as cursor:
-            # Get brand ID
-            cursor.execute("SELECT id FROM brands WHERE name = %s", (brand_name,))
-            brand = cursor.fetchone()
-            if not brand:
-                raise HTTPException(status_code=404, detail="Brand not found")
-
-            like_query = f"%{query.lower()}%"
-
-            # Search products by name or description within the brand
-            cursor.execute(
-                """
-                SELECT * FROM products
-                WHERE supermarket_id = %s AND
-                (LOWER(name) LIKE %s OR 
-                LOWER(description) LIKE %s)
-                """,
-                (brand["id"], like_query, like_query)
-            )
-            results = cursor.fetchall()
-            if not results:
-                raise HTTPException(status_code=404, detail="Product not found for this brand")
-            return results
-
     finally:
         db.close()

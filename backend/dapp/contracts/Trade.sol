@@ -46,6 +46,7 @@ contract Trade is ReentrancyGuard {
 
     function buyProduct(uint256 id, string memory note) public payable nonReentrant {
         Product storage p = products[id];
+        require(p.id == id, "Product does not exist");
         require(!p.isSold, "Product already sold");
         require(msg.sender != p.seller, "Seller cannot buy their own product");
         require(msg.value >= p.price, "Insufficient payment");
