@@ -9,7 +9,7 @@ import "./App.css";
 import React, { useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 
-// Import components
+// Components
 import Navbar from "./components/Elements/Navbar/Navbar";
 import Footer from "./components/Elements/Footer/Footer";
 import Login from "./components/Elements/Login/Login";
@@ -19,9 +19,7 @@ import Trace from "./components/Pages/Trace/Trace";
 import Market from "./components/Market/Market";
 import Signup from "./components/Elements/SignUp/Signup";
 import Wallet from "./components/Pages/Wallet/Wallet";
-
 import Shop from "./components/Market/Shop/Shop";
-
 import SupplyChainFlow from "./components/Pages/Trace/SupplyChainFlow";
 import UpdateStatus from "./components/Pages/Trace/UpdateStatus";
 import ProductForm from "./components/Pages/Manage/Product";
@@ -31,28 +29,55 @@ import Pay from "./components/Market/Pay/Pay";
 import PayDone from "./components/Market/Pay/PayDone";
 import ProtectedRoute from "./components/Elements/Navbar/ProtectedRoute";
 import Blog from "./components/Pages/Blog/Blog";
+import GlobalSnackbar from "./components/Elements/Alerts/GlobalSnackbar";
 
 function App() {
   const [user, setUser] = useState(null);
+  const [loginSuccess, setLoginSuccess] = useState(false);
+  const [logoutSuccess, setLogoutSuccess] = useState(false);
+
   const location = useLocation();
 
   const handleLogin = (email) => {
     setUser(email);
+    setLoginSuccess(true);
   };
 
   const handleLogout = () => {
     setUser(null);
+    setLogoutSuccess(true);
   };
 
-  // Hide navbar/footer on these pages
-  const hideNavAndFooter = ["/login", "/signup", "/paydone"].includes(
-    location.pathname
-  );
+  const handleCloseLoginSuccess = () => setLoginSuccess(false);
+  const handleCloseLogoutSuccess = () => setLogoutSuccess(false);
+
+  const hideNavAndFooter = ["/login", "/signup", "/paydone"].includes(location.pathname);
 
   return (
     <>
+      {/* Alerts */}
+      <GlobalSnackbar
+        open={loginSuccess}
+        onClose={handleCloseLoginSuccess}
+        message="Login successful"
+        severity="success"
+      />
+      <GlobalSnackbar
+        open={logoutSuccess}
+        onClose={handleCloseLogoutSuccess}
+        message="Logout successful"
+        severity="info"
+      />
+
       {/* Navbar */}
-      {!hideNavAndFooter && <Navbar user={user} onLogout={handleLogout} />}
+      {!hideNavAndFooter && (
+        <Navbar
+          user={user}
+          onLogout={handleLogout}
+          loginSuccess={loginSuccess}
+          onCloseLoginSuccess={handleCloseLoginSuccess}
+        />
+      )}
 
       {/* Routing */}
       <Routes>
@@ -87,7 +112,6 @@ function App() {
             path="/paydone"
             element={
               <PayDone
-                // not real, example data
                 state={{
                   txHash: "0x123456abcdef",
                   product: "Test Beetroot Juice",

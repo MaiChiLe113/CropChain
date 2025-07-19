@@ -17,6 +17,8 @@ import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 import BackButton from "../BackButton/BackButton";
+import Alert from "@mui/material/Alert";
+
 
 const label = { inputProps: { "aria-label": "Checkbox demo" } };
 
@@ -31,7 +33,7 @@ export default function Login({ onLogin }) {
   const [loggedIn, setLoggedIn] = useState(false);
   const [errors, setErrors] = useState({ email: "", password: "" });
   const [touched, setTouched] = useState({ email: false, password: false });
-
+  const [alertMessage, setAlertMessage] = useState("");
   const navigate = useNavigate();
 
   const validate = (field, value) => {
@@ -87,11 +89,10 @@ const handleSubmit = async (e) => {
     const result = await response.json();
 
     if (!response.ok) {
-      alert(result.detail || "Login failed");
+      setAlertMessage(result.detail || "Login failed");
       return;
     }
 
-    alert("Login successful");
     setLoggedIn(true);
     localStorage.setItem("userRole", result.role || selectedRole);
     if (onLogin) onLogin(result.email);
@@ -141,6 +142,11 @@ const handleSubmit = async (e) => {
             <Typography className="Title" variant="h4" fontSize={50}>
               Log In
             </Typography>
+             {alertMessage && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {alertMessage}
+              </Alert>
+            )}
               <FormControl fullWidth sx={{ mt: 2, mb: 2 }} required>
                 <Select
                   value={selectedRole}
