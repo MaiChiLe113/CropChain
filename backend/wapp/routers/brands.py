@@ -1,4 +1,4 @@
-from wapp.Models import Brand, Product
+from Models import Brand, Product
 from fastapi import APIRouter, Form, HTTPException, Body, Query
 from typing import List, Optional
 import pymysql

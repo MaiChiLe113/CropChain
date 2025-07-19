@@ -314,6 +314,47 @@ export default function Pay() {
     }
   };
 
+  const debugAllProducts = async () => {
+    try {
+      console.log("🔍 DEBUGGING ALL PRODUCTS...");
+      
+      if (!contract) {
+        alert("Contract not ready");
+        return;
+      }
+
+      const productCount = await contract.productCount();
+      console.log("Total products:", productCount.toString());
+
+      // Check all products
+      for (let i = 0; i < Number(productCount); i++) {
+        try {
+          const product = await contract.getProduct(i);
+          console.log(`📦 Product ${i}:`, {
+            id: product[0].toString(),
+            name: product[1],
+            price: ethers.formatEther(product[2]) + " ETH",
+            seller: product[3],
+            buyer: product[4],
+            isSold: product[5]
+          });
+
+          // Check if this matches your current item
+          if (product[1] === item?.name) {
+            console.log(`🎯 Product ${i} MATCHES current item: ${item.name}`);
+            console.log(`🔍 Seller: ${product[3]}`);
+            console.log(`🔍 Current wallet: ${walletAddress}`);
+            console.log(`🔍 Can buy: ${product[3].toLowerCase() !== walletAddress.toLowerCase()}`);
+          }
+        } catch (e) {
+          console.log(`❌ Error reading Product ${i}:`, e.message);
+        }
+      }
+    } catch (error) {
+      console.error("❌ Debug failed:", error);
+    }
+  };
+
   // Main payment function with comprehensive error handling
   const handlePayment = async () => {
     try {
@@ -602,6 +643,10 @@ export default function Pay() {
       >
         {!contract ? "Connecting..." : "Confirm Payment"}
       </Button>
+      <Button onClick={debugAllProducts} variant="outlined" color="info" size="small">
+       Debug All Products
+      </Button>
     </Box>
+
   );
 }

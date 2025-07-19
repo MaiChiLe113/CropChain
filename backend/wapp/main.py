@@ -1,7 +1,7 @@
-from wapp.routers import purchases
-from wapp.routers import search
-from wapp.routers import products
-from wapp.routers import brands
+from routers import purchases
+from routers import search
+from routers import products
+from routers import brands
 
 from fastapi import FastAPI, Form, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware

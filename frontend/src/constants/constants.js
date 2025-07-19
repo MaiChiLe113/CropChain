@@ -10,9 +10,9 @@ export const provider = new ethers.JsonRpcProvider(RPC_URL);
 
 // Account setup
 export const BUYER_PRIVATE_KEY = "0xde9be858da4a475276426320d5e9262ecfc3ba460bfac56360bfa6c4c28b4ee0";
-export const BUYER_ADDRESS = "0xdD2FD4581271e230360230F9337D5c0430Bf44C0"; // Account #18
+export const BUYER_ADDRESS = "0xdD2FD4581271e230360230F9337D5c0430Bf44C0"; // Account #18 - 3
 
 export const SELLER_PRIVATE_KEY = "0xdf57089febbacf7ba0bc227dafbffa9fc08a93fdc68e1e42411a14efcf23656e";
-export const SELLER_ADDRESS = "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199"; // Account #19
+export const SELLER_ADDRESS = "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199"; // Account #19- 4
 
 export const BACKEND_API = "http://localhost:8000/api/products";
