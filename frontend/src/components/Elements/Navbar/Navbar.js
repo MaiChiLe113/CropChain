@@ -85,8 +85,8 @@ export default function Header({ user, onLogout }) {
                   <NavLink to="/blog" style={LinkStyles}>
                     <Tab label="Blog" />
                   </NavLink>
-                  <NavLink to="/wallet" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
-                    <Tab label="Wallet" />
+                  <NavLink to="/history" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
+                    <Tab label="History" />
                   </NavLink>
                   <NavLink to="/manage-shop" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
                     <Tab label="Manage" />

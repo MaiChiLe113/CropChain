@@ -20,12 +20,14 @@ import { NavLink } from "react-router-dom";
 import { useProtectedNavAlert } from "./ProtectedNavAlert"; 
 
 const pages = [
+  { label: "Log In", path: "/login" },
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
   { label: "Trace Products", path: "/trace" },
   { label: "Market", path: "/market" },
-  { label: "Wallet", path: "/wallet", protected: true }, 
-  { label: "Manage", path: "/manage-shop", protected: true },    
+  { label: "Blog", path: "/blog" },
+  { label: "History", path: "/history", protected: true },
+  { label: "Manage", path: "/manage-shop", protected: true },
 ]; //array of availbable pages
 
 const DrawerComp = ({ user }) => {

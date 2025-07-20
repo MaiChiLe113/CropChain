@@ -18,7 +18,6 @@ import About from "./components/Pages/About/About";
 import Trace from "./components/Pages/Trace/Trace";
 import Market from "./components/Market/Market";
 import Signup from "./components/Elements/SignUp/Signup";
-import Wallet from "./components/Pages/Wallet/Wallet";
 import Shop from "./components/Market/Shop/Shop";
 import SupplyChainFlow from "./components/Pages/Trace/SupplyChainFlow";
 import UpdateStatus from "./components/Pages/Trace/UpdateStatus";
@@ -30,7 +29,7 @@ import PayDone from "./components/Market/Pay/PayDone";
 import ProtectedRoute from "./components/Elements/Navbar/ProtectedRoute";
 import Blog from "./components/Pages/Blog/Blog";
 import GlobalSnackbar from "./components/Elements/Alerts/GlobalSnackbar";
-import TransactionHistory from "./components/Pages/Wallet/TransactionHistory";
+import TransactionHistory from "./components/Pages/History/TransactionHistory";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -110,7 +109,6 @@ function App() {
         <Route element={<ProtectedRoute user={user} />}>
           <Route path="/pay" element={<Pay />} />
           <Route path="/paydone" element={<PayDone />} />
-          <Route path="/wallet" element={<Wallet />} />
           <Route path="/manage-shop" element={<ManageShop />} />
           <Route path="/product-form" element={<ProductForm />} />
           <Route path="/product-form/:id" element={<ProductForm />} />
