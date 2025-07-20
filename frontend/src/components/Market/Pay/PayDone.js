@@ -7,10 +7,10 @@ import CopyIcon from "../../../images/icons/CopyIcon.svg";
 export default function PayDone() {
   const location = useLocation();
   const navigate = useNavigate();
-  
+
   // Get transaction data from location state
   const txData = location.state || {};
-  
+
   console.log("💳 PayDone received data:", txData);
 
   const handleCopy = () => {
@@ -44,10 +44,10 @@ Transaction Hash: ${txData.txHash || "N/A"}
 ========================
 Thank you for shopping with CropChain!
     `;
-    
-    const blob = new Blob([receipt], { type: 'text/plain' });
+
+    const blob = new Blob([receipt], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+    const a = document.createElement("a");
     a.href = url;
     a.download = `cropchain_receipt_${Date.now()}.txt`;
     a.click();
@@ -69,13 +69,10 @@ Thank you for shopping with CropChain!
           No transaction data found
         </Typography>
         <Typography variant="body1" gutterBottom>
-          It looks like you navigated here directly. Please complete a purchase first.
+          It looks like you navigated here directly. Please complete a purchase
+          first.
         </Typography>
-        <Button
-          variant="contained"
-          onClick={handleBackToMarket}
-          sx={{ mt: 2 }}
-        >
+        <Button variant="contained" onClick={handleBackToMarket} sx={{ mt: 2 }}>
           Go to Market
         </Button>
       </Box>
@@ -140,7 +137,12 @@ Thank you for shopping with CropChain!
           </Grid>
           <Grid item xs={6}>
             <Typography fontSize={20} sx={{ mb: 1 }}>
-              Buyer: <strong>{txData.buyer ? `${txData.buyer.slice(0, 6)}...${txData.buyer.slice(-4)}` : "N/A"}</strong>
+              Buyer:{" "}
+              <strong>
+                {txData.buyer
+                  ? `${txData.buyer.slice(0, 6)}...${txData.buyer.slice(-4)}`
+                  : "N/A"}
+              </strong>
             </Typography>
             {txData.address && (
               <Typography fontSize={20} sx={{ mb: 1 }}>
@@ -161,16 +163,25 @@ Thank you for shopping with CropChain!
             </Grid>
           )}
           <Grid item xs={12}>
-            <Box marginBottom={2} display="flex" alignItems="center" gap={2} flexWrap="wrap">
+            <Box
+              marginBottom={2}
+              display="flex"
+              alignItems="center"
+              gap={2}
+              flexWrap="wrap"
+            >
               <Typography variant="h4" sx={{ fontSize: 16, fontWeight: 300 }}>
-                Transaction hash: 
+                Transaction hash:
               </Typography>
-              <Typography variant="body2" sx={{ 
-                fontFamily: 'monospace', 
-                fontSize: 14,
-                wordBreak: 'break-all',
-                flex: 1
-              }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  fontFamily: "monospace",
+                  fontSize: 14,
+                  wordBreak: "break-all",
+                  flex: 1,
+                }}
+              >
                 {txData.txHash || "N/A"}
               </Typography>
               {txData.txHash && (
@@ -194,10 +205,16 @@ Thank you for shopping with CropChain!
         </Grid>
       </Box>
 
-      <Box display="flex" gap={2} marginTop={4} flexWrap="wrap">
+      <Box
+        display="flex"
+        gap={2}
+        marginTop={4}
+        marginBottom={2}
+        flexWrap="wrap"
+      >
         <Button
           variant="outlined"
-          color="secondary"
+          color="primary"
           sx={{ height: 50, fontSize: 16, flex: 1, minWidth: 200 }}
           onClick={handleDownloadReceipt}
         >
@@ -212,7 +229,7 @@ Thank you for shopping with CropChain!
           View Transaction History
         </Button>
       </Box>
-      
+
       <Button
         sx={{ height: 60, fontSize: 20, mt: 2, minWidth: 300 }}
         variant="contained"
