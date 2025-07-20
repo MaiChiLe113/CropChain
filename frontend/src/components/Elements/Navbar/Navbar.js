@@ -99,7 +99,7 @@ export default function Header({ user, onLogout }) {
                   <NavLink to="/history" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
                     <Tab label="History" />
                   </NavLink>
-                  {role !== "customer" && (
+                  {role === "merchant" && (
                   <NavLink to="/manage-shop" style={LinkStyles} onClick={(e) => handleProtectedNav(e)}>
                     <Tab label="Manage" />
                   </NavLink>)}
