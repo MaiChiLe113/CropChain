@@ -343,7 +343,7 @@ Generated from CropChain Blockchain Platform
               {
                 data: chartData.incomes,
                 label: 'Income',
-                color: '#4caf50',
+                color: '#0d7514ff',
               },
               {
                 data: chartData.expenses,
@@ -359,7 +359,7 @@ Generated from CropChain Blockchain Platform
 
         <div className="chart-info">
           <div className="chart-info-text">
-            <strong>📊 Mixed Data:</strong> Jan-Jun: Simulated data, Jul onwards: Real blockchain transactions ({chartData.realTransactionsCount} processed on-chain)
+            <strong>Mixed Data:</strong> Jan-Jun: Simulated data, Jul onwards: Real blockchain transactions ({chartData.realTransactionsCount} processed on-chain)
           </div>
         </div>
       </div>
