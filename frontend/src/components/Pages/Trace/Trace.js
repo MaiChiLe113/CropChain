@@ -139,7 +139,7 @@ export default function Trace() {
             <Button
               className="button-trace"
               component={Link}
-              to="/update"
+              to={`/update/${qrCode}`}
               disabled={!qrCode}
             >
               Upload Product Status

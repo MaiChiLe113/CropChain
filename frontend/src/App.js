@@ -92,6 +92,14 @@ function App() {
         <Route path="/trace" element={<Trace />} />
         <Route path="/supply/:id" element={<SupplyChainFlow />} />
         <Route
+          path="/update/:id"
+          element={
+            <UpdateStatus
+              onUpdate={(stepIndex, data) => console.log(stepIndex, data)}
+            />
+          }
+        />
+        <Route
           path="/update"
           element={
             <UpdateStatus
