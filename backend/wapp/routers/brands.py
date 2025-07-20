@@ -58,7 +58,8 @@ def validate_brand_exists(cursor, brand_name: str) -> dict:
         raise HTTPException(status_code=404, detail=f"Brand '{brand_name}' not found")
     return brand
 
-# --- Brand Endpoints ---
+# --- IMPORTANT: SPECIFIC ROUTES MUST COME BEFORE PARAMETERIZED ROUTES ---
+
 @router.post("/brands", status_code=201)
 def add_brands(brands: List[Brand] = Body(...)):
     """Add multiple brands to the database"""
@@ -106,16 +107,16 @@ def add_brands(brands: List[Brand] = Body(...)):
             logger.error(f"Integrity error while adding brands: {e}")
             raise HTTPException(status_code=400, detail="Duplicate brand name or invalid data")
 
-@router.get("/brands", response_model=List[Brand])
+@router.get("/brands")
 def get_brands(
     limit: int = Query(100, ge=1, le=1000, description="Number of brands to return"),
     offset: int = Query(0, ge=0, description="Number of brands to skip")
 ):
-    """Get all brands with pagination"""
+    """Get all brands ordered by ID (creation order)"""
     with get_db_connection() as db:
         with db.cursor() as cursor:
             cursor.execute(
-                "SELECT * FROM brands ORDER BY name LIMIT %s OFFSET %s",
+                "SELECT * FROM brands ORDER BY id LIMIT %s OFFSET %s",
                 (limit, offset)
             )
             brands = cursor.fetchall()
@@ -125,16 +126,57 @@ def get_brands(
             
             return brands
 
-@router.get("/brands/{brand_name}", response_model=Brand)
-def get_brand_by_name(brand_name: str):
-    """Get a specific brand by name"""
+# THIS MUST COME BEFORE /brands/{brand_name}
+@router.get("/brands/with-products")
+def get_brands_with_products(
+    limit: int = Query(100, ge=1, le=1000, description="Number of brands to return"),
+    offset: int = Query(0, ge=0, description="Number of brands to skip"),
+    products_per_brand: int = Query(5, ge=1, le=50, description="Number of products per brand"),
+    product_type: Optional[str] = Query(None, alias="type", description="Filter products by type")
+):
+    """Get all brands with their products - ordered by brand ID"""
     with get_db_connection() as db:
         with db.cursor() as cursor:
-            brand = validate_brand_exists(cursor, brand_name)
-            cursor.execute("SELECT * FROM brands WHERE name = %s", (brand_name,))
-            result = cursor.fetchone()
-            return result
+            # Get brands ordered by ID
+            cursor.execute(
+                "SELECT * FROM brands ORDER BY id LIMIT %s OFFSET %s",
+                (limit, offset)
+            )
+            brands = cursor.fetchall()
+            
+            if not brands:
+                if offset == 0:
+                    raise HTTPException(status_code=404, detail="No brands found")
+                return []
+            
+            # Get products for each brand with optional type filtering
+            brands_with_products = []
+            for brand in brands:
+                # Build query based on filters
+                base_query = "SELECT * FROM products WHERE brand_id = %s"
+                params = [brand['id']]
+                
+                if product_type and product_type != "all":
+                    base_query += " AND type = %s"
+                    params.append(product_type)
+                
+                base_query += " ORDER BY id LIMIT %s"
+                params.append(products_per_brand)
+                
+                cursor.execute(base_query, params)
+                products = cursor.fetchall()
+                
+                # Only include brands that have products (especially when filtering)
+                if products or not product_type or product_type == "all":
+                    brand_with_products = {
+                        **brand,
+                        'products': products
+                    }
+                    brands_with_products.append(brand_with_products)
+            
+            return brands_with_products
 
+# THESE SPECIFIC ROUTES MUST ALSO COME BEFORE /brands/{brand_name}
 @router.get("/brands/{brand_name}/products", response_model=List[Product])
 def get_products_by_brand(
     brand_name: str,
@@ -142,7 +184,7 @@ def get_products_by_brand(
     limit: int = Query(100, ge=1, le=1000, description="Number of products to return"),
     offset: int = Query(0, ge=0, description="Number of products to skip")
 ):
-    """Get products from a specific brand with optional filtering and pagination"""
+    """Get products from a specific brand - ordered by ID"""
     with get_db_connection() as db:
         with db.cursor() as cursor:
             # Validate brand exists
@@ -156,7 +198,7 @@ def get_products_by_brand(
                 base_query += " AND type = %s"
                 params.append(product_type)
             
-            base_query += " ORDER BY name LIMIT %s OFFSET %s"
+            base_query += " ORDER BY id LIMIT %s OFFSET %s"
             params.extend([limit, offset])
             
             cursor.execute(base_query, params)
@@ -171,7 +213,7 @@ def search_products_by_brand(
     limit: int = Query(50, ge=1, le=500, description="Number of results to return"),
     offset: int = Query(0, ge=0, description="Number of results to skip")
 ):
-    """Search for products within a specific brand"""
+    """Search for products within a specific brand - ordered by relevance then ID"""
     with get_db_connection() as db:
         with db.cursor() as cursor:
             # Validate brand exists
@@ -191,7 +233,7 @@ def search_products_by_brand(
                         WHEN LOWER(name) LIKE %s THEN 1 
                         ELSE 2 
                     END,
-                    name
+                    id
                 LIMIT %s OFFSET %s
                 """,
                 (brand["id"], search_term, search_term, f"%{query.strip().lower()}%", limit, offset)
@@ -207,7 +249,6 @@ def search_products_by_brand(
             
             return results
 
-# --- Additional utility endpoints ---
 @router.get("/brands/{brand_name}/stats")
 def get_brand_stats(brand_name: str):
     """Get statistics for a specific brand"""
@@ -225,7 +266,7 @@ def get_brand_stats(brand_name: str):
             
             # Get product types
             cursor.execute(
-                "SELECT type, COUNT(*) as count FROM products WHERE brand_id = %s GROUP BY type",
+                "SELECT type, COUNT(*) as count FROM products WHERE brand_id = %s GROUP BY type ORDER BY count DESC",
                 (brand["id"],)
             )
             product_types = cursor.fetchall()
@@ -257,3 +298,52 @@ def delete_brand(brand_name: str):
         except Exception as e:
             logger.error(f"Error deleting brand '{brand_name}': {e}")
             raise HTTPException(status_code=500, detail="Failed to delete brand")
+
+# THIS MUST BE THE LAST ROUTE - PARAMETERIZED ROUTES COME LAST
+@router.get("/brands/{brand_name}", response_model=Brand)
+def get_brand_by_name(brand_name: str):
+    """Get a specific brand by name"""
+    with get_db_connection() as db:
+        with db.cursor() as cursor:
+            brand = validate_brand_exists(cursor, brand_name)
+            cursor.execute("SELECT * FROM brands WHERE name = %s", (brand_name,))
+            result = cursor.fetchone()
+            return result
+
+@router.get("/products")
+def get_all_products(
+    limit: int = Query(100, ge=1, le=1000, description="Number of products to return"),
+    offset: int = Query(0, ge=0, description="Number of products to skip"),
+    brand_id: Optional[int] = Query(None, description="Filter by brand ID"),
+    product_type: Optional[str] = Query(None, description="Filter by product type")
+):
+    """Get all products across all brands - ordered by ID"""
+    with get_db_connection() as db:
+        with db.cursor() as cursor:
+            # Build dynamic query
+            base_query = """
+                SELECT p.*, b.name as brand_name, b.img as brand_img 
+                FROM products p 
+                JOIN brands b ON p.brand_id = b.id 
+                WHERE 1=1
+            """
+            params = []
+            
+            if brand_id:
+                base_query += " AND p.brand_id = %s"
+                params.append(brand_id)
+            
+            if product_type:
+                base_query += " AND p.type = %s"
+                params.append(product_type)
+            
+            base_query += " ORDER BY p.id LIMIT %s OFFSET %s"
+            params.extend([limit, offset])
+            
+            cursor.execute(base_query, params)
+            products = cursor.fetchall()
+            
+            if not products and offset == 0:
+                raise HTTPException(status_code=404, detail="No products found")
+            
+            return products

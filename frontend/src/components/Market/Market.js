@@ -37,9 +37,18 @@ export default function Market({ user }) {
     resultCount,
     searchPerformed,
     handleSearch,
+    clearSearch,
+    resetSearchState,
   } = useSearch({type: selection}); // no brandId = global search
 
-  // Load brands with products on component mount
+  // Load brands with products on component mount and when filter changes
+  useEffect(() => {
+    if (!searchPerformed) {
+      console.log('Loading brands with filter:', selection); // Debug log
+      loadBrandsWithProducts();
+    }
+  }, [selection, searchPerformed]); // Added searchPerformed to dependencies
+
   useEffect(() => {
     loadBrandsWithProducts();
   }, []);
@@ -48,33 +57,16 @@ export default function Market({ user }) {
     try {
       setLoading(true);
       
-      // Get all brands first
-      const brandsResponse = await axios.get('http://localhost:8000/api/brands', {
-        params: { limit: 10 }
+      // Get all brands first with filtered products
+      const brandsResponse = await axios.get('http://localhost:8000/api/brands/with-products', {
+        params: { 
+          limit: 10,
+          products_per_brand: 6,
+          type: selection === "all" ? undefined : selection
+        }
       });
       
-      // Get products for each brand
-      const brandsWithProducts = await Promise.all(
-        brandsResponse.data.map(async (brand) => {
-          try {
-            const productsResponse = await axios.get(`http://localhost:8000/api/brands/${brand.name}/products`, {
-              params: { limit: 6 }
-            });
-            return {
-              ...brand,
-              products: productsResponse.data
-            };
-          } catch (err) {
-            console.error(`Failed to load products for brand ${brand.name}:`, err);
-            return {
-              ...brand,
-              products: []
-            };
-          }
-        })
-      );
-      
-      setBrandsWithProducts(brandsWithProducts);
+      setBrandsWithProducts(brandsResponse.data);
       setError(null);
     } catch (err) {
       console.error('Failed to load brands with products:', err);
@@ -111,9 +103,33 @@ export default function Market({ user }) {
       // Use search endpoint for searching
       await handleSearch(search);
     } else {
-      // Reset to show all brands with products
+      // Reset to show all brands with products (filtered by type)
+      clearSearch();
       await loadBrandsWithProducts();
     }
+  };
+
+  // Handle filter change
+  const handleFilterChange = (newSelection) => {
+    console.log('Filter changed to:', newSelection); // Debug log
+    setSelection(newSelection);
+    
+    if (search.trim()) {
+      // If there's a search query, re-search with new filter
+      console.log('Re-searching with new filter'); // Debug log
+      handleSearch(search);
+    } else {
+      // Clear search state and reload with filter
+      resetSearchState();
+    }
+    // loadBrandsWithProducts will be called by useEffect when selection changes
+  };
+
+  // Handle clearing search
+  const handleClearSearch = () => {
+    setSearch("");
+    clearSearch();
+    loadBrandsWithProducts();
   };
 
   if (loading) {
@@ -144,6 +160,8 @@ export default function Market({ user }) {
         selection={selection}
         setSelection={setSelection}
         onSearch={handleSearchWithFilter}
+        onFilterChange={handleFilterChange}
+        onClear={handleClearSearch}
       />
 
       {/* Welcome message */}

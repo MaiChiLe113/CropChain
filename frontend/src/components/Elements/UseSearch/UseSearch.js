@@ -1,106 +1,180 @@
+/**
+ * useSearch Hook - Updated to work with your backend API
+ */
+
+import { useState, useEffect } from "react";
 import axios from "axios";
-import { useEffect, useState } from "react";
 
-
-export default function useSearch({ brandName = null, type = null } = {}) {
-
-   //brands and products data
+const useSearch = ({ brandId = null, type = "all" } = {}) => {
   const [brands, setBrands] = useState([]);
   const [products, setProducts] = useState([]);
-
-  //products data after filtering and search
   const [filteredProducts, setFilteredProducts] = useState([]);
+  const [resultCount, setResultCount] = useState(null);
+  const [searchPerformed, setSearchPerformed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  //number of results
-  const [resultCount, setResultCount] = useState(null);
-  const [searchPerformed, setSearchPerformed] = useState(false);
-
-  // Initial fetch
-   useEffect(() => {
-   const fetchInitialData = async () => {
-      //for loading screen (if apply later)
-      setLoading(true);
-      try {
-        if (brandName) {
-          const res = await axios.get(`http://localhost:8000/api/brands/${brandName}/products`, {
-            params: type && type !=="all" ? { type } : {},
-          });
-          setProducts(res.data);
-          setFilteredProducts(res.data);
-        } else {
-          const [brandsRes, productsRes] = await Promise.all([
-            axios.get("http://localhost:8000/api/brands"),
-            axios.get("http://localhost:8000/api/products", {
-              params: type ? { type } : {},
-            }),
-          ]);
-          setBrands(brandsRes.data);
-          setProducts(productsRes.data);
-          setFilteredProducts(productsRes.data);
-        }
-      } catch (err) {
-        setError(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchInitialData();
-  }, [brandName, type]);
-
-  // Search handler
+  // Handle search functionality
   const handleSearch = async (query) => {
     if (!query || query.trim() === "") {
-      //reset to original filtered state
-      setFilteredProducts(products);
+      // Reset to default state
       setSearchPerformed(false);
+      setBrands([]);
+      setProducts([]);
+      setFilteredProducts([]);
       setResultCount(null);
       return;
     }
 
-    setLoading(true);
     try {
-      let res;
-      if (brandName) {
-        res = await axios.get(`http://localhost:8000/api/brands/${brandName}/search`, {
-          params: { query },
-        });
-        setFilteredProducts(res.data);
-        setResultCount(res.data.length);
-      } else {
-        res = await axios.get("http://localhost:8000/api/search", {
-          params: { query },
-        });
-        setBrands(res.data.brands);
-        setFilteredProducts(res.data.products);
-        setResultCount(res.data.products.length + res.data.brands.length);
+      setLoading(true);
+      setError(null);
+
+      // Build search parameters
+      const searchParams = {
+        query: query.trim(),
+        limit: 100, // Get more results for filtering
+      };
+
+      // Add type filter if not "all"
+      if (type && type !== "all") {
+        searchParams.type = type;
       }
 
-      setSearchPerformed(true);
-    } catch (err) {
-      if (err.response?.status === 404) {
-        setFilteredProducts([]);
-        setBrands([]);
-        setResultCount(0);
-        setSearchPerformed(true);
-      } else {
-        setError(err);
+      // Add brand filter if searching within a specific brand
+      if (brandId) {
+        searchParams.brand_id = brandId;
       }
+
+      // Use your search endpoint
+      const response = await axios.get('http://localhost:8000/api/search', {
+        params: searchParams
+      });
+
+      const searchData = response.data;
+      
+      // Update state with search results
+      setBrands(searchData.brands || []);
+      setProducts(searchData.products || []);
+      setFilteredProducts(searchData.products || []);
+      setResultCount(searchData.products ? searchData.products.length : 0);
+      setSearchPerformed(true);
+
+    } catch (err) {
+      console.error('Search failed:', err);
+      setError('Search failed. Please try again.');
+      setBrands([]);
+      setProducts([]);
+      setFilteredProducts([]);
+      setResultCount(0);
+      setSearchPerformed(true);
     } finally {
       setLoading(false);
     }
   };
 
+  // Load all products when component mounts (for non-search scenarios)
+  const loadAllProducts = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      let response;
+      if (brandId) {
+        // Load products for specific brand
+        response = await axios.get(`http://localhost:8000/api/brands/${brandId}/products`, {
+          params: { limit: 100 }
+        });
+        setProducts(response.data);
+        setFilteredProducts(response.data);
+      } else {
+        // Load all products
+        response = await axios.get('http://localhost:8000/api/products', {
+          params: { limit: 100 }
+        });
+        setProducts(response.data);
+        setFilteredProducts(response.data);
+      }
+
+    } catch (err) {
+      console.error('Failed to load products:', err);
+      setError('Failed to load products.');
+      setProducts([]);
+      setFilteredProducts([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Effect to filter products when type changes
+  useEffect(() => {
+    if (searchPerformed) {
+      let filtered = products;
+      
+      if (type && type !== "all") {
+        filtered = products.filter(product => 
+          product.type?.toLowerCase() === type.toLowerCase()
+        );
+      }
+      
+      setFilteredProducts(filtered);
+      setResultCount(filtered.length);
+    }
+  }, [type, products, searchPerformed]);
+
+  // Clear search and reset to default state
+  const clearSearch = () => {
+    setSearchPerformed(false);
+    setBrands([]);
+    setProducts([]);
+    setFilteredProducts([]);
+    setResultCount(null);
+    setError(null);
+  };
+
+  // Reset search state (for filter changes)
+  const resetSearchState = () => {
+    setSearchPerformed(false);
+    setBrands([]);
+    setProducts([]);
+    setFilteredProducts([]);
+    setResultCount(null);
+  };
+
+  // Get search suggestions (optional enhancement)
+  const getSearchSuggestions = async (query) => {
+    if (!query || query.length < 2) return [];
+
+    try {
+      const response = await axios.get('http://localhost:8000/api/search/suggestions', {
+        params: { query, limit: 5 }
+      });
+      return response.data.suggestions || [];
+    } catch (err) {
+      console.error('Failed to get search suggestions:', err);
+      return [];
+    }
+  };
+
   return {
+    // Data
     brands,
     products,
     filteredProducts,
+    resultCount,
+    
+    // Status
+    searchPerformed,
     loading,
     error,
-    resultCount,
-    searchPerformed,
+    
+    // Functions
     handleSearch,
+    clearSearch,
+    resetSearchState,
+    loadAllProducts,
+    getSearchSuggestions,
   };
-}
+};
+
+export default useSearch;

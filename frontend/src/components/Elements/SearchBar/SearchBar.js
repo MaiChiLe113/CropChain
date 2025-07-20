@@ -1,7 +1,6 @@
-
-import { Box, TextField, Typography } from "@mui/material";
+import { Box, TextField, Typography, IconButton, InputAdornment } from "@mui/material";
+import { Clear, Search } from "@mui/icons-material";
 import Filter from "../Filter/Filter"
-
 
 export default function SearchBarWithFilter({
   search,
@@ -9,7 +8,28 @@ export default function SearchBarWithFilter({
   selection,
   setSelection,
   onSearch,
+  onFilterChange, // New prop for custom filter handling
+  onClear, // New prop for clearing search
 }) {
+  
+  // Handle filter change - use custom handler if provided, otherwise use setSelection
+  const handleFilterChange = (newSelection) => {
+    if (onFilterChange) {
+      onFilterChange(newSelection);
+    } else {
+      setSelection(newSelection);
+    }
+  };
+
+  // Handle clear search
+  const handleClear = () => {
+    if (onClear) {
+      onClear();
+    } else {
+      setSearch("");
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -34,12 +54,39 @@ export default function SearchBarWithFilter({
             placeholder="Search for products, shops"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  {search && (
+                    <IconButton
+                      aria-label="clear search"
+                      onClick={handleClear}
+                      edge="end"
+                      size="small"
+                    >
+                      <Clear />
+                    </IconButton>
+                  )}
+                  <IconButton
+                    aria-label="search"
+                    onClick={onSearch}
+                    edge="end"
+                    type="submit"
+                  >
+                    <Search />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
           />
         </form>
       </Box>
 
       {/* Filter selection */}
-      <Filter selection={selection} setSelection={setSelection} />
+      <Filter 
+        selection={selection} 
+        setSelection={handleFilterChange}
+      />
     </Box>
   );
 }

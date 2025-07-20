@@ -75,7 +75,6 @@ def login(email: str = Form(...), password: str = Form(...)):
     finally:
         db.close()
 
-
 # --- Mount purchases router ---
 app.include_router(purchases.router, prefix="/api")
 
