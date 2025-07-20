@@ -1,17 +1,19 @@
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 
 # --- Product Model ---
 class Product(BaseModel):
-    id: int
+    id: Optional[int] = None
     name: str
-    description: str | None = None
+    description: Optional[str] = None
     price: float
-    unit: str
-    type: str
-    stock: int
-    img: str
-    supermarket_id: int
+    unit: Optional[str] = None
+    type: Optional[str] = None
+    stock: int = 0
+    img: Optional[str] = None
+    supermarket_id: Optional[int] = None
+    stockStatus: Optional[str] = None
+    isAvailable: Optional[bool] = None
 
 # --- Brand Model ---
 class Brand(BaseModel):

@@ -47,27 +47,30 @@ backend/
 │  ├─ package-lock.json
 │  ├─ package.json
 │  └─ README.md
-├─ wapp/
+|wapp/
+├─ __pycache__/
+│  ├─ blog.cpython-313.pyc
+│  ├─ db.cpython-313.pyc
+│  ├─ main.cpython-313.pyc
+│  └─ Models.cpython-313.pyc
+├─ routers/
 │  ├─ __pycache__/
-│  │  ├─ main.cpython-313.pyc
-│  │  └─ Models.cpython-313.pyc
-│  ├─ routers/
-│  │  ├─ __pycache__/
-│  │  │  ├─ __init__.cpython-313.pyc
-│  │  │  ├─ brands.cpython-313.pyc
-│  │  │  ├─ products.cpython-313.pyc
-│  │  │  ├─ purchases.cpython-313.pyc
-│  │  │  └─ search.cpython-313.pyc
-│  │  ├─ __init__.py
-│  │  ├─ brands.py
-│  │  ├─ products.py
-│  │  ├─ purchases.py
-│  │  └─ search.py
-│  ├─ .env.local
-│  ├─ db.py
-│  ├─ main.py
-│  └─ Models.py
-└─ ReadMe.md
+│  │  ├─ __init__.cpython-313.pyc
+│  │  ├─ brands.cpython-313.pyc
+│  │  ├─ products.cpython-313.pyc
+│  │  ├─ purchases.cpython-313.pyc
+│  │  └─ search.cpython-313.pyc
+│  ├─ __init__.py
+│  ├─ brands.py
+│  ├─ products.py
+│  ├─ purchases.py
+│  └─ search.py
+├─ .env.local
+├─ blog.py
+├─ db.py
+├─ main.py
+└─ Models.py
+
 
 frontend/
 ├─ public/

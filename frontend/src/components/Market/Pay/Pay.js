@@ -119,6 +119,17 @@ export default function Pay() {
 
   // Main payment function
   const handlePayment = async () => {
+    if (item.stock === 0) {
+      alert("Sorry, this product is out of stock!");
+      navigate("/market");
+      return;
+    }
+    if (item.stock < quantity) {
+      alert(`Sorry, only ${item.stock} items available. You requested ${quantity}.`);
+      return;
+    }
+    setPaymentStatus("Checking stock availability...");
+
     try {
       setPaymentStatus("Checking requirements...");
 
@@ -163,6 +174,26 @@ export default function Pay() {
           }
         } catch (e) {
           console.log(`❌ Error checking product ${i}:`, e.message);
+        }
+      }
+
+      // Temporary fix - force use of an available product for testing
+      if (needToList || blockchainProductId === null) {
+        // Find any available product for testing
+        for (let i = 4; i < Number(productCount); i++) {
+          try {
+            const testProduct = await contract.getProduct(i);
+            if (!testProduct[5] && testProduct[3].toLowerCase() !== walletAddress.toLowerCase()) {
+              blockchainProductId = i;
+              blockchainProduct = testProduct;
+              needToList = false;
+              console.log(`🧪 Using available product ${i} for testing:`, testProduct[1]);
+              setPaymentStatus(`🧪 Using test product ${i}`);
+              break;
+            }
+          } catch (e) {
+            continue;
+          }
         }
       }
 
@@ -291,6 +322,7 @@ export default function Pay() {
       }
     }
   };
+  
 
   // Show loading state
   if (loading) {

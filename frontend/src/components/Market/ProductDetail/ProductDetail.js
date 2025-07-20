@@ -9,7 +9,7 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import { styled } from "@mui/material/styles";
-import { Typography } from "@mui/material";
+import { Typography, Chip } from "@mui/material";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
@@ -66,6 +66,11 @@ export default function ProductDetail() {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(item.code);
+  };
+  const getStockStatus = (stock) => {
+  if (stock === 0) return { label: 'Out of Stock', color: 'error', disabled: true };
+  if (stock < 5) return { label: `Only ${stock} left`, color: 'warning', disabled: false };
+  return { label: 'In Stock', color: 'success', disabled: false };
   };
 
   console.log(item);
@@ -181,15 +186,34 @@ export default function ProductDetail() {
                     gap: 1,
                   }}
                 >
-                  <Button
-                    fullWidth
-                    sx={{ fontSize: 20, height: 60 }}
-                    onClick={() =>
-                      navigate("/pay", { state: { item, quantity: 1 } })
+                  <Box display="flex" alignItems="center" gap={1} mb={1}>
+                    <Chip
+                      label={getStockStatus(item.stock).label}
+                      color={getStockStatus(item.stock).color}
+                    size="small"
+                    variant="outlined"
+                  />
+                  {item.stock < 5 && item.stock > 0 && (
+                    <Typography variant="caption" color="warning.main">
+                      Low stock!
+                    </Typography>
+                  )}
+                </Box>
+                <Button 
+                  fullWidth
+                  sx={{ fontSize: 20, height: 60 }}
+                  variant="contained"
+                  disabled={getStockStatus(item.stock).disabled}
+                  onClick={() => {
+                    if (item.stock === 0) {
+                      alert("This product is out of stock!");
+                      return;
                     }
-                  >
-                    Buy Now
-                  </Button>
+                    navigate("/pay", { state: { item, quantity: 1 } });
+                  }}
+                >
+                  {item.stock === 0 ? 'Out of Stock' : 'Buy Now'}
+                </Button>
 
                   <Button fullWidth sx={{ height: 60 }} color="secondary">
                     Add To Cart

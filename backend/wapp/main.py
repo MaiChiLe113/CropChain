@@ -1,12 +1,8 @@
-from routers import purchases
-from routers import search
-from routers import products
-from routers import brands
+from routers import purchases, search, products, brands
+from blog import blog_router  
 
-from fastapi import FastAPI, Form, HTTPException, Body
+from fastapi import FastAPI, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from typing import Optional, List
 import pymysql
 
 from fastapi import APIRouter
@@ -22,6 +18,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(blog_router)
 
 # --- Database Connection ---
 def get_db():
@@ -89,4 +87,3 @@ app.include_router(products.router, prefix="/api")
 
 # --- Mount brands router ---
 app.include_router(brands.router, prefix="/api")
-
