@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 // ============= CONFIGURATION =============
-const TRADE_CONTRACT_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+const TRADE_CONTRACT_ADDRESS = "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512";
 const RPC_URL = "http://127.0.0.1:8545";
 const BACKEND_API = "http://localhost:8000/api/products";
 

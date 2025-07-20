@@ -15,11 +15,12 @@ npx hardhat compile
 # 
 npx hardhat node
 # deploy
-npx hardhat ignition deploy ignition/modules/Trade.js --network localhost
+npx hardhat ignition deploy ignition/modules/Contract.js --network localhost
+
 # invoke
+npx hardhat run .\scripts\deployAndTest.js
 npx hardhat run .\scripts\invokeTrade.js
-npx hardhat run .\scripts\deployTrace.js
-npx hardhat run .\scripts\invokeTrace.js
+
 
 # if change contract
 rmdir /s /q artifacts
