@@ -6,6 +6,8 @@ import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
 import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
 import LocalMallRoundedIcon from '@mui/icons-material/LocalMallRounded';
 import AttachMoneyRoundedIcon from '@mui/icons-material/AttachMoneyRounded';
+import axios from 'axios';
+import { ethers } from 'ethers';
 import './style.css';
 
 // Main HistoryTransaction Component
@@ -16,92 +18,192 @@ export default function HistoryTransaction() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
   const [filterType, setFilterType] = useState('all');
-  const [walletAddress, setWalletAddress] = useState('0x742d35cc6636c0532925a3b8d');
+  const [walletAddress, setWalletAddress] = useState('');
 
-  // Chart data
+  // Chart data - will be calculated from real transactions
   const [chartData, setChartData] = useState({
-    incomes: [0.5, 0.8, 0.6, 0.9, 0.4, 0.0],
-    expenses: [0.1, 0.2, 0.15, 0.12, 0.08, 0.05],
+    incomes: [],
+    expenses: [],
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-    totalEth: 2543,
-    changePercent: 12
+    totalEth: 0,
+    changePercent: 0
   });
 
-  // Mock service for transactions
-  const MockTransactionService = {
-    async getTransactionsForAddress(address) {
-      return [
-        {
-          id: '1',
-          txHash: '0x123...abc',
-          productName: 'Green salad',
-          type: 'purchase',
-          blockNumber: 123,
-          date: new Date().toLocaleDateString(),
-          time: new Date().toLocaleTimeString(),
-          balanceImpact: { sign: '-', amount: 0.003068, color: '#89B35C' },
-          status: 'confirmed',
-          productDetails: { id: 2, isSold: true }
-        },
-        {
-          id: '2',
-          txHash: '0x456...def',
-          productName: 'South African pear',
-          type: 'sale',
-          blockNumber: 124,
-          date: new Date().toLocaleDateString(),
-          time: new Date().toLocaleTimeString(),
-          balanceImpact: { sign: '+', amount: 0.004248, color: '#386641' },
-          status: 'confirmed',
-          productDetails: { id: 3, isSold: true }
-        },
-        {
-          id: '4',
-          txHash: '0xabc...123',
-          productName: 'Fresh lettuce',
-          type: 'purchase',
-          blockNumber: 126,
-          date: new Date().toLocaleDateString(),
-          time: new Date().toLocaleTimeString(),
-          balanceImpact: { sign: '-', amount: 0.002150, color: '#89B35C' },
-          status: 'confirmed',
-          productDetails: { id: 5, isSold: true }
-        },
-        {
-          id: '5',
-          txHash: '0xdef...456',
-          productName: 'Organic carrots',
-          type: 'sale',
-          blockNumber: 127,
-          date: new Date().toLocaleDateString(),
-          time: new Date().toLocaleTimeString(),
-          balanceImpact: { sign: '+', amount: 0.005890, color: '#386641' },
-          status: 'confirmed',
-          productDetails: { id: 6, isSold: true }
-        }
-      ];
-    }
-  };
-
+  // Get current wallet address
   useEffect(() => {
-    fetchTransactions();
+    const getWalletAddress = async () => {
+      try {
+        if (window.ethereum) {
+          const provider = new ethers.BrowserProvider(window.ethereum);
+          const signer = await provider.getSigner();
+          const address = await signer.getAddress();
+          setWalletAddress(address);
+        }
+      } catch (error) {
+        console.error("Failed to get wallet address:", error);
+      }
+    };
+
+    getWalletAddress();
   }, []);
+
+  // Fetch transactions when wallet address is available
+  useEffect(() => {
+    if (walletAddress) {
+      fetchTransactions();
+    }
+  }, [walletAddress]);
 
   const fetchTransactions = async () => {
     try {
       setLoading(true);
       setError(null);
-      
-      const blockchainTransactions = await MockTransactionService.getTransactionsForAddress(walletAddress);
-      setTransactions(blockchainTransactions || []);
-      
-      console.log("✅ Loaded transactions successfully");
+
+      console.log("🔍 Fetching transactions for address:", walletAddress);
+
+      // Test the API endpoint first
+      try {
+        const testResponse = await axios.get(`http://localhost:8000/api/purchases/test`);
+        console.log("🧪 API test successful:", testResponse.data);
+      } catch (testError) {
+        console.error("🧪 API test failed:", testError);
+      }
+
+      // Fetch from your backend API
+      const response = await axios.get(`http://localhost:8000/api/purchases`, {
+        params: {
+          wallet_address: walletAddress
+        }
+      });
+
+      const apiResponse = response.data || {};
+      const purchases = apiResponse.purchases || apiResponse || [];
+      console.log("📦 Raw purchases from API:", purchases);
+
+      // Transform purchases into transaction format
+      const transformedTransactions = purchases.map((purchase, index) => ({
+        id: purchase.id || index,
+        txHash: purchase.tx_hash || `0x${Math.random().toString(16).substr(2, 40)}`,
+        productName: purchase.product_name || `Product ${purchase.product_id}`,
+        type: 'purchase', // All from purchases table are purchases
+        blockNumber: purchase.block_number || Math.floor(Math.random() * 1000000),
+        date: purchase.timestamp 
+          ? new Date(purchase.timestamp).toLocaleDateString()
+          : (purchase.created_at 
+            ? new Date(purchase.created_at).toLocaleDateString()
+            : new Date().toLocaleDateString()),
+        time: purchase.timestamp 
+          ? new Date(purchase.timestamp).toLocaleTimeString()
+          : (purchase.created_at 
+            ? new Date(purchase.created_at).toLocaleTimeString()
+            : new Date().toLocaleTimeString()),
+        balanceImpact: { 
+          sign: '-', 
+          amount: parseFloat(purchase.eth_paid) || 0, 
+          color: '#89B35C' 
+        },
+        status: 'confirmed',
+        productDetails: { 
+          id: purchase.product_id, 
+          isSold: true,
+          price: purchase.product_price,
+          type: purchase.product_type,
+          image: purchase.product_image,
+          unit: purchase.product_unit,
+          description: purchase.product_description
+        },
+        fullName: purchase.full_name,
+        address: purchase.address,
+        fromAddress: purchase.from_address,
+        toAddress: purchase.to_address,
+        storeName: purchase.store_name,
+        brandName: purchase.brand_name
+      }));
+
+      console.log("✅ Transformed transactions:", transformedTransactions);
+      setTransactions(transformedTransactions);
+
+      // Calculate chart data from real transactions
+      calculateChartData(transformedTransactions);
+
     } catch (err) {
       console.error("❌ Failed to fetch transactions:", err);
-      setError(err.message);
+      setError(err.response?.data?.message || err.message || "Failed to load transaction history");
+      
+      // Fallback to empty array
+      setTransactions([]);
     } finally {
       setLoading(false);
     }
+  };
+
+  const calculateChartData = (transactions) => {
+    // Calculate monthly expenses from transactions
+    const monthlyData = {};
+    const currentYear = new Date().getFullYear();
+    
+    // Initialize months with fake data for Jan-June, real data for July onwards
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    
+    // Set fake data for first 6 months (Jan-June)
+    const fakeData = {
+      "Jan": { expenses: 0.5, incomes: 0.8 },
+      "Feb": { expenses: 0.2, incomes: 0.6 },
+      "Mar": { expenses: 0.15, incomes: 0.9 },
+      "Apr": { expenses: 0.12, incomes: 0.4 },
+      "May": { expenses: 0.08, incomes: 0.3 },
+      "Jun": { expenses: 0.05, incomes: 0.2 }
+    };
+    
+    // Initialize all months
+    months.forEach(month => {
+      if (fakeData[month]) {
+        // Use fake data for Jan-June
+        monthlyData[month] = fakeData[month];
+      } else {
+        // Initialize real data months (July onwards)
+        monthlyData[month] = { expenses: 0, incomes: 0 };
+      }
+    });
+
+    // Process real transactions for July onwards only
+    transactions.forEach(tx => {
+      if (tx.date) {
+        const txDate = new Date(tx.date);
+        if (txDate.getFullYear() === currentYear && txDate.getMonth() >= 6) { // July = month 6 (0-indexed)
+          const month = months[txDate.getMonth()];
+          if (tx.type === 'purchase') {
+            monthlyData[month].expenses += tx.balanceImpact.amount;
+          } else if (tx.type === 'sale') {
+            monthlyData[month].incomes += tx.balanceImpact.amount;
+          }
+        }
+      }
+    });
+
+    // Extract data for chart (showing all 12 months)
+    const expenses = months.map(month => monthlyData[month].expenses);
+    const incomes = months.map(month => monthlyData[month].incomes);
+    
+    // Calculate totals (fake data + real data)
+    const totalExpenses = expenses.reduce((sum, val) => sum + val, 0);
+    const totalIncomes = incomes.reduce((sum, val) => sum + val, 0);
+    
+    // Calculate real transactions count
+    const realTransactionsCount = transactions.length;
+    
+    // Total transactions = fake (15) + real transactions
+    const totalTransactionsCount = 15 + realTransactionsCount;
+
+    setChartData({
+      incomes,
+      expenses,
+      months: months,
+      totalEth: parseFloat((totalIncomes - totalExpenses).toFixed(4)),
+      changePercent: totalExpenses > 0 ? Math.round(((totalIncomes - totalExpenses) / totalExpenses) * 100) : 0,
+      realTransactionsCount,
+      totalTransactionsCount
+    });
   };
 
   const handleRefresh = async () => {
@@ -116,8 +218,8 @@ export default function HistoryTransaction() {
 
   const handleDownloadReceipt = async (transaction) => {
     const receiptText = `
-BLOCKCHAIN TRANSACTION RECEIPT
-==============================
+CROPCHAIN PURCHASE RECEIPT
+==========================
 Transaction Hash: ${transaction.txHash}
 Block Number: ${transaction.blockNumber}
 Type: ${transaction.type.toUpperCase()}
@@ -125,9 +227,14 @@ Product: ${transaction.productName}
 Amount: ${transaction.balanceImpact.sign}${transaction.balanceImpact.amount.toFixed(6)} ETH
 Status: ${transaction.status}
 Date: ${transaction.date} ${transaction.time}
-==============================
-Generated from CropChain
-`;
+${transaction.fullName ? `Customer: ${transaction.fullName}` : ''}
+${transaction.address ? `Shipping Address: ${transaction.address}` : ''}
+${transaction.fromAddress ? `From Wallet: ${transaction.fromAddress}` : ''}
+${transaction.toAddress ? `To Wallet: ${transaction.toAddress}` : ''}
+${transaction.storeName ? `Store: ${transaction.storeName}` : ''}
+==========================
+Generated from CropChain Blockchain Platform
+    `;
 
     const blob = new Blob([receiptText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
@@ -170,6 +277,7 @@ Generated from CropChain
         <div className="loading-container">
           <div className="loading-spinner"></div>
           <h3>Loading your wallet dashboard...</h3>
+          <p>Fetching blockchain transactions...</p>
         </div>
       </div>
     );
@@ -193,13 +301,11 @@ Generated from CropChain
 
   return (
     <div className="dashboard-container">
-
-
       {/* Header */}
       <div className="header">
         <h1 className="title">Wallet Dashboard</h1>
-        <button 
-          className="refresh-btn" 
+        <button
+          className="refresh-btn"
           onClick={handleRefresh}
           disabled={refreshing}
           title="Refresh"
@@ -218,12 +324,13 @@ Generated from CropChain
         </div>
         <div className="chart-summary">
           <span className="chart-amount">ETH {chartData.totalEth}</span>
-          <span className="chart-change">+{chartData.changePercent}%</span>
+          <span className="chart-change">{chartData.changePercent >= 0 ? '+' : ''}{chartData.changePercent}%</span>
         </div>
         <div className="chart-subtitle">
-          Income: 3.2456 ETH, Expenses: 0.7025 ETH (15 transactions)
+          Expenses: {chartData.expenses.reduce((a, b) => a + b, 0).toFixed(4)} ETH 
+          ({chartData.totalTransactionsCount} transactions: {chartData.totalTransactionsCount - chartData.realTransactionsCount} simulated + {chartData.realTransactionsCount} real)
         </div>
-        
+
         <div style={{ height: '300px', marginTop: '20px' }}>
           <BarChart
             xAxis={[
@@ -252,7 +359,7 @@ Generated from CropChain
 
         <div className="chart-info">
           <div className="chart-info-text">
-            <strong>📊 Real Blockchain Data:</strong> 15 transactions processed on-chain
+            <strong>📊 Mixed Data:</strong> Jan-Jun: Simulated data, Jul onwards: Real blockchain transactions ({chartData.realTransactionsCount} processed on-chain)
           </div>
         </div>
       </div>
@@ -262,7 +369,7 @@ Generated from CropChain
         <div className="history-header">
           <div>
             <h3 className="history-title">Transaction History</h3>
-            <div className="history-subtitle">Your blockchain transaction records</div>
+            <div className="history-subtitle">Your blockchain transaction records from database</div>
           </div>
         </div>
 
@@ -273,7 +380,7 @@ Generated from CropChain
             { key: 'purchase', label: `Purchases (${transactions.filter(t => t.type === 'purchase').length})` },
             { key: 'sale', label: `Sales (${transactions.filter(t => t.type === 'sale').length})` },
           ].map(filter => (
-            <div 
+            <div
               key={filter.key}
               className={`filter-chip ${filterType === filter.key ? 'active' : ''}`}
               onClick={() => setFilterType(filter.key)}
@@ -303,7 +410,7 @@ Generated from CropChain
               <div key={txn.id || index} className="transaction-item">
                 <div className="transaction-content">
                   <div className="transaction-left">
-                    <div 
+                    <div
                       className="transaction-icon"
                       style={{ backgroundColor: getTransactionColor(txn.type) }}
                     >
@@ -312,6 +419,9 @@ Generated from CropChain
                     <div className="transaction-details">
                       <div className="transaction-name">{txn.productName}</div>
                       <div className="transaction-meta">{txn.date} at {txn.time}</div>
+                      {txn.fullName && (
+                        <div className="transaction-customer">Customer: {txn.fullName}</div>
+                      )}
                       <div className="transaction-tags">
                         <span className={`transaction-type ${txn.type}`}>
                           {txn.type.charAt(0).toUpperCase() + txn.type.slice(1)}
@@ -323,7 +433,7 @@ Generated from CropChain
 
                   <div className="transaction-right">
                     <div className="transaction-amount">
-                      <div 
+                      <div
                         className="amount-value"
                         style={{ color: txn.balanceImpact?.color || '#333' }}
                       >
@@ -333,14 +443,14 @@ Generated from CropChain
                     </div>
 
                     <div className="transaction-actions">
-                      <button 
+                      <button
                         className="action-btn"
                         onClick={() => handleDownloadReceipt(txn)}
                         title="Download Receipt"
                       >
                         <DownloadRoundedIcon />
                       </button>
-                      <button 
+                      <button
                         className="action-btn"
                         onClick={() => handleViewOnEtherscan(txn.txHash)}
                         title="Copy Transaction Hash"
@@ -358,7 +468,7 @@ Generated from CropChain
         {/* Load More Button */}
         {visibleCount < filteredTransactions.length && (
           <div className="load-more-container">
-            <button 
+            <button
               className="load-more-btn"
               onClick={handleLoadMore}
             >

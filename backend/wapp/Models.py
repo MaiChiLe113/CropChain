@@ -1,3 +1,4 @@
+from datetime import datetime
 from pydantic import BaseModel
 from typing import List, Optional
 
@@ -27,3 +28,44 @@ class SearchResults(BaseModel):
     brands: List[Brand]
     products: List[Product]
 
+
+# --- Pydantic model that matches smart contract transaction receipt ---
+class BlockchainPurchase(BaseModel):
+    # Smart contract transaction data
+    tx_hash: str
+    block_number: int
+    block_hash: Optional[str] = None
+    contract_address: str
+    gas_used: Optional[int] = None
+    gas_price: Optional[int] = None
+    
+    # Participant addresses
+    buyer_address: str
+    seller_address: str
+    
+    # Product information from blockchain
+    blockchain_product_id: int
+    product_name: str
+    product_price_eth: float
+    total_paid_eth: float
+    shipping_fee_eth: Optional[float] = 0.002
+    quantity: Optional[int] = 1
+    
+    # Customer information (optional)
+    customer_name: Optional[str] = None
+    customer_phone: Optional[str] = None
+    shipping_address: Optional[str] = None
+    
+    # Database mapping (optional)
+    db_product_id: Optional[int] = None
+
+# --- Legacy model for backwards compatibility ---
+class LegacyPurchase(BaseModel):
+    product_id: int
+    eth_paid: float
+    tx_hash: str
+    full_name: str
+    phone: str
+    address: str
+    from_address: str
+    to_address: str
