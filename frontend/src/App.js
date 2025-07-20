@@ -52,7 +52,9 @@ function App() {
   const handleCloseLoginSuccess = () => setLoginSuccess(false);
   const handleCloseLogoutSuccess = () => setLogoutSuccess(false);
 
-  const hideNavAndFooter = ["/login", "/signup", "/paydone"].includes(location.pathname);
+  const hideNavAndFooter = ["/login", "/signup", "/paydone"].includes(
+    location.pathname
+  );
 
   return (
     <>
@@ -88,7 +90,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/trace" element={<Trace />} />
-        <Route path="/supply" element={<SupplyChainFlow />} />
+        <Route path="/supply/:id" element={<SupplyChainFlow />} />
         <Route
           path="/update"
           element={

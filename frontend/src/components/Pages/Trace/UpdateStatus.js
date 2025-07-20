@@ -4,7 +4,7 @@
  * - File: Update status.js
  * - Description: update the location of the product through the supply chain
  */
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Box,
   TextField,
@@ -18,6 +18,14 @@ import {
 import steps from "../../../Data/SupplyData";
 import BackButton from "../../Elements/BackButton/BackButton";
 import ProductsData from "../../../Data/ProductData";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { ethers } from "ethers";
+import { TRACE_ABI, TRACE_ADDRESS } from "../../../constants/traceConstant";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { useParams } from "react-router-dom";
 
 // Define a CSS keyframes animation for a pulsing effect
 const pulseAnimation = `
@@ -36,28 +44,23 @@ if (typeof document !== "undefined") {
 }
 
 // Main component for updating the product status
-export default function UpdateStatus({ onUpdate, id = 3 }) {
+export default function UpdateStatus() {
   // State for the selected step, date, and location
-  const [stepIndex, setStepIndex] = useState("");
-  const [date, setDate] = useState("");
-  const [location, setLocation] = useState("");
 
   // Theme and responsive breakpoint hooks
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("lg"));
+  const { id } = useParams();
+  const [item, setItem] = useState(null);
+  const [stepIndex, setStepIndex] = useState("");
+  const [date, setDate] = useState("");
+  const [location, setLocation] = useState("");
+  const [status, setStatus] = useState("");
+  const [steps, setSteps] = useState([]);
+  //const item = ProductsData.find((product) => product.id === Number(id));
 
   // The current step index (hardcoded to 6 for now)
   const currentStep = 6;
-
-  // Handle form submission: validate and call onUpdate prop
-  const handleSubmit = () => {
-    if (stepIndex === "" || !date || !location) return;
-
-    onUpdate(stepIndex, { date, location });
-    setStepIndex("");
-    setDate("");
-    setLocation("");
-  };
 
   // Create image style
   const Img = styled("img")({
@@ -68,7 +71,91 @@ export default function UpdateStatus({ onUpdate, id = 3 }) {
     display: "flex",
   });
 
-  const item = ProductsData.find((product) => product.id === Number(id));
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const apiData = await axios.get(
+          `http://localhost:8000/api/products/${id}`
+        );
+        setItem(apiData.data);
+
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        const contract = new ethers.Contract(
+          TRACE_ADDRESS,
+          TRACE_ABI,
+          provider
+        );
+        const count = await contract.getTraceCount(id);
+        const traceSteps = [];
+        for (let i = 0; i < count; i++) {
+          const [location, status, time] = await contract.getTraceStep(id, i);
+          traceSteps.push({
+            label: status,
+            location: location,
+            date: new Date(Number(time) * 1000).toLocaleString(),
+          });
+        }
+        setSteps(traceSteps);
+      } catch (error) {
+        console.error("error fetching product: ", error);
+      }
+    };
+    fetchData();
+  }, [id]);
+
+  // Handle form submission: validate and call onUpdate prop
+  const handleSubmit = async () => {
+    //if (stepIndex === "" || !date || !location) return;
+    if (!status || !date || !location) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    const timestamp = Math.floor(new Date(date).getTime() / 1000);
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const signer = await provider.getSigner();
+    const contract = new ethers.Contract(TRACE_ADDRESS, TRACE_ABI, signer);
+
+    const tx = await contract.addTraceStep(id, location, status, timestamp);
+    await tx.wait();
+
+    console.log("Transaction successful!");
+
+    const count = await contract.getTraceCount(id);
+    const lastStepIndex = count - 1;
+
+    const [loc, stat, time] = await contract.getTraceStep(id, lastStepIndex);
+
+    console.log("Information just pushed to blockchain:");
+    console.log("Location:", loc);
+    console.log("Status:", stat);
+    console.log("Timestamp:", time);
+    console.log(
+      "Date (local):",
+      new Date(Number(time) * 1000).toLocaleString()
+    );
+
+    alert(
+      "Product traceability information updated to blockchain successfully!"
+    );
+
+    //onUpdate(stepIndex, { date, location, status });
+    //setStepIndex("");
+    setStatus("");
+    setDate("");
+    setLocation("");
+  };
+
+  if (!item) {
+    return (
+      <Box sx={{ p: 10, textAlign: "center" }}>
+        <Typography fontSize={40} color="textSecondary">
+          Opps! This product does not exist.
+        </Typography>
+        <BackButton sx={{ width: "auto", mt: 2 }} />
+      </Box>
+    );
+  }
 
   return (
     <>
@@ -108,11 +195,11 @@ export default function UpdateStatus({ onUpdate, id = 3 }) {
             borderRadius={5}
             border="1px solid #89B35C"
           >
-            <Img src={item.image} fit="contain" />
+            <Img src={item.img} fit="contain" />
           </Box>
           <Box>
             <Typography variant="h5" fontSize={30}>
-              {item.title}
+              {item.name}
             </Typography>
             <Typography variant="h6" fontSize={20}>
               {item.type}
@@ -208,7 +295,7 @@ export default function UpdateStatus({ onUpdate, id = 3 }) {
       {/* Form for updating the status of a step */}
       <Box sx={{ maxWidth: 400, mx: "auto", mt: 5, minHeight: "60vh" }}>
         {/* Dropdown to select which milestone to update */}
-        <TextField
+        {/* <TextField
           select
           label="Select Milestone"
           value={stepIndex}
@@ -221,10 +308,10 @@ export default function UpdateStatus({ onUpdate, id = 3 }) {
               {step.label}
             </MenuItem>
           ))}
-        </TextField>
+        </TextField> */}
 
         {/* Date input */}
-        <TextField
+        {/* <TextField
           label="Date"
           type="date"
           value={date}
@@ -232,13 +319,30 @@ export default function UpdateStatus({ onUpdate, id = 3 }) {
           fullWidth
           margin="normal"
           InputLabelProps={{ shrink: true }}
-        />
+        /> */}
+
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DateTimePicker
+            label="Status Date And Time"
+            value={date}
+            onChange={(newValue) => setDate(newValue)}
+            renderInput={(params) => <TextField {...params} fullWidth />}
+          />
+        </LocalizationProvider>
 
         {/* Location input */}
         <TextField
           label="Location"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
+          fullWidth
+          margin="normal"
+        />
+
+        <TextField
+          label="Status"
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
           fullWidth
           margin="normal"
         />

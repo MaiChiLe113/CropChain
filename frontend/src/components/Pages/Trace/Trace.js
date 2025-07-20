@@ -12,7 +12,6 @@ import { Link } from "react-router-dom";
 
 import "./Trace.css";
 
-
 export default function Trace() {
   const [qrCode, setQrCode] = React.useState("");
 
@@ -111,7 +110,7 @@ export default function Trace() {
             <Button
               className="button-trace"
               component={Link}
-              to="/supply"
+              to={`/supply/${qrCode}`}
               disabled={!qrCode}
             >
               Trace
