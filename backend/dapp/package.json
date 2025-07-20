@@ -6,6 +6,17 @@
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.4.0",
-    "axios": "^1.10.0"
+    "axios": "^1.10.0",
+    "ethers": "^6.15.0"
+  },
+  "scripts": {
+    "ultimate": "node scripts/invokeTrade.js",
+    "ultimate:full": "npm run update-constants && npm run ultimate",
+    "update-constants": "node scripts/update-constants.js",
+    "check-setup": "node scripts/invokeTrade.js",
+    "auto-trade": "npm run invoke",
+    "reset-and-trade": "npm run update-constants && npm run ultimate",
+    "node": "npx hardhat node",
+    "compile": "npx hardhat compile"
   }
 }
