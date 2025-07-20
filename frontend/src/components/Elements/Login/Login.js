@@ -63,11 +63,6 @@ export default function Login({ onLogin }) {
 const handleSubmit = async (e) => {
   e.preventDefault();
 
-  // Validate role before continuing
-  if (!selectedRole) {
-    alert("Please select your role");
-    return;
-  }
 
   const emailError = validate("email", email);
   const passwordError = validate("password", password);
@@ -94,7 +89,7 @@ const handleSubmit = async (e) => {
     }
 
     setLoggedIn(true);
-    localStorage.setItem("userRole", result.role || selectedRole);
+    localStorage.setItem("userRole", result.role);
     if (onLogin) onLogin(result.email);
     navigate("/");
 
@@ -105,7 +100,6 @@ const handleSubmit = async (e) => {
 };
 
 
-  const [selectedRole, setSelectedRole] = useState("customer");
 
 
   return (
@@ -147,24 +141,6 @@ const handleSubmit = async (e) => {
                 {alertMessage}
               </Alert>
             )}
-              <FormControl fullWidth sx={{ mt: 2, mb: 2 }} required>
-                <Select
-                  value={selectedRole}
-                  onChange={(e) => {
-                    setSelectedRole(e.target.value);
-                    localStorage.setItem("userRole", e.target.value);
-                  }}
-                  displayEmpty
-                  error={!selectedRole}
-                >
-                  <MenuItem value="">
-                    <em>Select your role</em>
-                  </MenuItem>
-                  <MenuItem value="customer">Customer</MenuItem>
-                  <MenuItem value="merchant">Merchant</MenuItem>
-                  <MenuItem value="supply">Supply Chain</MenuItem>
-                </Select>
-              </FormControl>
             <Box className="input" sx={{ "& > :not(style)": { m: 1, width: "25ch" } }} noValidate autoComplete="off">
               <TextField
                 label="Email"

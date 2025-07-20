@@ -159,7 +159,7 @@ function Signup({ onLogin }) {
   const roles = [
     { label: "I am a Customer", value: "customer" },
     { label: "I work for the Company", value: "employee" },
-    { label: "I am a Supplier", value: "supply" },
+    { label: "I am a Supplier", value: "supply_chain_employee" },
   ];
 
   const getSteps = () => {
@@ -167,10 +167,7 @@ function Signup({ onLogin }) {
       return ["Select Role", "Account Info", "Company Info", "Confirm"];
     } else if (pendingRole === "customer" || formData.role === "customer") {
       return ["Select Role", "Account Info", "Personal Info", "Confirm"];
-    } else if (pendingRole === "supplier" || formData.role === "supply") {
-      return ["Select Role", "Account Info", "Confirm"];
-    }
-    return ["Select Role", "Account Info", "Info", "Confirm"];
+    } else return ["Select Role", "Account Info", "Info", "Confirm"];
   };
 
 

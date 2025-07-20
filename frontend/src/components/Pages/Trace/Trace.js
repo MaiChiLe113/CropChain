@@ -14,7 +14,8 @@ import "./Trace.css";
 
 export default function Trace() {
   const [qrCode, setQrCode] = React.useState("");
-
+  const role = localStorage.getItem("userRole");
+  
   return (
     <Box>
       {/* main page */}
@@ -115,6 +116,9 @@ export default function Trace() {
             >
               Trace
             </Button>
+            
+            {role !== "customer" && (
+            <>
             <p
               style={{
                 textBoxTrim: "trim-both",
@@ -131,6 +135,7 @@ export default function Trace() {
             >
               or
             </p>
+            
             <Button
               className="button-trace"
               component={Link}
@@ -139,6 +144,8 @@ export default function Trace() {
             >
               Upload Product Status
             </Button>
+            </>
+            )}
           </div>
         </div>
       </div>
