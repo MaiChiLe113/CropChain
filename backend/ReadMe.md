@@ -7,4 +7,3 @@ dapp = decentralized app, smart contracts
 wapp = webapp, error handling, normal web
 (axios, python)
 uvicorn main:app
-npx hardhat ignition deploy ignition/modules/Trade.js --network localhost

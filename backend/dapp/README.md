@@ -11,10 +11,8 @@ REPORT_GAS=true npx hardhat test
 npx hardhat node
 npx hardhat ignition deploy ./ignition/modules/Lock.js
 ```
-
-
 npx hardhat compile
-# local env
+# 
 npx hardhat node
 # deploy
 npx hardhat ignition deploy ignition/modules/Trade.js --network localhost
