@@ -18,18 +18,9 @@ npx hardhat node
 npx hardhat ignition deploy ignition/modules/Trade.js --network localhost
 # invoke
 npx hardhat run .\scripts\invokeTrade.js
-
+npx hardhat run .\scripts\deployTrace.js
+npx hardhat run .\scripts\invokeTrace.js
 
 # if change contract
 rmdir /s /q artifacts
 rmdir /s /q cache
-
-
-
-1. Product exists in MySQL database
-   ↓
-2. Supply chain participants add trace steps to blockchain
-   ↓  
-3. Frontend combines both data sources to show:
-   - Product details (from database)
-   - Complete journey (from blockchain)
