@@ -1,7 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
-from typing import List, Optional
-
+from typing import List, Optional, Optional, Dict, Any
 # --- Product Model ---
 class Product(BaseModel):
     id: Optional[int] = None
@@ -69,3 +68,29 @@ class LegacyPurchase(BaseModel):
     address: str
     from_address: str
     to_address: str
+
+class TraceStepCreate(BaseModel):
+    product_id: int
+    stage: str
+    location: Optional[str] = None 
+    timestamp: datetime
+    description: Optional[str] = None
+    organization: Optional[str] = None 
+    status: Optional[str] = None  
+    quality_metrics: Optional[Dict[str, Any]] = None
+
+class TraceStepResponse(BaseModel):
+    id: int
+    product_id: int
+    token_id: Optional[str] = None
+    stage: str
+    location: Optional[str] = None
+    timestamp: datetime
+    description: Optional[str] = None
+    organization: Optional[str] = None
+    quality_metrics: Optional[Dict[str, Any]] = None
+    blockchain_hash: Optional[str] = None
+    event_token_id: Optional[str] = None
+    status: Optional[str] = None
+    is_market_milestone: bool
+    created_at: datetime

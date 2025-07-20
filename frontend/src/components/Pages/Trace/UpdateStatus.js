@@ -1,9 +1,3 @@
-/**
- * - Author: Nguyen Duc Nam
- * - Student ID: 105544406
- * - File: Update status.js
- * - Description: update the location of the product through the supply chain
- */
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -14,143 +8,316 @@ import {
   useTheme,
   useMediaQuery,
   styled,
+  Alert,
+  CircularProgress,
+  Card,
+  CardContent,
+  Chip,
 } from "@mui/material";
-import steps from "../../../Data/SupplyData";
 import BackButton from "../../Elements/BackButton/BackButton";
-import ProductsData from "../../../Data/ProductData";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { ethers } from "ethers";
-import { TRACE_ABI, TRACE_ADDRESS } from "../../../constants/traceConstant";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 
-// Define a CSS keyframes animation for a pulsing effect
-const pulseAnimation = `
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.2); opacity: 0.6; }
-  100% { transform: scale(1); opacity: 1; }
-}
-`;
+const Img = styled("img")({
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
+  margin: "auto",
+  display: "flex",
+});
 
-// Inject the animation into the document head if running in the browser
-if (typeof document !== "undefined") {
-  const style = document.createElement("style");
-  style.innerHTML = pulseAnimation;
-  document.head.appendChild(style);
-}
+// Predefined supply chain stages
+const SUPPLY_CHAIN_STAGES = [
+  "Primary Producer",
+  "Processing", 
+  "Transportation",
+  "Distribution",
+  "Market" // Final stage that triggers product upload
+];
 
-// Main component for updating the product status
+const StatusCard = styled(Card)(({ theme }) => ({
+  marginTop: theme.spacing(2),
+  border: `1px solid ${theme.palette.primary.main}`,
+}));
+
 export default function UpdateStatus() {
-  // State for the selected step, date, and location
-
-  // Theme and responsive breakpoint hooks
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("lg"));
   const { id } = useParams();
+  const navigate = useNavigate();
+  
+  // Basic state
   const [item, setItem] = useState(null);
-  const [stepIndex, setStepIndex] = useState("");
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(new Date());
   const [location, setLocation] = useState("");
   const [status, setStatus] = useState("");
+  const [organization, setOrganization] = useState("");
+  const [description, setDescription] = useState("");
   const [steps, setSteps] = useState([]);
-  //const item = ProductsData.find((product) => product.id === Number(id));
+  
+  // Enhanced state management
+  const [loading, setLoading] = useState(false);
+  const [submitLoading, setSubmitLoading] = useState(false);
+  const [formErrors, setFormErrors] = useState({});
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isProductInMarket, setIsProductInMarket] = useState(false);
 
-  // The current step index (hardcoded to 6 for now)
-  const currentStep = 6;
-
-  // Create image style
-  const Img = styled("img")({
-    width: "100%",
-    height: "100%",
-    objectFit: "cover", // Ensures proper scaling
-    margin: "auto",
-    display: "flex",
-  });
-
+  // Fetch data on component mount
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const apiData = await axios.get(
-          `http://localhost:8000/api/products/${id}`
-        );
-        setItem(apiData.data);
-
-        const provider = new ethers.BrowserProvider(window.ethereum);
-        const contract = new ethers.Contract(
-          TRACE_ADDRESS,
-          TRACE_ABI,
-          provider
-        );
-        const count = await contract.getTraceCount(id);
-        const traceSteps = [];
-        for (let i = 0; i < count; i++) {
-          const [location, status, time] = await contract.getTraceStep(id, i);
-          traceSteps.push({
-            label: status,
-            location: location,
-            date: new Date(Number(time) * 1000).toLocaleString(),
-          });
-        }
-        setSteps(traceSteps);
-      } catch (error) {
-        console.error("error fetching product: ", error);
-      }
-    };
     fetchData();
   }, [id]);
 
-  // Handle form submission: validate and call onUpdate prop
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      // Fetch product data from your existing API
+      const apiData = await axios.get(`http://localhost:8000/api/products/${id}`);
+      setItem(apiData.data);
+      
+      // Fetch existing trace steps from your database
+      await fetchTraceSteps();
+    } catch (error) {
+      console.error("Error fetching product: ", error);
+      setErrorMessage("Failed to fetch product data");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Fetch trace steps from your traceability_events table
+  const fetchTraceSteps = async () => {
+    try {
+      const response = await axios.get(`http://localhost:8000/api/trace/${id}`);
+      const traceSteps = response.data.map(step => ({
+        label: step.status,
+        location: step.location,
+        organization: step.organization,
+        description: step.description,
+        date: new Date(step.timestamp).toLocaleString(),
+        timestamp: new Date(step.timestamp).getTime()
+      }));
+      
+      // Sort by timestamp
+      traceSteps.sort((a, b) => a.timestamp - b.timestamp);
+      setSteps(traceSteps);
+      
+      // Check if product has reached market
+      const hasMarketStage = traceSteps.some(step => 
+        step.label.toLowerCase().includes('market') || 
+        step.label.toLowerCase().includes('retail')
+      );
+      setIsProductInMarket(hasMarketStage);
+      
+    } catch (error) {
+      console.error("Error fetching trace steps:", error);
+      // If no trace steps exist yet, that's okay
+    }
+  };
+
+  // Form validation
+  const validateForm = () => {
+    const errors = {};
+    
+    if (!status.trim()) {
+      errors.status = "Status is required";
+    }
+    
+    if (!location.trim()) {
+      errors.location = "Location is required";
+    }
+    
+    if (!organization.trim()) {
+      errors.organization = "Organization is required";
+    }
+    
+    if (!date) {
+      errors.date = "Date is required";
+    } else if (date > new Date()) {
+      errors.date = "Date cannot be in the future";
+    }
+    
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  // Handle form submission
   const handleSubmit = async () => {
-    //if (stepIndex === "" || !date || !location) return;
-    if (!status || !date || !location) {
-      alert("Please fill in all fields.");
+    // Reset messages
+    setSuccessMessage("");
+    setErrorMessage("");
+    
+    // Validate form
+    if (!validateForm()) {
       return;
     }
 
-    const timestamp = Math.floor(new Date(date).getTime() / 1000);
-    const provider = new ethers.BrowserProvider(window.ethereum);
-    const signer = await provider.getSigner();
-    const contract = new ethers.Contract(TRACE_ADDRESS, TRACE_ABI, signer);
+    setSubmitLoading(true);
 
-    const tx = await contract.addTraceStep(id, location, status, timestamp);
-    await tx.wait();
+    try {
+      const traceData = {
+        product_id: parseInt(id),
+        stage: status,
+        location: location.trim(),
+        timestamp: date.toISOString(),
+        description: description.trim() || `${status} at ${location}`,
+        organization: organization.trim(),
+        status: status.trim()
+      };
 
-    console.log("Transaction successful!");
-
-    const count = await contract.getTraceCount(id);
-    const lastStepIndex = count - 1;
-
-    const [loc, stat, time] = await contract.getTraceStep(id, lastStepIndex);
-
-    console.log("Information just pushed to blockchain:");
-    console.log("Location:", loc);
-    console.log("Status:", stat);
-    console.log("Timestamp:", time);
-    console.log(
-      "Date (local):",
-      new Date(Number(time) * 1000).toLocaleString()
-    );
-
-    alert(
-      "Product traceability information updated to blockchain successfully!"
-    );
-
-    //onUpdate(stepIndex, { date, location, status });
-    //setStepIndex("");
-    setStatus("");
-    setDate("");
-    setLocation("");
+      // Add trace step to database
+      const response = await axios.post('http://localhost:8000/api/trace', traceData);
+      
+      if (response.status === 201 || response.status === 200) {
+        setSuccessMessage("Trace information updated successfully!");
+        
+        // Check if this is the final "Market" stage
+        const isMarketStage = status.toLowerCase().includes('market') || 
+                             status.toLowerCase().includes('retail') ||
+                             status === 'Market';
+        
+        if (isMarketStage && !isProductInMarket) {
+          await handleProductToMarket();
+        }
+        
+        // Refresh trace steps
+        await fetchTraceSteps();
+        
+        // Reset form
+        resetForm();
+        
+        // Clear success message after 5 seconds
+        setTimeout(() => setSuccessMessage(""), 5000);
+      }
+      
+    } catch (error) {
+      console.error("Error updating trace info:", error);
+      
+      let errorMsg = "Failed to update trace information";
+      if (error.response?.data?.message) {
+        errorMsg = error.response.data.message;
+      } else if (error.message) {
+        errorMsg = error.message;
+      }
+      
+      setErrorMessage(errorMsg);
+    } finally {
+      setSubmitLoading(false);
+    }
   };
+
+  // Handle product reaching market milestone
+  const handleProductToMarket = async () => {
+    try {
+      // Prepare product data for products table
+      const productData = {
+        id: parseInt(id),
+        name: item.name,
+        type: item.type,
+        description: item.description || `${item.name} - Fresh ${item.type}`,
+        price: calculateDynamicPrice(), // You can implement dynamic pricing
+        origin: getProductOrigin(),
+        certifications: extractCertifications(),
+        availability: "In Stock",
+        quality_score: calculateQualityScore(),
+        supply_chain_verified: true,
+        market_entry_date: new Date().toISOString(),
+        trace_id: id // Link to traceability data
+      };
+
+      // Upload to products table
+      const response = await axios.post('http://localhost:8000/api/products/market', productData);
+      
+      if (response.status === 201 || response.status === 200) {
+        setSuccessMessage(prev => 
+          prev + " Product has been successfully uploaded to market!"
+        );
+        setIsProductInMarket(true);
+      }
+      
+    } catch (error) {
+      console.error("Error uploading product to market:", error);
+      setErrorMessage(prev => 
+        prev + " Warning: Failed to upload product to market."
+      );
+    }
+  };
+
+  // Helper functions for market upload
+  const calculateDynamicPrice = () => {
+    // Simple pricing based on supply chain length and quality
+    const basePrice = 10; // Base price in your currency
+    const qualityMultiplier = steps.length > 3 ? 1.2 : 1.0; // More steps = higher quality
+    return (basePrice * qualityMultiplier).toFixed(2);
+  };
+
+  const getProductOrigin = () => {
+    // Get the first location from trace steps (origin)
+    if (steps.length > 0) {
+      return steps[0].location;
+    }
+    return "Unknown Origin";
+  };
+
+  const extractCertifications = () => {
+    // Extract certifications from trace descriptions
+    const certifications = [];
+    steps.forEach(step => {
+      if (step.description?.toLowerCase().includes('organic')) {
+        certifications.push('Organic');
+      }
+      if (step.description?.toLowerCase().includes('sustainable')) {
+        certifications.push('Sustainable');
+      }
+    });
+    return certifications.join(', ') || 'Standard';
+  };
+
+  const calculateQualityScore = () => {
+    // Simple quality score based on supply chain completeness
+    const maxSteps = SUPPLY_CHAIN_STAGES.length;
+    const currentSteps = steps.length + 1; // +1 for current submission
+    return Math.min((currentSteps / maxSteps) * 100, 100);
+  };
+
+  const resetForm = () => {
+    setStatus("");
+    setDate(new Date());
+    setLocation("");
+    setOrganization("");
+    setDescription("");
+    setFormErrors({});
+  };
+
+  // Get next suggested stage
+  const getNextSuggestedStage = () => {
+    const completedStages = steps.map(step => step.label);
+    for (const stage of SUPPLY_CHAIN_STAGES) {
+      if (!completedStages.includes(stage)) {
+        return stage;
+      }
+    }
+    return ""; // All stages completed
+  };
+
+  if (loading) {
+    return (
+      <Box sx={{ p: 10, textAlign: "center" }}>
+        <CircularProgress />
+        <Typography sx={{ mt: 2 }}>Loading product information...</Typography>
+      </Box>
+    );
+  }
 
   if (!item) {
     return (
       <Box sx={{ p: 10, textAlign: "center" }}>
         <Typography fontSize={40} color="textSecondary">
-          Opps! This product does not exist.
+          Product not found.
         </Typography>
         <BackButton sx={{ width: "auto", mt: 2 }} />
       </Box>
@@ -164,198 +331,230 @@ export default function UpdateStatus() {
         className="Title"
         variant="h4"
         fontSize={40}
-        sx={{ textAlign: "center" }}
+        sx={{ textAlign: "center", mb: 4 }}
       >
         Update Product Status
       </Typography>
 
-      {/* Stepper visualization of the supply chain steps */}
+      {/* Success/Error Messages */}
+      {successMessage && (
+        <Alert severity="success" sx={{ mb: 2 }}>
+          {successMessage}
+        </Alert>
+      )}
+      
+      {errorMessage && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {errorMessage}
+        </Alert>
+      )}
+
+      {/* Market Status */}
+      {isProductInMarket && (
+        <Alert severity="info" sx={{ mb: 2 }}>
+          🎉 This product has reached the market and is available for consumers!
+        </Alert>
+      )}
+
+      {/* Product Information */}
       <Box
         sx={{
-          width: "100%",
-          overflowX: "none",
-          p: 3,
-          minHeight: "40vh",
-          left: "5vw",
+          alignItems: "center",
+          display: "flex",
+          flexDirection: "column",
+          gap: 2,
+          mb: 4,
         }}
       >
         <Box
-          sx={{
-            alignItems: "center",
-            display: "flex",
-            flexDirection: "column",
-            gap: 2,
-          }}
-          margin={4}
+          maxWidth={250}
+          maxHeight={250}
+          p={1}
+          borderRadius={5}
+          border="1px solid #89B35C"
         >
-          <Box
-            maxWidth={250}
-            maxHeight={250}
-            p={1}
-            borderRadius={5}
-            border="1px solid #89B35C"
-          >
-            <Img src={item.img} fit="contain" />
-          </Box>
-          <Box>
-            <Typography variant="h5" fontSize={30}>
-              {item.name}
-            </Typography>
-            <Typography variant="h6" fontSize={20}>
-              {item.type}
-            </Typography>
-          </Box>
+          <Img src={item.img} alt={item.name} />
         </Box>
-        <Box
-          sx={{
-            display: isSmallScreen ? "block" : "flex",
-            flexDirection: isSmallScreen ? "column" : "row",
-            alignItems: "center",
-            justifyContent: "center",
-            mt: 4,
-            gap: 2,
-          }}
-        >
-          {/* Render each step in the supply chain */}
-          {steps.map((step, index) => (
-            <React.Fragment key={index}>
-              <Box sx={{ textAlign: "center", minWidth: 64 }}>
-                {/* Completed or current steps */}
-                {index <= currentStep ? (
-                  <>
-                    {/* Step icon */}
-                    <Box
-                      sx={{
-                        backgroundColor: theme.palette.primary.main,
-                        borderRadius: "50%",
-                        p: 1,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "#fff",
-                        width: 32,
-                        height: 32,
-                        mb: 1,
-                      }}
-                    >
-                      {step.icon}
-                    </Box>
-                    {/* Step label */}
-                    <Typography fontWeight="bold">{step.label}</Typography>
-                    {/* Step date, if present */}
-                    {step.date && (
-                      <Typography variant="body2" color="textSecondary">
-                        {step.date}
-                      </Typography>
-                    )}
-                    {/* Step location, if present */}
-                    {step.location && (
-                      <Typography variant="body2" color="textSecondary">
-                        {step.location}
-                      </Typography>
-                    )}
-                  </>
-                ) : index === currentStep + 1 ? (
-                  // Next step: show a pulsing placeholder
-                  <Box
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      backgroundColor: "#ccc",
-                      mb: 1,
-                      mx: "auto",
-                      animation: "pulse 1.2s infinite ease-in-out",
-                    }}
-                  />
-                ) : null}
-              </Box>
-
-              {/* Connector line between steps */}
-              {index < steps.length - 1 && index < currentStep + 1 && (
-                <Box
-                  sx={{
-                    height: isSmallScreen ? 24 : 3,
-                    width: isSmallScreen ? 3 : 40,
-                    backgroundColor:
-                      index >= currentStep
-                        ? "#ccc"
-                        : theme.palette.primary.main,
-                    mx: isSmallScreen ? "auto" : 1,
-                    my: isSmallScreen ? 1 : "auto",
-                    borderRadius: 1,
-                  }}
-                />
-              )}
-            </React.Fragment>
-          ))}
+        <Box textAlign="center">
+          <Typography variant="h5" fontSize={30}>
+            {item.name}
+          </Typography>
+          <Typography variant="h6" fontSize={20}>
+            {item.type}
+          </Typography>
+          {isProductInMarket && (
+            <Chip label="Available in Market" color="success" sx={{ mt: 1 }} />
+          )}
         </Box>
       </Box>
 
-      {/* Form for updating the status of a step */}
-      <Box sx={{ maxWidth: 400, mx: "auto", mt: 5, minHeight: "60vh" }}>
-        {/* Dropdown to select which milestone to update */}
-        {/* <TextField
+      {/* Current Trace Steps */}
+      {steps.length > 0 && (
+        <Box sx={{ mb: 4 }}>
+          <Typography variant="h6" sx={{ mb: 2 }}>
+            Supply Chain History:
+          </Typography>
+          {steps.map((step, index) => (
+            <Card key={index} sx={{ mb: 1 }}>
+              <CardContent sx={{ py: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Box>
+                    <Typography variant="h6" color="primary">
+                      {step.label}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      📍 {step.location} • 🏢 {step.organization}
+                    </Typography>
+                    <Typography variant="body2">
+                      {step.description}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {step.date}
+                    </Typography>
+                  </Box>
+                  <Chip 
+                    label={`Step ${index + 1}`} 
+                    size="small" 
+                    color="primary" 
+                    variant="outlined"
+                  />
+                </Box>
+              </CardContent>
+            </Card>
+          ))}
+        </Box>
+      )}
+
+      {/* Progress Indicator */}
+      <Box sx={{ mb: 4 }}>
+        <Typography variant="h6" sx={{ mb: 1 }}>
+          Supply Chain Progress:
+        </Typography>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+          {SUPPLY_CHAIN_STAGES.map((stage, index) => {
+            const isCompleted = steps.some(step => step.label === stage);
+            return (
+              <Chip
+                key={stage}
+                label={stage}
+                color={isCompleted ? "success" : "default"}
+                variant={isCompleted ? "filled" : "outlined"}
+                size="small"
+              />
+            );
+          })}
+        </Box>
+      </Box>
+
+      {/* Form for updating status */}
+      <Box sx={{ maxWidth: 500, mx: "auto", mt: 3 }}>
+        {/* Status/Stage Selection */}
+        <TextField
           select
-          label="Select Milestone"
-          value={stepIndex}
-          onChange={(e) => setStepIndex(Number(e.target.value))}
+          label="Supply Chain Stage"
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
           fullWidth
           margin="normal"
+          error={!!formErrors.status}
+          helperText={formErrors.status || `Suggested next: ${getNextSuggestedStage()}`}
         >
-          {steps.map((step, index) => (
-            <MenuItem key={index} value={index}>
-              {step.label}
+          {SUPPLY_CHAIN_STAGES.map((stage) => (
+            <MenuItem key={stage} value={stage}>
+              {stage}
+              {steps.some(step => step.label === stage) && " ✓"}
             </MenuItem>
           ))}
-        </TextField> */}
+          <MenuItem value="Custom">Custom Status</MenuItem>
+        </TextField>
 
-        {/* Date input */}
-        {/* <TextField
-          label="Date"
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          fullWidth
-          margin="normal"
-          InputLabelProps={{ shrink: true }}
-        /> */}
-
-        <LocalizationProvider dateAdapter={AdapterDateFns}>
-          <DateTimePicker
-            label="Status Date And Time"
-            value={date}
-            onChange={(newValue) => setDate(newValue)}
-            renderInput={(params) => <TextField {...params} fullWidth />}
+        {/* Custom status input */}
+        {status === "Custom" && (
+          <TextField
+            label="Custom Status"
+            onChange={(e) => setStatus(e.target.value)}
+            fullWidth
+            margin="normal"
+            placeholder="Enter custom status"
           />
-        </LocalizationProvider>
+        )}
 
-        {/* Location input */}
         <TextField
           label="Location"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           fullWidth
           margin="normal"
+          error={!!formErrors.location}
+          helperText={formErrors.location}
+          placeholder="e.g., Hanoi Processing Center, Da Lat Farm"
         />
 
         <TextField
-          label="Status"
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
+          label="Organization/Company"
+          value={organization}
+          onChange={(e) => setOrganization(e.target.value)}
           fullWidth
           margin="normal"
+          error={!!formErrors.organization}
+          helperText={formErrors.organization}
+          placeholder="e.g., WinEco Farms, VietFresh Logistics"
         />
 
-        {/* Submit button */}
+        <TextField
+          label="Description (Optional)"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          fullWidth
+          margin="normal"
+          multiline
+          rows={2}
+          placeholder="Additional details about this stage..."
+        />
+
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DateTimePicker
+            label="Event Date And Time"
+            value={date}
+            onChange={(newValue) => setDate(newValue)}
+            renderInput={(params) => (
+              <TextField 
+                {...params} 
+                fullWidth 
+                margin="normal"
+                error={!!formErrors.date}
+                helperText={formErrors.date}
+              />
+            )}
+          />
+        </LocalizationProvider>
+
+        {/* Market Upload Info */}
+        {status === "Market" && !isProductInMarket && (
+          <Alert severity="info" sx={{ mt: 2 }}>
+            🏪 Selecting "Market" will automatically upload this product to the products table and make it available for consumers.
+          </Alert>
+        )}
+
+        {/* Submit Button */}
         <Button
           variant="contained"
           color="primary"
           fullWidth
           onClick={handleSubmit}
-          sx={{ mt: 2 }}
+          disabled={submitLoading}
+          sx={{ mt: 3, py: 1.5 }}
         >
-          Update Status
+          {submitLoading ? (
+            <>
+              <CircularProgress size={20} sx={{ mr: 1 }} />
+              {status === "Market" ? "Uploading to Market..." : "Updating Status..."}
+            </>
+          ) : (
+            <>
+              {status === "Market" ? "🏪 Upload to Market" : "📝 Update Status"}
+            </>
+          )}
         </Button>
       </Box>
     </>

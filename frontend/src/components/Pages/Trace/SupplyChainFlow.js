@@ -1,9 +1,8 @@
 /**
- * - Author: Nguyen Duc Nam
- * - Student ID: 105544406
- * - File: SupplyChainFlow.js
- * - Description: the flow of supply chain management in Trace product page
+ * Simplified SupplyChainFlow.js - Clean design with big central image
+ * Shows basic supply chain journey from database
  */
+
 import {
   Stepper,
   Step,
@@ -14,25 +13,18 @@ import {
   useTheme,
   StepConnector,
   stepConnectorClasses,
+  LinearProgress,
 } from "@mui/material";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { useState, useEffect } from "react";
-
 import { styled } from "@mui/material/styles";
-//import steps from "../../../Data/SupplyData";
 import BackButton from "../../Elements/BackButton/BackButton";
-import ProductsData from "../../../Data/ProductData";
-
-import { ethers } from "ethers";
-import { TRACE_ABI } from "../../../constants/traceConstant";
-import { TRACE_ADDRESS } from "../../../constants/traceConstant";
-import { useNavigate } from "react-router-dom";
 
 const Img = styled("img")({
   width: "100%",
   height: "100%",
-  objectFit: "cover", // Ensures proper scaling
+  objectFit: "cover",
   margin: "auto",
   display: "flex",
 });
@@ -59,102 +51,113 @@ const ColorConnector = styled(StepConnector, {
   },
 }));
 
-// Custom icon component
+// Custom step icon component
 function CustomStepIcon(props) {
-  const { active, completed } = props;
-  //const stepIndex = Number(icon) - 1;
-  //const currentIcon = steps[stepIndex]?.icon;
-
+  const { active, completed, icon } = props;
   const theme = useTheme();
-  const color = completed || active ? theme.palette.primary.main : "#ccc";
+
+  const getStepIcon = (stepNumber) => {
+    const icons = {
+      1: "🌱", // Primary Producer
+      2: "🏭", // Processing
+      3: "🚛", // Transportation
+      4: "📦", // Distribution
+      5: "🏪", // Market
+    };
+    return icons[stepNumber] || "📍";
+  };
+
+  const color = completed ? theme.palette.success.main :
+    active ? theme.palette.primary.main : "#ccc";
 
   return (
     <Box
-      // sx={{
-      //   backgroundColor: color,
-      //   borderRadius: "50%",
-      //   p: 1,
-      //   display: "flex",
-      //   alignItems: "center",
-      //   justifyContent: "center",
-      //   color: "#fff",
-      //   width: 32,
-      //   height: 32,
-      // }}
       sx={{
         backgroundColor: color,
         borderRadius: "50%",
-        width: 16,
-        height: 16,
+        width: 40,
+        height: 40,
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        fontSize: "20px",
         color: "#fff",
-        fontSize: 12,
-        fontWeight: "bold",
-        lineHeight: 1,
-        textAlign: "center",
-        boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
-        transition: "background-color 0.3s ease",
+        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+        transition: "all 0.3s ease",
       }}
     >
-      {/* {currentIcon} */}
+      {getStepIcon(icon)}
     </Box>
   );
 }
 
-// Main component
-export default function ResponsiveSupplyChainStepper() {
+export default function SupplyChainFlow() {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("md"));
-  //const item = ProductsData.find((product) => product.id === Number(id));
   const { id } = useParams();
+
   const [item, setItem] = useState(null);
   const [steps, setSteps] = useState([]);
-  const currentStep = steps.length - 1; // Assume all steps are completed
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const apiData = await axios.get(
-          `http://localhost:8000/api/products/${id}`
-        );
-        setItem(apiData.data);
-
-        const provider = new ethers.BrowserProvider(window.ethereum);
-        const contract = new ethers.Contract(
-          TRACE_ADDRESS,
-          TRACE_ABI,
-          provider
-        );
-        const count = await contract.getTraceCount(id);
-        const traceSteps = [];
-        for (let i = 0; i < count; i++) {
-          const [location, status, time] = await contract.getTraceStep(id, i);
-          traceSteps.push({
-            label: status,
-            location: location,
-            date: new Date(Number(time) * 1000).toLocaleString(),
-          });
-        }
-        setSteps(traceSteps);
-      } catch (error) {
-        console.error("error fetching product: ", error);
-      }
-    };
-    fetchData();
+    fetchAllData();
   }, [id]);
 
-  if (!item) {
+  const fetchAllData = async () => {
+    setLoading(true);
+    try {
+      // Fetch product information
+      const productResponse = await axios.get(`http://localhost:8000/api/products/${id}`);
+      setItem(productResponse.data);
+
+      // Fetch trace steps from database
+      const traceResponse = await axios.get(`http://localhost:8000/api/trace/${id}`);
+      const traceSteps = traceResponse.data.map((step, index) => ({
+        label: step.stage,
+        location: step.location,
+        organization: step.organization,
+        description: step.description,
+        date: new Date(step.timestamp).toLocaleString(),
+        timestamp: new Date(step.timestamp).getTime(),
+        stepNumber: index + 1,
+        isMarketStage: step.is_market_milestone,
+        qualityMetrics: step.quality_metrics || {}
+      }));
+
+      traceSteps.sort((a, b) => a.timestamp - b.timestamp);
+      setSteps(traceSteps);
+
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      setError("Failed to fetch product information");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <Box sx={{ p: 10, textAlign: "center" }}>
+        <LinearProgress sx={{ mb: 2 }} />
+        <Typography>Loading supply chain information...</Typography>
+      </Box>
+    );
+  }
+
+  if (error || !item) {
     return (
       <Box sx={{ p: 10, textAlign: "center" }}>
         <Typography fontSize={40} color="textSecondary">
-          Opps! This product does not exist.
+          {error || "Product not found."}
         </Typography>
         <BackButton sx={{ width: "auto", mt: 2 }} />
       </Box>
     );
   }
+
+  const currentStep = steps.length - 1;
 
   return (
     <>
@@ -163,57 +166,60 @@ export default function ResponsiveSupplyChainStepper() {
         className="Title"
         variant="h4"
         fontSize={40}
-        sx={{ textAlign: "center" }}
+        sx={{ textAlign: "center", mb: 2 }}
       >
         Product Journey Details
       </Typography>
 
+      {/* Product Information with Big Image - Simple Layout */}
       <Box
         sx={{
-          width: "100%",
-          overflowX: "auto",
-          p: 2,
-          alignItems: "center",
           display: "flex",
           flexDirection: "column",
+          gap: 2,
+          margin: 2,
         }}
       >
+        {/* Big Central Image */}
         <Box
-          sx={{
-            alignItems: "center",
-            display: "flex",
-            flexDirection: "column",
-            gap: 2,
-          }}
-          margin={2}
+          maxWidth={250}
+          maxHeight={250}
+          p={1}
+          borderRadius={5}
+          border="1px solid #89B35C"
+          mx="auto"
         >
-          <Box
-            maxWidth={250}
-            maxHeight={250}
-            p={1}
-            borderRadius={5}
-            border="1px solid #89B35C"
-          >
-            <Img src={item.img} fit="contain" />
-          </Box>
-          <Box>
-            <Typography variant="h5" fontSize={30}>
-              {item.name}
-            </Typography>
-            <Typography variant="h6" fontSize={20}>
-              {item.type}
-            </Typography>
-            <Typography variant="h6" fontSize={20}>
-              3.8 {item.unit}
-            </Typography>
-          </Box>
+          <Img src={item.img || "/images/default-product.jpg"} alt={item.name} />
         </Box>
+
+        {/* Product Info */}
+        <Box sx={{ textAlign: "center" }}>
+          <Typography variant="h5" fontSize={30}>
+            {item.name}
+          </Typography>
+          <Typography variant="h6" fontSize={20}>
+            {item.type}
+          </Typography>
+          {item.origin && (
+            <Typography variant="body1" sx={{ mt: 1 }}>
+              📍 Origin: {item.origin}
+            </Typography>
+          )}
+        </Box>
+      </Box>
+
+      {/* Supply Chain Journey */}
+      <Box sx={{ width: "100%", mt: 4 }}>
         {steps.length === 0 ? (
-          <Typography fontSize={30} color="textSecondary" sx={{ mt: 2 }}>
+          <Typography fontSize={30} color="textSecondary" sx={{ mt: 2, textAlign: "center" }}>
             This product has not been updated with traceability information.
           </Typography>
         ) : (
-          <Box sx={{ width: "100%", mt: 4 }}>
+          <Box sx={{ width: "100%" }}>
+            <Typography variant="h5" sx={{ mb: 3, textAlign: "center" }}>
+              Supply Chain Journey
+            </Typography>
+
             <Stepper
               activeStep={currentStep}
               orientation={isSmallScreen ? "vertical" : "horizontal"}
@@ -227,13 +233,23 @@ export default function ResponsiveSupplyChainStepper() {
               {steps.map((step, index) => (
                 <Step key={index} completed={index <= currentStep}>
                   <StepLabel StepIconComponent={CustomStepIcon}>
-                    <Typography fontWeight="bold">{step.label}</Typography>
-                    <Typography variant="body2" color="textSecondary">
-                      {step.date}
-                    </Typography>
-                    <Typography variant="body2" color="textSecondary">
-                      {step.location}
-                    </Typography>
+                    <Box sx={{ textAlign: isSmallScreen ? "left" : "center" }}>
+                      <Typography variant="h6" fontWeight="bold" color="primary">
+                        {step.label}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {step.location}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {step.organization}
+                      </Typography>
+                      <Typography variant="body2" sx={{ mt: 1 }}>
+                        {step.description}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {step.date}
+                      </Typography>
+                    </Box>
                   </StepLabel>
                 </Step>
               ))}

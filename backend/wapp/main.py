@@ -1,4 +1,4 @@
-from routers import purchases, search, products, brands
+from routers import purchases, search, products, brands, trace
 from blog import blog_router  
 
 from fastapi import FastAPI, Form, HTTPException
@@ -86,3 +86,5 @@ app.include_router(products.router, prefix="/api")
 
 # --- Mount brands router ---
 app.include_router(brands.router, prefix="/api")
+# --- Mount trace router ---
+app.include_router(trace.router)
