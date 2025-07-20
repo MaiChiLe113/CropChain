@@ -117,7 +117,7 @@ export default function Trace() {
               Trace
             </Button>
             
-            {role !== "customer" && (
+            {role === "supply_chain_employee" && (
             <>
             <p
               style={{
