@@ -157,7 +157,7 @@ export default function ProductDetail() {
                     sx={{ width: "auto" }}
                     color="info"
                     //variant="outlined"
-                    onClick={handleCopy}
+                    onClick={() => navigate("/trace", { state: { code: item.code } })}
                   >
                     Trace Now &gt;
                   </Button>
