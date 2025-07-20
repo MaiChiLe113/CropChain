@@ -45,6 +45,7 @@ function App() {
 
   const handleLogout = () => {
     setUser(null);
+    localStorage.removeItem("userRole");
     setLogoutSuccess(true);
   };
 
