@@ -1,3 +1,4 @@
+// Updated Form.js - Replace your entire Form.js with this:
 import React from "react";
 import {
   Box,
@@ -7,6 +8,7 @@ import {
   TextField,
   FormControlLabel,
   Radio,
+  Button,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import EthIcon from "../../../images/icons/EthIcon.svg";
@@ -26,10 +28,10 @@ const TextColumn = ({ label, value }) => (
   </Box>
 );
 
-const Price = ({ price }) => (
+const Price = ({ price, showETH = false }) => (
   <Typography sx={{ display: "flex", alignItems: "center" }} variant="h6" fontSize={20}>
-    {price}
-    <img src={EthIcon} alt="eth" style={{ width: 18, height: 18, marginLeft: 4 }} />
+    {showETH ? `${price} ETH` : `$${price}`}
+    {showETH && <img src={EthIcon} alt="eth" style={{ width: 18, height: 18, marginLeft: 4 }} />}
   </Typography>
 );
 
@@ -39,16 +41,42 @@ export default function Form({
   form,
   handleChange,
   isFormValid,
-  ship = 0.5,
+  ship,
   productTotal,
   totalPrice,
   walletAddress,
   walletBalance,
+  // New props for currency switching
+  showETHPrice = false,
+  setShowETHPrice,
+  productTotalETH,
+  totalPriceETH,
+  USD_TO_ETH_RATE,
+  SHIPPING_FEE_ETH,
+  SHIPPING_FEE_USD,
 }) {
   return (
     <Box>
       {/* Product Info */}
       <Paper sx={{ p: 2, my: 4 }}>
+              {setShowETHPrice && (
+        <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
+          <Button 
+            variant={!showETHPrice ? "contained" : "outlined"}
+            onClick={() => setShowETHPrice(false)}
+            size="small"
+          >
+            USD View
+          </Button>
+          <Button 
+            variant={showETHPrice ? "contained" : "outlined"}
+            onClick={() => setShowETHPrice(true)}
+            size="small"
+          >
+            ETH View
+          </Button>
+        </Box>
+      )}
         <Box
           display="flex"
           gap={4}
@@ -61,10 +89,22 @@ export default function Form({
           <Box width={300}>
             <TextColumn label="Product" value={item.name} />
             <TextColumn label="Category" value={item.type} />
-            <TextColumn label="Price/Unit" value={<Price price={item.price} />} />
+            <TextColumn 
+              label="Price/Unit" 
+              value={<Price 
+                price={showETHPrice ? (item.price * USD_TO_ETH_RATE).toFixed(6) : item.price.toFixed(2)} 
+                showETH={showETHPrice} 
+              />} 
+            />
             <TextColumn label="Quantity" value={`${quantity} ${item.unit}`} />
             <Divider sx={{ my: 2 }} />
-            <TextColumn label="TOTAL" value={<Price price={productTotal} />} />
+            <TextColumn 
+              label="TOTAL" 
+              value={<Price 
+                price={showETHPrice ? productTotalETH : productTotal.toFixed(2)} 
+                showETH={showETHPrice} 
+              />} 
+            />
           </Box>
         </Box>
       </Paper>
@@ -111,21 +151,46 @@ export default function Form({
       <Typography mt={4} mb={1} variant="h4" fontSize={30}>2. Payment Method</Typography>
       <FormControlLabel
         control={<Radio checked />}
-        label={`Your linked wallet (${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)})`}
+        label={`MetaMask Wallet: ${walletAddress}`}
       />
-      <Typography marginLeft={4}>Wallet Balance: {walletBalance} ETH</Typography>
 
-      {/* Review */}
+      {/* Review with Currency Toggle */}
       <Typography mt={4} mb={1} variant="h4" fontSize={30}>3. Review Your Order</Typography>
+      
+      {/* Currency Toggle Buttons */}
+
+
       <TextColumn label="Total products" value="1" />
-      <TextColumn label="Products Price" value={<Price price={productTotal} />} />
-      <TextColumn label="Shipping Price" value={<Price price={ship} />} />
+      <TextColumn 
+        label="Products Price" 
+        value={<Price 
+          price={showETHPrice ? productTotalETH : productTotal.toFixed(2)} 
+          showETH={showETHPrice} 
+        />} 
+      />
+      <TextColumn 
+        label="Shipping Price" 
+        value={<Price 
+          price={showETHPrice ? SHIPPING_FEE_ETH : SHIPPING_FEE_USD.toFixed(2)} 
+          showETH={showETHPrice} 
+        />} 
+      />
+      
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
         <Typography fontWeight="bold" variant="h5" fontSize={25}>TOTAL</Typography>
         <Typography fontWeight="bold" variant="h6" fontSize={25}>
-          {totalPrice} <img src={EthIcon} alt="eth" style={{ width: 20, height: 20 }} />
+          {showETHPrice ? `${totalPriceETH} ETH` : `$${totalPrice}`}
+          {showETHPrice && <img src={EthIcon} alt="eth" style={{ width: 20, height: 20, marginLeft: 4 }} />}
         </Typography>
       </Box>
+      
+      {/* Exchange Rate Info */}
+      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+        Exchange Rate: 1 USD = {USD_TO_ETH_RATE} ETH
+        {showETHPrice && ` • USD Total: $${totalPrice}`}
+        {!showETHPrice && ` • ETH Total: ${totalPriceETH} ETH`}
+      </Typography>
+      
       <Divider />
     </Box>
   );

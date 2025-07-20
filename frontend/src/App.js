@@ -103,12 +103,13 @@ function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/buy/:id" element={<ProductDetail />} />
         <Route path="/shop/:name" element={<Shop />} />
-        <Route path="/pay" element={<Pay />} />
-        <Route path="/paydone" element={<PayDone />} />
-                  <Route path="/history" element={<TransactionHistory />} />
+        <Route path="/history" element={<TransactionHistory />} />
+
 
         {/* Protected Routes */}
         <Route element={<ProtectedRoute user={user} />}>
+          <Route path="/pay" element={<Pay />} />
+          <Route path="/paydone" element={<PayDone />} />
           <Route path="/wallet" element={<Wallet />} />
           <Route path="/manage-shop" element={<ManageShop />} />
           <Route path="/product-form" element={<ProductForm />} />
