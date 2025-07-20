@@ -59,7 +59,7 @@ const Home = () => {
 
       {/* Page 2 */}
       <section style={{ width: '100%', height: '60vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-        <div class="textbox2">
+        <div className="textbox2">
           <Grid item xl={12}>
             <h2>
               About Cropchain
