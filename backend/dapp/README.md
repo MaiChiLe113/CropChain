@@ -21,7 +21,6 @@ npx hardhat ignition deploy ignition/modules/Contract.js --network localhost
 npx hardhat run .\scripts\deployAndTest.js
 npx hardhat run .\scripts\invokeTrade.js
 
-
 # if change contract
 rmdir /s /q artifacts
 rmdir /s /q cache
