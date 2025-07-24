@@ -12,7 +12,6 @@ npx hardhat node
 npx hardhat ignition deploy ./ignition/modules/Lock.js
 ```
 npx hardhat compile
-# 
 npx hardhat node
 # deploy
 npx hardhat ignition deploy ignition/modules/Contract.js --network localhost
