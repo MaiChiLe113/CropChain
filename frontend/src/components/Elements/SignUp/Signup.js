@@ -146,7 +146,7 @@ function Signup({ onLogin }) {
         return;
       }
 
-      alert("Signup successful! You're now logged in.");
+      localStorage.setItem("userRole", result.role);
 
       if (onLogin) onLogin(result.email);
       navigate("/");

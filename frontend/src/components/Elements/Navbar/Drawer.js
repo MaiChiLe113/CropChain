@@ -20,7 +20,6 @@ import { NavLink } from "react-router-dom";
 import { useProtectedNavAlert } from "./ProtectedNavAlert"; 
 
 const pages = [
-  { label: "Log In", path: "/login" },
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
   { label: "Trace Products", path: "/trace" },
