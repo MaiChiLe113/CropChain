@@ -271,7 +271,6 @@ export default function Pay() {
       setPaymentStatus("Processing purchase...");
       console.log(`🛒 Buying product ID ${blockchainProductId}...`);
 
-      // Use the correct contract method (check your smart contract)
       const tx = await contract.buyProduct(blockchainProductId, "Buying from frontend", {
         value: totalCost,
         gasLimit: 500000
