@@ -93,12 +93,12 @@ export default function Shop() {
     let filtered = products;
 
     // Apply search filter
-    if (search.trim()) {
-      filtered = filtered.filter(product =>
-        product.name?.toLowerCase().includes(search.toLowerCase()) ||
-        product.description?.toLowerCase().includes(search.toLowerCase())
-      );
-    }
+    // if (search.trim()) {
+    //   filtered = filtered.filter(product =>
+    //     product.name?.toLowerCase().includes(search.toLowerCase()) ||
+    //     product.description?.toLowerCase().includes(search.toLowerCase())
+    //   );
+    // }
 
     // Apply type filter
     if (selection !== "all") {
