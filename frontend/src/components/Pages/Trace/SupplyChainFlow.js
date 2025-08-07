@@ -198,23 +198,8 @@ export default function SupplyChainFlow() {
         sx={{ textAlign: "center", mb: 2 }}
       >
         Product Journey Details
-        {blockchainVerified && (
-          <Chip 
-            label=" Blockchain Verified" 
-            color="success" 
-            size="small" 
-            sx={{ ml: 2 }} 
-          />
-        )}
       </Typography>
 
-      {/* Data Source Info */}
-      <Box sx={{ textAlign: "center", mb: 2 }}>
-        <Alert severity="info" sx={{ maxWidth: 600, mx: "auto" }}>
-           Data loaded from database for fast performance. 
-          {blockchainVerified && " Blockchain verification available via transaction hashes."}
-        </Alert>
-      </Box>
 
       {/* Product Information */}
       <Box
@@ -296,26 +281,6 @@ export default function SupplyChainFlow() {
                       <Typography variant="caption" color="text.secondary">
                          {step.date}
                       </Typography>
-                      
-                      {/* Blockchain verification */}
-                      <Box sx={{ mt: 1, display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: isSmallScreen ? 'flex-start' : 'center' }}>
-                        {step.isBlockchainSynced ? (
-                          <Chip 
-                            label="Database Record" 
-                            size="small" 
-                            color="info" 
-                            variant="outlined"
-                          />
-                        ) : (
-                          <Chip
-                            label=" Not Verified"
-                            size="small"
-                            color="error"
-                            variant="outlined"
-                          />
-                        )}
-                      </Box>
-                      
                       {/* Transaction hash (if available) */}
                       {step.blockchainHash && (
                         <Box sx={{ mt: 0.5 }}>
@@ -336,6 +301,7 @@ export default function SupplyChainFlow() {
             </Stepper>
           </Box>
         )}
+        <div style={{ marginBottom: '5vh' }}/>
       </Box>
     </>
   );

@@ -21,7 +21,6 @@ import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { useParams, useSearchParams } from "react-router-dom";
-import { Link } from "react-router-dom";
 import axios from "axios";
 import { BrowserProvider, Contract } from 'ethers';
 import { TRACE_CONTRACT_ADDRESS, TRACE_CONTRACT_ABI } from "../../../constants/constants";
