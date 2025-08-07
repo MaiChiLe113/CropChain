@@ -14,8 +14,6 @@ import {
   StepConnector,
   stepConnectorClasses,
   LinearProgress,
-  Alert,
-  Chip,
   Button,
 } from "@mui/material";
 import { useParams } from "react-router-dom";
@@ -103,7 +101,7 @@ export default function SupplyChainFlow() {
   const [steps, setSteps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [blockchainVerified, setBlockchainVerified] = useState(false);
+  const [setBlockchainVerified] = useState(false);
 
   useEffect(() => {
     fetchAllData();

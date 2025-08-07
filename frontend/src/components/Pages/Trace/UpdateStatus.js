@@ -66,7 +66,7 @@ export default function UpdateStatus() {
   // Dialog state
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [pendingTraceData, setPendingTraceData] = useState(null);
-  const [transactionHash, setTransactionHash] = useState("");
+  const [setTransactionHash] = useState("");
 
   useEffect(() => {
     if (productId) {
