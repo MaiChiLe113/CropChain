@@ -5,6 +5,7 @@ const path = require("path");
 
 // ============= CONFIGURATION =============
 const TRADE_CONTRACT_ADDRESS = "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512";
+const TRACE_CONTRACT_ADDRESS = ""; 
 const RPC_URL = "http://127.0.0.1:8545";
 const BACKEND_API = "http://localhost:8000/api/products";
 
@@ -42,6 +43,7 @@ function updateFrontendConstants() {
     
     const constantsContent = `// frontend/src/constants/constants.js
 import contractJson from "./Trade.json";
+import traceJson from "./Trace.json";
 import { ethers } from "ethers";
 
 // CONTRACT ADDRESS - auto-updated by setup script
@@ -58,6 +60,9 @@ export const SELLER_PRIVATE_KEY = "${SELLER_PRIVATE_KEY}";
 export const SELLER_ADDRESS = "${SELLER_ADDRESS}"; // Account #19 - Product seller
 
 export const BACKEND_API = "http://localhost:8000/api/products";
+
+export const TRACE_CONTRACT_ADDRESS = "${TRACE_CONTRACT_ADDRESS}"; 
+export const TRACE_CONTRACT_ABI = traceJson.abi;
 `;
     const constantsDir = path.dirname(constantsPath);
     if (!fs.existsSync(constantsDir)) {
