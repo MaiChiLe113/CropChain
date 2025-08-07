@@ -17,7 +17,7 @@ npx hardhat node
 npx hardhat ignition deploy ignition/modules/Contract.js --network localhost
 
 # invoke
-npx hardhat run .\scripts\deployAndTest.js
+npx hardhat run .\scripts\deployAll.js
 npx hardhat run .\scripts\invokeTrade.js
 
 # if change contract
