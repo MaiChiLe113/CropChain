@@ -101,7 +101,7 @@ export default function SupplyChainFlow() {
   const [steps, setSteps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [setBlockchainVerified] = useState(false);
+  const [blockchainVerified,setBlockchainVerified] = useState(false);
 
   useEffect(() => {
     fetchAllData();
