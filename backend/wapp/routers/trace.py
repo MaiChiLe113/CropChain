@@ -1,4 +1,3 @@
-# Updated trace.py - Best Practice: Blockchain Write + Database Read
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
@@ -76,7 +75,7 @@ class ProductCreate(BaseModel):
     unit: Optional[str] = "kg"
     image_url: Optional[str] = None
 
-# ==================== DATABASE READ ROUTES (FAST) ====================
+# ==================== DATABASE READ ROUTES ====================
 
 @router.get("/trace/{product_id}")
 async def get_trace_steps(product_id: int):
@@ -445,6 +444,72 @@ async def get_system_status():
     except pymysql.Error as e:
         logger.error(f"Error getting system status: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to get system status: {str(e)}")
+    finally:
+        if connection.open:
+            cursor.close()
+            connection.close()
+            
+@router.post("/trace/add")
+async def add_trace_step_database(trace_data: TraceStepCreate):
+    """Add trace step directly to database (for regular updates)"""
+    connection = get_db_connection()
+    try:
+        cursor = connection.cursor()
+
+        # Check if product exists
+        check_query = "SELECT id FROM products WHERE id = %s"
+        cursor.execute(check_query, (trace_data.product_id,))
+        if not cursor.fetchone():
+            raise HTTPException(status_code=404, detail="Product not found")
+
+        # Check if stage is valid and get stage info
+        stage_query = "SELECT * FROM supply_chain_stages WHERE stage_name = %s"
+        cursor.execute(stage_query, (trace_data.stage,))
+        stage_info = cursor.fetchone()
+        is_market_stage = stage_info['is_market_stage'] if stage_info else False
+
+        # Insert trace step into database
+        insert_query = """
+        INSERT INTO traceability_events
+        (product_id, stage, location, timestamp, description, organization, 
+         status, is_market_milestone, created_at)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, NOW())
+        """
+
+        cursor.execute(insert_query, (
+            trace_data.product_id,
+            trace_data.stage,
+            trace_data.location,
+            trace_data.timestamp,
+            trace_data.description,
+            trace_data.organization,
+            trace_data.status or trace_data.stage,
+            is_market_stage
+        ))
+
+        trace_id = cursor.lastrowid
+        connection.commit()
+
+        logger.info(f"Added trace step to database: Product {trace_data.product_id}, Stage {trace_data.stage}")
+
+        # If this is a market stage, trigger product upload
+        market_upload_result = None
+        if is_market_stage:
+            market_upload_result = await upload_product_to_market(trace_data.product_id, connection)
+
+        return {
+            "success": True,
+            "message": "Trace step added successfully to database",
+            "trace_id": trace_id,
+            "is_market_stage": is_market_stage,
+            "market_upload": market_upload_result,
+            "data_source": "database"
+        }
+
+    except pymysql.Error as e:
+        logger.error(f"Error adding trace step: {e}")
+        connection.rollback()
+        raise HTTPException(status_code=500, detail=f"Failed to add trace step: {str(e)}")
     finally:
         if connection.open:
             cursor.close()
