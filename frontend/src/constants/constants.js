@@ -1,5 +1,6 @@
 // Auto-generated constants - DO NOT EDIT MANUALLY
 import contractJson from "./Trade.json";
+import traceJson from "./Trace.json";
 import { ethers } from "ethers";
 
 // CONTRACT ADDRESS - auto-updated by deployment script
@@ -16,3 +17,6 @@ export const SELLER_PRIVATE_KEY = "0xdf57089febbacf7ba0bc227dafbffa9fc08a93fdc68
 export const SELLER_ADDRESS = "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199"; // Account #19
 
 export const BACKEND_API = "http://localhost:8000/api/products";
+
+export const TRACE_CONTRACT_ADDRESS = "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"; 
+export const TRACE_CONTRACT_ABI = traceJson.abi;

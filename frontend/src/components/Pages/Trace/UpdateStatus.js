@@ -5,21 +5,25 @@ import {
   MenuItem,
   Button,
   Typography,
-  useTheme,
-  useMediaQuery,
   styled,
   Alert,
   CircularProgress,
   Card,
   CardContent,
   Chip,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
 } from "@mui/material";
 import BackButton from "../../Elements/BackButton/BackButton";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import axios from "axios";
+import { BrowserProvider, JsonRpcProvider, Contract } from 'ethers';
+import { TRACE_CONTRACT_ADDRESS, TRACE_CONTRACT_ABI } from "../../../constants/constants";
 
 const Img = styled("img")({
   width: "100%",
@@ -35,15 +39,12 @@ const SUPPLY_CHAIN_STAGES = [
   "Processing", 
   "Transportation",
   "Distribution",
-  "Market" // Final stage that triggers product upload
+  "Market"
 ];
 
 export default function UpdateStatus() {
-  const theme = useTheme();
-  const isSmallScreen = useMediaQuery(theme.breakpoints.down("lg"));
   const { id } = useParams();
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
 
   // Get product ID from URL params or search params
   const productId = id || searchParams.get('id') || searchParams.get('product_id');
@@ -53,11 +54,10 @@ export default function UpdateStatus() {
   const [date, setDate] = useState(new Date());
   const [location, setLocation] = useState("");
   const [status, setStatus] = useState("");
-  const [organization, setOrganization] = useState("");
   const [description, setDescription] = useState("");
   const [steps, setSteps] = useState([]);
 
-  // Enhanced state management
+  // State management
   const [loading, setLoading] = useState(false);
   const [submitLoading, setSubmitLoading] = useState(false);
   const [formErrors, setFormErrors] = useState({});
@@ -65,7 +65,12 @@ export default function UpdateStatus() {
   const [errorMessage, setErrorMessage] = useState("");
   const [isProductInMarket, setIsProductInMarket] = useState(false);
 
-  // Fetch data on component mount
+  // MetaMask state (only for writing)
+  const [showConnectWallet, setShowConnectWallet] = useState(false);
+  const [transactionHash, setTransactionHash] = useState("");
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [pendingTraceData, setPendingTraceData] = useState(null);
+
   useEffect(() => {
     if (productId) {
       fetchData();
@@ -74,50 +79,108 @@ export default function UpdateStatus() {
     }
   }, [productId]);
 
-  const fetchData = async () => {
-    setLoading(true);
+  // Read trace steps from blockchain (no MetaMask needed)
+  const getAllTraceSteps = async (productId) => {
+    console.log("Fetching trace steps for product:", productId);
+    
     try {
-      // Fetch product data from your existing API
-      const apiData = await axios.get(`http://localhost:8000/api/products/${productId}`);
-      setItem(apiData.data);
+      const provider = new JsonRpcProvider("http://localhost:8545");
+      const contract = new Contract(TRACE_CONTRACT_ADDRESS, TRACE_CONTRACT_ABI, provider);
+      
+      const count = await contract.getTraceCount(productId);
+      const traceCount = Number(count);
+      
+      if (traceCount === 0) {
+        return [];
+      }
 
-      // Fetch existing trace steps from your database
-      await fetchTraceSteps();
+      const steps = [];
+      for (let i = 0; i < traceCount; i++) {
+        const [location, status, timestamp] = await contract.getTraceStep(productId, i);
+        
+        steps.push({
+          label: status,
+          location,
+          status,
+          description: `${status} at ${location}`,
+          date: new Date(Number(timestamp) * 1000).toLocaleString(),
+          timestamp: Number(timestamp) * 1000,
+          stepNumber: i + 1,
+          isBlockchainVerified: true
+        });
+      }
+
+      return steps;
+
     } catch (error) {
-      console.error("Error fetching product: ", error);
-      setErrorMessage("Failed to fetch product data");
-    } finally {
-      setLoading(false);
+      // Handle ALL errors by returning empty array
+      console.log("Smart contract error (expected for products with no trace data):", error.message);
+      return []; // Always return empty array, never throw
     }
   };
 
-  // Fetch trace steps from your traceability_events table
-  const fetchTraceSteps = async () => {
+  // Write to blockchain (requires MetaMask)
+  const addTraceInfoToBlockchain = async (productId, location, status, timestamp) => {
     try {
-      const response = await axios.get(`http://localhost:8000/api/trace/${productId}`);
-      const traceSteps = response.data.map(step => ({
-        label: step.stage,
-        location: step.location,
-        organization: step.organization,
-        description: step.description,
-        date: new Date(step.timestamp).toLocaleString(),
-        timestamp: new Date(step.timestamp).getTime()
-      }));
+      if (!window.ethereum) {
+        throw new Error("MetaMask not found. Please install MetaMask.");
+      }
 
-      // Sort by timestamp
-      traceSteps.sort((a, b) => a.timestamp - b.timestamp);
+      await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const provider = new BrowserProvider(window.ethereum);
+      const signer = await provider.getSigner();
+      const contract = new Contract(TRACE_CONTRACT_ADDRESS, TRACE_CONTRACT_ABI, signer);
+
+      const unixTimestamp = Math.floor(timestamp / 1000);
+      
+      const tx = await contract.addTraceInfo(
+        productId,
+        location,
+        status,
+        unixTimestamp
+      );
+      
+      console.log("Transaction sent:", tx.hash);
+      
+      const receipt = await tx.wait();
+      console.log("Transaction confirmed:", receipt.hash);
+      
+      return {
+        success: true,
+        transactionHash: receipt.hash,
+        blockNumber: receipt.blockNumber
+      };
+    } catch (error) {
+      console.error("Error adding trace info:", error);
+      throw new Error(`Failed to add trace information: ${error.message}`);
+    }
+  };
+
+  const fetchData = async () => {
+    setLoading(true);
+    try {
+      // Fetch product data from database
+      const apiData = await axios.get(`http://localhost:8000/api/products/${productId}`);
+      setItem(apiData.data);
+
+      // Fetch blockchain trace steps (no wallet needed)
+      const traceSteps = await getAllTraceSteps(parseInt(productId));
       setSteps(traceSteps);
 
       // Check if product has reached market
       const hasMarketStage = traceSteps.some(step =>
-        step.label.toLowerCase().includes('market') ||
-        step.label.toLowerCase().includes('retail')
+        step.label.toLowerCase().includes('market')
       );
       setIsProductInMarket(hasMarketStage);
 
     } catch (error) {
-      console.error("Error fetching trace steps:", error);
-      // If no trace steps exist yet, that's okay
+      console.error("Error fetching product: ", error);
+      // Only set error for product fetch issues, not blockchain trace issues
+      if (error.response || error.message.includes("products")) {
+        setErrorMessage("Failed to fetch product data");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -133,10 +196,6 @@ export default function UpdateStatus() {
       errors.location = "Location is required";
     }
 
-    if (!organization.trim()) {
-      errors.organization = "Organization is required";
-    }
-
     if (!date) {
       errors.date = "Date is required";
     } else if (date > new Date()) {
@@ -147,8 +206,7 @@ export default function UpdateStatus() {
     return Object.keys(errors).length === 0;
   };
 
-  // Handle form submission
-  const handleSubmit = async () => {
+  const handleSubmitClick = async () => {
     // Reset messages
     setSuccessMessage("");
     setErrorMessage("");
@@ -158,60 +216,83 @@ export default function UpdateStatus() {
       return;
     }
 
+    // Check if MetaMask is available
+    if (!window.ethereum) {
+      setShowConnectWallet(true);
+      return;
+    }
+
+    // Prepare trace data for confirmation
+    const traceData = {
+      productId: parseInt(productId),
+      location: location.trim(),
+      status: status.trim(),
+      timestamp: date.getTime(),
+      description: description.trim() || `${status} at ${location}`
+    };
+
+    setPendingTraceData(traceData);
+    setShowConfirmDialog(true);
+  };
+
+  const handleConfirmSubmit = async () => {
+    setShowConfirmDialog(false);
     setSubmitLoading(true);
+    setTransactionHash("");
 
     try {
-      const traceData = {
-        product_id: parseInt(productId),
-        stage: status,
-        location: location.trim(),
-        timestamp: date.toISOString(),
-        description: description.trim() || `${status} at ${location}`,
-        organization: organization.trim(),
-        status: status.trim()
-      };
+      // Add trace info to smart contract
+      const result = await addTraceInfoToBlockchain(
+        pendingTraceData.productId,
+        pendingTraceData.location,
+        pendingTraceData.status,
+        pendingTraceData.timestamp
+      );
 
-      // Add trace step to database
-      const response = await axios.post('http://localhost:8000/api/trace', traceData);
+      if (result.success) {
+        setSuccessMessage(`Trace information added to blockchain! TX: ${formatTxHash(result.transactionHash)}`);
+        setTransactionHash(result.transactionHash);
 
-      if (response.status === 201 || response.status === 200) {
-        setSuccessMessage("Trace information updated successfully!");
-
-        // Check if this is the final "Market" stage
-        const isMarketStage = status.toLowerCase().includes('market') ||
-          status.toLowerCase().includes('retail') ||
-          status === 'Market';
-
+        // Check if this is market stage and trigger database update
+        const isMarketStage = pendingTraceData.status.toLowerCase().includes('market');
+        
         if (isMarketStage && !isProductInMarket) {
-          setSuccessMessage(prev => prev + " Product has been uploaded to market!");
-          setIsProductInMarket(true);
+          await uploadProductToMarket();
         }
 
-        // Refresh trace steps
-        await fetchTraceSteps();
+        // Refresh blockchain data
+        const updatedSteps = await getAllTraceSteps(parseInt(productId));
+        setSteps(updatedSteps);
 
         // Reset form
         resetForm();
 
-        // Clear success message after 3 seconds
-        setTimeout(() => setSuccessMessage(""), 3000);
+        // Clear success message after 5 seconds
+        setTimeout(() => {
+          setSuccessMessage("");
+          setTransactionHash("");
+        }, 5000);
       }
 
     } catch (error) {
-      console.error("Error updating trace info:", error);
-
-      let errorMsg = "Failed to update trace information";
-      if (error.response?.data?.detail) {
-        errorMsg = error.response.data.detail;
-      } else if (error.response?.data?.message) {
-        errorMsg = error.response.data.message;
-      } else if (error.message) {
-        errorMsg = error.message;
-      }
-
-      setErrorMessage(errorMsg);
+      console.error("Error adding trace to blockchain:", error);
+      setErrorMessage(`Blockchain transaction failed: ${error.message}`);
     } finally {
       setSubmitLoading(false);
+      setPendingTraceData(null);
+    }
+  };
+
+  const uploadProductToMarket = async () => {
+    try {
+      const response = await axios.post(`http://localhost:8000/api/upload-to-market/${productId}`);
+      
+      if (response.data.success) {
+        setSuccessMessage(prev => prev + " Product uploaded to market!");
+        setIsProductInMarket(true);
+      }
+    } catch (error) {
+      console.warn("Failed to upload to market database:", error);
     }
   };
 
@@ -219,12 +300,10 @@ export default function UpdateStatus() {
     setStatus("");
     setDate(new Date());
     setLocation("");
-    setOrganization("");
     setDescription("");
     setFormErrors({});
   };
 
-  // Get next suggested stage
   const getNextSuggestedStage = () => {
     const completedStages = steps.map(step => step.label);
     for (const stage of SUPPLY_CHAIN_STAGES) {
@@ -232,14 +311,19 @@ export default function UpdateStatus() {
         return stage;
       }
     }
-    return ""; 
+    return "";
+  };
+
+  const formatTxHash = (hash) => {
+    if (!hash) return '';
+    return `${hash.substring(0, 6)}...${hash.substring(hash.length - 4)}`;
   };
 
   if (!productId) {
     return (
       <Box sx={{ p: 10, textAlign: "center" }}>
         <Typography fontSize={40} color="textSecondary">
-          No product ID provided. Please access this page with a valid product ID.
+          No product ID provided.
         </Typography>
         <BackButton sx={{ width: "auto", mt: 2 }} />
       </Box>
@@ -291,14 +375,13 @@ export default function UpdateStatus() {
         </Alert>
       )}
 
-      {/* Market Status */}
-      {isProductInMarket && (
-        <Alert severity="info" sx={{ mb: 2 }}>
-          This product has reached the market and is available for consumers!
+      {showConnectWallet && (
+        <Alert severity="warning" sx={{ mb: 2 }}>
+          MetaMask is required to add trace information to the blockchain. Please install MetaMask and refresh the page.
         </Alert>
       )}
 
-      {/* Product Information - Simple Layout like SupplyChainFlow */}
+      {/* Product Information */}
       <Box
         sx={{
           display: "flex",
@@ -308,7 +391,6 @@ export default function UpdateStatus() {
           alignItems: "center",
         }}
       >
-        {/* Big Central Image */}
         <Box
           maxWidth={250}
           maxHeight={250}
@@ -319,7 +401,6 @@ export default function UpdateStatus() {
           <Img src={item.img || "/images/default-product.jpg"} alt={item.name} />
         </Box>
 
-        {/* Product Info */}
         <Box sx={{ textAlign: "center" }}>
           <Typography variant="h5" fontSize={30}>
             {item.name}
@@ -332,17 +413,14 @@ export default function UpdateStatus() {
               Origin: {item.origin}
             </Typography>
           )}
-          {isProductInMarket && (
-            <Chip label="Available in Market" color="success" sx={{ mt: 1 }} />
-          )}
         </Box>
       </Box>
 
-      {/* Current Trace Steps */}
+      {/* Current Blockchain Trace Steps */}
       {steps.length > 0 && (
         <Box sx={{ mb: 4 }}>
           <Typography variant="h4" sx={{ mb: 2, textAlign: "center" }}>
-            Supply Chain History:
+            Blockchain Supply Chain History:
           </Typography>
           {steps.map((step, index) => (
             <Card key={index} sx={{ mb: 1, maxWidth: 600, mx: "auto" }}>
@@ -353,20 +431,20 @@ export default function UpdateStatus() {
                       {step.label}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                       {step.location} •  {step.organization}
+                      📍 {step.location}
                     </Typography>
                     <Typography variant="body2">
                       {step.description}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                      {step.date}
+                      🕐 {step.date}
                     </Typography>
                   </Box>
                   <Chip
-                    label={`Step ${index + 1}`}
+                    label="✓ Blockchain"
                     size="small"
-                    color="primary"
-                    variant="outlined"
+                    color="success"
+                    variant="filled"
                   />
                 </Box>
               </CardContent>
@@ -381,7 +459,7 @@ export default function UpdateStatus() {
           Supply Chain Progress:
         </Typography>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
-          {SUPPLY_CHAIN_STAGES.map((stage, index) => {
+          {SUPPLY_CHAIN_STAGES.map((stage) => {
             const isCompleted = steps.some(step => step.label === stage);
             return (
               <Chip
@@ -398,7 +476,6 @@ export default function UpdateStatus() {
 
       {/* Form for updating status */}
       <Box sx={{ maxWidth: 500, mx: "auto", mt: 3 }}>
-        {/* Status/Stage Selection */}
         <TextField
           select
           label="Supply Chain Stage"
@@ -415,19 +492,7 @@ export default function UpdateStatus() {
               {steps.some(step => step.label === stage) && " ✓"}
             </MenuItem>
           ))}
-          <MenuItem value="Custom">Custom Status</MenuItem>
         </TextField>
-
-        {/* Custom status input */}
-        {status === "Custom" && (
-          <TextField
-            label="Custom Status"
-            onChange={(e) => setStatus(e.target.value)}
-            fullWidth
-            margin="normal"
-            placeholder="Enter custom status"
-          />
-        )}
 
         <TextField
           label="Location"
@@ -438,17 +503,6 @@ export default function UpdateStatus() {
           error={!!formErrors.location}
           helperText={formErrors.location}
           placeholder="e.g., Hanoi Processing Center, Da Lat Farm"
-        />
-
-        <TextField
-          label="Organization/Company"
-          value={organization}
-          onChange={(e) => setOrganization(e.target.value)}
-          fullWidth
-          margin="normal"
-          error={!!formErrors.organization}
-          helperText={formErrors.organization}
-          placeholder="e.g., WinEco Farms, VietFresh Logistics"
         />
 
         <TextField
@@ -479,34 +533,60 @@ export default function UpdateStatus() {
           />
         </LocalizationProvider>
 
-        {/* Market Upload Info */}
-        {status === "Market" && !isProductInMarket && (
-          <Alert severity="info" sx={{ mt: 2 }}>
-             Selecting "Market" will automatically upload this product to the products table and make it available for consumers.
-          </Alert>
-        )}
+        <Alert severity="info" sx={{ mt: 2 }}>
+          💡 This information will be stored permanently on the blockchain. MetaMask is required for this transaction.
+        </Alert>
 
-        {/* Submit Button */}
         <Button
           variant="contained"
           color="primary"
           fullWidth
-          onClick={handleSubmit}
+          onClick={handleSubmitClick}
           disabled={submitLoading}
           sx={{ mt: 3, py: 1.5, marginBottom: 10 }}
         >
           {submitLoading ? (
             <>
-              <CircularProgress size={20} sx={{ mr: 4 }} />
-              {status === "Market" ? "Uploading to Market..." : "Updating Status..."}
+              <CircularProgress size={20} sx={{ mr: 1 }} />
+              Processing Blockchain Transaction...
             </>
           ) : (
-            <>
-              {status === "Market" ? " Upload to Market" : " Update Status"}
-            </>
+            "🔗 Add to Blockchain"
           )}
         </Button>
       </Box>
+
+      {/* Confirmation Dialog */}
+      <Dialog open={showConfirmDialog} onClose={() => setShowConfirmDialog(false)}>
+        <DialogTitle>Confirm Blockchain Transaction</DialogTitle>
+        <DialogContent>
+          <Typography variant="body1" sx={{ mb: 2 }}>
+            Add this trace information to the blockchain:
+          </Typography>
+          
+          {pendingTraceData && (
+            <Box sx={{ bgcolor: 'background.default', p: 2, borderRadius: 1 }}>
+              <Typography variant="body2"><strong>Status:</strong> {pendingTraceData.status}</Typography>
+              <Typography variant="body2"><strong>Location:</strong> {pendingTraceData.location}</Typography>
+              <Typography variant="body2"><strong>Date:</strong> {new Date(pendingTraceData.timestamp).toLocaleString()}</Typography>
+            </Box>
+          )}
+
+          <Alert severity="info" sx={{ mt: 2 }}>
+            This will require MetaMask to sign the transaction.
+          </Alert>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setShowConfirmDialog(false)}>Cancel</Button>
+          <Button 
+            onClick={handleConfirmSubmit} 
+            variant="contained" 
+            disabled={submitLoading}
+          >
+            Confirm & Submit
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }
