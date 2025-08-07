@@ -7,8 +7,6 @@ import CopyIcon from "../../../images/icons/CopyIcon.svg";
 export default function PayDone() {
   const location = useLocation();
   const navigate = useNavigate();
-
-  // Get transaction data from location state
   const txData = location.state || {};
 
   console.log("💳 PayDone received data:", txData);
@@ -29,7 +27,6 @@ export default function PayDone() {
   };
 
   const handleDownloadReceipt = () => {
-    // Create a simple receipt
     const receipt = `
 CROPCHAIN PURCHASE RECEIPT
 ========================
@@ -54,7 +51,6 @@ Thank you for shopping with CropChain!
     URL.revokeObjectURL(url);
   };
 
-  // If no transaction data, redirect back to market
   if (!txData.txHash) {
     return (
       <Box
