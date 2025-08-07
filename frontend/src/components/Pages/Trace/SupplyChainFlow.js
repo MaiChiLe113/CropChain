@@ -1,5 +1,6 @@
 /**
- * Simplified SupplyChainFlow.js - Reads from blockchain without MetaMask
+ * SupplyChainFlow.js - Reads from database for fast performance
+ * Blockchain verification available via transaction hashes
  */
 
 import {
@@ -15,14 +16,13 @@ import {
   LinearProgress,
   Alert,
   Chip,
+  Button,
 } from "@mui/material";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { styled } from "@mui/material/styles";
-import { JsonRpcProvider, Contract } from 'ethers';
 import BackButton from "../../Elements/BackButton/BackButton";
-import { TRACE_CONTRACT_ADDRESS, TRACE_CONTRACT_ABI } from "../../../constants/constants";
 
 const Img = styled("img")({
   width: "100%",
@@ -103,63 +103,13 @@ export default function SupplyChainFlow() {
   const [steps, setSteps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [blockchainVerified, setBlockchainVerified] = useState(false);
 
   useEffect(() => {
     fetchAllData();
   }, [id]);
 
-  // Get all trace steps from smart contract (no MetaMask needed for reading)
-  const getAllTraceSteps = async (productId) => {
-    try {
-      // Use JsonRpcProvider for reading (no wallet needed)
-      const provider = new JsonRpcProvider("http://localhost:8545"); // Your RPC URL
-      const contract = new Contract(TRACE_CONTRACT_ADDRESS, TRACE_CONTRACT_ABI, provider);
-      
-      // Get trace count - this will throw an error if no trace data exists
-      try {
-        const count = await contract.getTraceCount(productId);
-        const traceCount = Number(count);
-        
-        if (traceCount === 0) {
-          return [];
-        }
-
-        // Get all trace steps
-        const steps = [];
-        for (let i = 0; i < traceCount; i++) {
-          const [location, status, timestamp] = await contract.getTraceStep(productId, i);
-          
-          steps.push({
-            index: i,
-            location,
-            status,
-            timestamp: Number(timestamp) * 1000,
-            date: new Date(Number(timestamp) * 1000).toLocaleString(),
-            stepNumber: i + 1
-          });
-        }
-
-        return steps;
-      } catch (contractError) {
-        // Handle the specific "no traceability information" error
-        if (contractError.message.includes("execution reverted") || 
-            contractError.message.includes("require(false)") ||
-            contractError.code === 'CALL_EXCEPTION') {
-          console.log("No trace data found for product:", productId);
-          return []; // Return empty array instead of throwing
-        }
-        // For other contract errors, also return empty array to prevent crashes
-        console.warn("Contract error, returning empty trace:", contractError.message);
-        return [];
-      }
-
-    } catch (error) {
-      console.error("Error connecting to smart contract:", error);
-      // For any connection errors, return empty array and continue
-      return [];
-    }
-  };
-
+  // Fast database read (no blockchain connection needed)
   const fetchAllData = async () => {
     setLoading(true);
     setError("");
@@ -169,42 +119,57 @@ export default function SupplyChainFlow() {
       const productResponse = await axios.get(`http://localhost:8000/api/products/${id}`);
       setItem(productResponse.data);
 
-      // Fetch blockchain trace data (no MetaMask required)
-      const traceSteps = await getAllTraceSteps(parseInt(id));
-      
-      // Transform blockchain data to match UI expectations
+      // Fetch trace steps from database (fast)
+      const traceResponse = await axios.get(`http://localhost:8000/api/trace/${id}`);
+      const traceSteps = traceResponse.data.trace_steps || [];
+
+      // Transform database data to UI format
       const formattedSteps = traceSteps.map((step, index) => ({
-        label: step.status,
+        label: step.stage,
         location: step.location,
-        status: step.status,
-        description: `${step.status} at ${step.location}`,
-        date: step.date,
-        timestamp: step.timestamp,
-        stepNumber: step.stepNumber,
-        index: step.index,
-        isBlockchainVerified: true,
-        isMarketStage: step.status.toLowerCase().includes('market')
+        status: step.stage,
+        description: step.description || `${step.stage} at ${step.location}`,
+        date: new Date(step.timestamp).toLocaleString(),
+        timestamp: new Date(step.timestamp).getTime(),
+        stepNumber: index + 1,
+        index: index,
+        organization: step.organization,
+        blockchainHash: step.blockchain_hash,
+        blockNumber: step.block_number,
+        isBlockchainSynced: step.is_blockchain_synced,
+        isMarketStage: step.is_market_milestone || step.stage.toLowerCase().includes('market')
       }));
 
       setSteps(formattedSteps);
+      
+      // Check if any steps are blockchain verified
+      const hasBlockchainData = formattedSteps.some(step => step.isBlockchainSynced);
+      setBlockchainVerified(hasBlockchainData);
 
     } catch (error) {
       console.error("Error fetching data:", error);
-      // Don't set error state for blockchain trace issues - just show empty trace data
-      if (error.message && !error.message.includes("Smart contract error")) {
-        setError("Failed to fetch product information");
-      }
-      // If it's a blockchain error, we already have empty steps array, so just continue
+      setError("Failed to fetch product or trace information");
     } finally {
       setLoading(false);
     }
+  };
+
+  const formatTxHash = (hash) => {
+    if (!hash) return '';
+    return `${hash.substring(0, 6)}...${hash.substring(hash.length - 4)}`;
+  };
+
+  const openBlockchainExplorer = (hash) => {
+    // Open blockchain explorer (adjust URL for your network)
+    const explorerUrl = `https://etherscan.io/tx/${hash}`; // Change for your network
+    window.open(explorerUrl, '_blank');
   };
 
   if (loading) {
     return (
       <Box sx={{ p: 10, textAlign: "center" }}>
         <LinearProgress sx={{ mb: 2 }} />
-        <Typography>Loading product and blockchain information...</Typography>
+        <Typography>Loading product information...</Typography>
       </Box>
     );
   }
@@ -233,13 +198,23 @@ export default function SupplyChainFlow() {
         sx={{ textAlign: "center", mb: 2 }}
       >
         Product Journey Details
-        <Chip 
-          label="🔗 Blockchain Verified" 
-          color="success" 
-          size="small" 
-          sx={{ ml: 2 }} 
-        />
+        {blockchainVerified && (
+          <Chip 
+            label=" Blockchain Verified" 
+            color="success" 
+            size="small" 
+            sx={{ ml: 2 }} 
+          />
+        )}
       </Typography>
+
+      {/* Data Source Info */}
+      <Box sx={{ textAlign: "center", mb: 2 }}>
+        <Alert severity="info" sx={{ maxWidth: 600, mx: "auto" }}>
+           Data loaded from database for fast performance. 
+          {blockchainVerified && " Blockchain verification available via transaction hashes."}
+        </Alert>
+      </Box>
 
       {/* Product Information */}
       <Box
@@ -272,7 +247,7 @@ export default function SupplyChainFlow() {
           </Typography>
           {item.origin && (
             <Typography variant="body1" sx={{ mt: 1 }}>
-              📍 Origin: {item.origin}
+              Origin: {item.origin}
             </Typography>
           )}
         </Box>
@@ -282,12 +257,12 @@ export default function SupplyChainFlow() {
       <Box sx={{ width: "100%", mt: 4 }}>
         {steps.length === 0 ? (
           <Typography fontSize={30} color="textSecondary" sx={{ mt: 2, textAlign: "center" }}>
-            This product has no traceability information recorded on the blockchain yet.
+            This product has no traceability information recorded yet.
           </Typography>
         ) : (
           <Box sx={{ width: "100%" }}>
             <Typography variant="h5" sx={{ mb: 3, textAlign: "center" }}>
-              Blockchain-Verified Supply Chain Journey
+              Supply Chain Journey
             </Typography>
 
             <Stepper
@@ -308,50 +283,57 @@ export default function SupplyChainFlow() {
                         {step.label}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
-                        📍 {step.location}
+                         {step.location}
                       </Typography>
+                      {step.organization && (
+                        <Typography variant="body2" color="text.secondary">
+                         {step.organization}
+                        </Typography>
+                      )}
                       <Typography variant="body2" sx={{ mt: 1 }}>
                         {step.description}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
-                        🕐 {step.date}
+                         {step.date}
                       </Typography>
                       
-                      {/* Blockchain verification indicator */}
-                      <Box sx={{ mt: 1 }}>
-                        <Chip 
-                          label="✓ Blockchain Verified" 
-                          size="small" 
-                          color="success" 
-                          variant="outlined"
-                        />
+                      {/* Blockchain verification */}
+                      <Box sx={{ mt: 1, display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: isSmallScreen ? 'flex-start' : 'center' }}>
+                        {step.isBlockchainSynced ? (
+                          <Chip 
+                            label="Database Record" 
+                            size="small" 
+                            color="info" 
+                            variant="outlined"
+                          />
+                        ) : (
+                          <Chip
+                            label=" Not Verified"
+                            size="small"
+                            color="error"
+                            variant="outlined"
+                          />
+                        )}
                       </Box>
+                      
+                      {/* Transaction hash (if available) */}
+                      {step.blockchainHash && (
+                        <Box sx={{ mt: 0.5 }}>
+                          <Button
+                            size="small"
+                            variant="text"
+                            onClick={() => openBlockchainExplorer(step.blockchainHash)}
+                            sx={{ fontSize: '0.7rem', p: 0, minWidth: 'auto' }}
+                          >
+                             TX: {formatTxHash(step.blockchainHash)}
+                          </Button>
+                        </Box>
+                      )}
                     </Box>
                   </StepLabel>
                 </Step>
               ))}
             </Stepper>
-
-            {/* Blockchain Info */}
-            {steps.length > 0 && (
-              <Box sx={{ mt: 4, p: 2, bgcolor: 'background.paper', borderRadius: 2, border: '1px solid #e0e0e0' }}>
-                <Typography variant="h6" sx={{ mb: 1 }}>
-                  🔗 Blockchain Information
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  • Total Steps Recorded: {steps.length}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  • All data is immutably stored on the blockchain
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  • Contract Address: {TRACE_CONTRACT_ADDRESS.substring(0, 10)}...
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  • Data retrieved without requiring wallet connection
-                </Typography>
-              </Box>
-            )}
           </Box>
         )}
       </Box>
