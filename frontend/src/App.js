@@ -6,7 +6,7 @@
  */
 
 import "./App.css";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 
 // Components
@@ -39,13 +39,22 @@ function App() {
 
   const location = useLocation();
 
+  useEffect(() => {
+    const savedEmail = localStorage.getItem("userEmail");
+    if (savedEmail) {
+      setUser(savedEmail);
+    }
+  }, []);
+
   const handleLogin = (email) => {
     setUser(email);
+    localStorage.setItem("userEmail", email);
     setLoginSuccess(true);
   };
 
   const handleLogout = () => {
     setUser(null);
+    localStorage.removeItem("userEmail");
     localStorage.removeItem("userRole");
     setLogoutSuccess(true);
   };
