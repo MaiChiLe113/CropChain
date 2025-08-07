@@ -30,94 +30,96 @@ export default function AddProduct() {
       setLoading(true);
       setError(null);
       
-      console.log("Starting to load supplier products...");
+      console.log("Loading products that completed all 5 supply chain steps...");
       
-      // Based on your main.py, products router is mounted with /api prefix
+      // Get all products from your database
       const baseUrl = 'http://localhost:8000/api';
+      const allProductsResponse = await axios.get(`${baseUrl}/products`);
+      const allProducts = allProductsResponse.data;
       
-      try {
-        console.log(`Getting all products from: ${baseUrl}/products`);
-        const allProductsResponse = await axios.get(`${baseUrl}/products`);
-        const allProducts = allProductsResponse.data;
-        console.log(`✅ Found ${allProducts.length} products`);
-        
-        // Find products that should be available (focusing on ID 10 for demo)
-        const targetProductIds = [10]; // Add more IDs as needed
-        const products = [];
-        
-        for (const productId of targetProductIds) {
-          const product = allProducts.find(p => p.id === productId);
-          if (!product) {
-            console.log(`Product ${productId} not found. Available IDs: ${allProducts.map(p => p.id).join(', ')}`);
-            continue;
-          }
+      console.log(`Found ${allProducts.length} total products`);
+      
+      const completedProducts = [];
+      
+      // Check each product for completed trace steps
+      for (const product of allProducts) {
+        try {
+          console.log(`Checking trace completion for product ${product.id} (${product.name})`);
           
-          console.log(`Found product ${productId}:`, product);
+          // Get trace data for this product
+          const traceResponse = await axios.get(`http://localhost:8000/api/trace/${product.id}`);
+          const traceData = traceResponse.data;
           
-          try {
-            // Get trace data from your trace API (mounted without prefix)
-            console.log(`Getting trace data from: http://localhost:8000/api/trace/${productId}`);
-            const traceResponse = await axios.get(`http://localhost:8000/api/trace/${productId}`);
-            const traceData = traceResponse.data;
-            console.log("Trace data:", traceData);
-            
-            // Check if product has completed the Market stage
-            const hasMarketStage = traceData.trace_steps?.some(step => 
-              step.stage.toLowerCase() === 'market' || step.is_market_milestone
-            );
-            
-            console.log(`Product ${productId} has market stage:`, hasMarketStage);
+          const traceSteps = traceData.trace_steps || [];
+          const totalSteps = traceSteps.length;
+          
+          console.log(`Product ${product.id} has ${totalSteps} trace steps`);
+          
+          // Check if product has completed all 5 supply chain stages
+          // Based on your DB: Primary Producer, Processing, Transportation, Distribution, Market
+          const requiredStages = [
+            'primary producer', 
+            'processing', 
+            'transportation', 
+            'distribution', 
+            'market'
+          ];
+          
+          const completedStages = new Set();
+          traceSteps.forEach(step => {
+            completedStages.add(step.stage.toLowerCase());
+          });
+          
+          const hasAllStages = requiredStages.every(stage => 
+            completedStages.has(stage)
+          );
+          
+          console.log(`Product ${product.id} completed stages:`, Array.from(completedStages));
+          console.log(`Has all 5 required stages:`, hasAllStages);
+          
+          // Alternative check: if product has 5 or more steps AND includes Market stage
+          const hasMarketStage = traceSteps.some(step => 
+            step.stage.toLowerCase() === 'market' || step.is_market_milestone
+          );
+          
+          const isCompleted = (totalSteps >= 5 && hasMarketStage) || hasAllStages;
+          
+          if (isCompleted) {
+            console.log(`✅ Product ${product.id} completed all supply chain steps!`);
             
             const productWithTraceStatus = {
               id: product.id,
               name: product.name,
-              description: product.description || `Premium ${product.name} with supply chain tracking`,
+              description: product.description || `Premium ${product.name} with completed 5-step supply chain trace`,
               price: product.price,
-              image: product.img || "https://s3-hcmc02.higiocloud.vn/images/2022/chuoi-dole_fc99ba34-15a7-41f1-8363-33a3c414d3d6-og.jpg",
+              image: product.img || "/placeholder-image.jpg",
               displayOnMarket: product.stock > 0,
-              traceCompleted: hasMarketStage,
-              traceSteps: traceData.trace_steps?.length || 0,
+              traceCompleted: true,
+              traceSteps: totalSteps,
+              completedStages: Array.from(completedStages),
               blockchainVerified: traceData.blockchain_verified || 0,
-              supplier: "WinEco",
+              supplier: "WinEco", // You can get this from brand relationship
               stock: product.stock
             };
             
-            products.push(productWithTraceStatus);
-            console.log("Added product to list:", productWithTraceStatus);
-            
-          } catch (traceError) {
-            console.error(`Error getting trace for product ${productId}:`, traceError);
-            
-            // Still add the product for demo, even without trace data
-            const productWithTraceStatus = {
-              id: product.id,
-              name: product.name,
-              description: product.description || `Premium ${product.name}`,
-              price: product.price,
-              image: product.img || "https://s3-hcmc02.higiocloud.vn/images/2022/chuoi-dole_fc99ba34-15a7-41f1-8363-33a3c414d3d6-og.jpg",
-              displayOnMarket: product.stock > 0,
-              traceCompleted: false,
-              traceSteps: 0,
-              blockchainVerified: 0,
-              supplier: "WinEco",
-              stock: product.stock
-            };
-            
-            products.push(productWithTraceStatus);
-            console.log("Added product without trace data:", productWithTraceStatus);
+            completedProducts.push(productWithTraceStatus);
+          } else {
+            console.log(`❌ Product ${product.id} incomplete: ${totalSteps} steps, missing stages:`, 
+              requiredStages.filter(stage => !completedStages.has(stage))
+            );
           }
+          
+        } catch (traceError) {
+          console.log(`No trace data for product ${product.id}:`, traceError.response?.status);
+          // Skip products without trace data
         }
-        
-        setSupplierProducts(products);
-        console.log("Final products list:", products);
-        
-        if (products.length === 0) {
-          setError(`No target products found. Available product IDs: ${allProducts.map(p => `${p.id} (${p.name})`).join(', ')}`);
-        }
-        
-      } catch (productsError) {
-        console.error('Failed to load products:', productsError);
-        setError(`Failed to load products from ${baseUrl}/products. Error: ${productsError.response?.status} ${productsError.message}`);
+      }
+      
+      console.log(`Found ${completedProducts.length} products with completed supply chain traces`);
+      setSupplierProducts(completedProducts);
+      
+      if (completedProducts.length === 0) {
+        setError("No products have completed the full 5-step supply chain process yet.");
       }
       
     } catch (err) {
@@ -238,7 +240,7 @@ export default function AddProduct() {
                 </Typography>
                 
                 <Typography variant="caption" color="success.main" sx={{ display: 'block', mb: 2 }}>
-                  Trace completed by supplier
+                  ✓ Trace completed by supplier
                 </Typography>
 
                 {/* Market Display Toggle */}
