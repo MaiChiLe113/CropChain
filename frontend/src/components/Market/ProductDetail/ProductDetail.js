@@ -19,9 +19,6 @@ import { useEffect, useState } from "react";
 
 //import axios
 import axios from "axios";
-
-// Import components and data
-//import ProductsData from "../../../Data/ProductData";
 import BackButton from "../../Elements/BackButton/BackButton";
 
 // Import icons

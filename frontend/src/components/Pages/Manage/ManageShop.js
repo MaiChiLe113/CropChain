@@ -46,10 +46,10 @@ export default function ManageShop({ id = 1 }) {
 
   // Load brand's products on component mount
   useEffect(() => {
-  if (brand?.name) {
-    loadBrandProducts();
-  }
-}, [brand?.name, selection]);
+    if (brand?.name) {
+      loadBrandProducts();
+    }
+  }, [brand?.name, selection]);
 
   const loadBrandProducts = async () => {
     try {
@@ -146,7 +146,8 @@ export default function ManageShop({ id = 1 }) {
             <Typography variant="h1" fontFamily={"Gabarito"}>
               Your Products
             </Typography>
-            <Button sx={{ width: "150px" }} onClick={() => Navigate("/product-form")}>
+            {/* Updated button to navigate to AddProduct page */}
+            <Button sx={{ width: "150px" }} onClick={() => Navigate("/add-product")}>
               Add Product
             </Button>
           </Box>

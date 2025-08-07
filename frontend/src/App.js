@@ -22,6 +22,7 @@ import Shop from "./components/Market/Shop/Shop";
 import SupplyChainFlow from "./components/Pages/Trace/SupplyChainFlow";
 import UpdateStatus from "./components/Pages/Trace/UpdateStatus";
 import ProductForm from "./components/Pages/Manage/Product";
+import AddProduct from "./components/Pages/Manage/AddProduct";
 import ProductDetail from "./components/Market/ProductDetail/ProductDetail";
 import ManageShop from "./components/Pages/Manage/ManageShop";
 import Pay from "./components/Market/Pay/Pay";
@@ -121,6 +122,7 @@ function App() {
           <Route path="/manage-shop" element={<ManageShop />} />
           <Route path="/product-form" element={<ProductForm />} />
           <Route path="/product-form/:id" element={<ProductForm />} />
+          <Route path="/add-product" element={<AddProduct />} />
         </Route>
       </Routes>
 
