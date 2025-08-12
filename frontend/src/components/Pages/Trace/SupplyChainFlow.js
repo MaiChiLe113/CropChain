@@ -1,8 +1,3 @@
-/**
- * SupplyChainFlow.js - Reads from database for fast performance
- * Blockchain verification available via transaction hashes
- */
-
 import {
   Stepper,
   Step,
@@ -14,13 +9,24 @@ import {
   StepConnector,
   stepConnectorClasses,
   LinearProgress,
-  Button,
+  Alert,
 } from "@mui/material";
+import { 
+  CheckCircle, 
+  LocationOn, 
+  Schedule,
+} from "@mui/icons-material";
 import { useParams } from "react-router-dom";
-import axios from "axios";
 import { useState, useEffect } from "react";
 import { styled } from "@mui/material/styles";
+import { JsonRpcProvider, Contract } from "ethers";
+import axios from "axios";
 import BackButton from "../../Elements/BackButton/BackButton";
+import {
+  TRACE_CONTRACT_ADDRESS,
+  TRACE_CONTRACT_ABI,
+  RPC_URL,
+} from "../../../constants/constants";
 
 const Img = styled("img")({
   width: "100%",
@@ -52,43 +58,22 @@ const ColorConnector = styled(StepConnector, {
   },
 }));
 
-// Custom step icon component
+// Simple step icon component
 function CustomStepIcon(props) {
-  const { active, completed, icon } = props;
+  const { active, completed } = props;
   const theme = useTheme();
 
-  const getStepIcon = (stepNumber) => {
-    const icons = {
-      1: "🌱", // Primary Producer
-      2: "🏭", // Processing
-      3: "🚛", // Transportation
-      4: "📦", // Distribution
-      5: "🏪", // Market
-    };
-    return icons[stepNumber] || "📍";
-  };
-
   const color = completed ? theme.palette.success.main :
-    active ? theme.palette.primary.main : "#ccc";
+    active ? theme.palette.primary.main : theme.palette.grey[400];
 
   return (
-    <Box
-      sx={{
-        backgroundColor: color,
-        borderRadius: "50%",
-        width: 40,
-        height: 40,
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        fontSize: "20px",
-        color: "#fff",
-        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+    <CheckCircle 
+      sx={{ 
+        color: color,
+        fontSize: 40,
         transition: "all 0.3s ease",
-      }}
-    >
-      {getStepIcon(icon)}
-    </Box>
+      }} 
+    />
   );
 }
 
@@ -101,66 +86,117 @@ export default function SupplyChainFlow() {
   const [steps, setSteps] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [blockchainVerified,setBlockchainVerified] = useState(false);
+  const [contract, setContract] = useState(null);
 
   useEffect(() => {
-    fetchAllData();
-  }, [id]);
+    initializeBlockchain();
+  }, []);
 
-  // Fast database read (no blockchain connection needed)
-  const fetchAllData = async () => {
+  useEffect(() => {
+    if (contract && id) {
+      fetchData();
+    }
+  }, [contract, id]);
+
+  // Initialize blockchain connection
+  const initializeBlockchain = async () => {
+    try {
+      const web3Provider = new JsonRpcProvider(RPC_URL);
+      
+      // Test connection
+      await web3Provider.getNetwork();
+      
+      // Initialize contract
+      const traceContract = new Contract(
+        TRACE_CONTRACT_ADDRESS,
+        TRACE_CONTRACT_ABI,
+        web3Provider
+      );
+
+      setContract(traceContract);
+    } catch (error) {
+      setError("Failed to connect to blockchain. Make sure your local blockchain is running.");
+    }
+  };
+
+  // Fetch product info and trace data
+  const fetchData = async () => {
     setLoading(true);
     setError("");
 
     try {
-      // Fetch product information from database
+      // Get product info from database
       const productResponse = await axios.get(`http://localhost:8000/api/products/${id}`);
       setItem(productResponse.data);
 
-      // Fetch trace steps from database (fast)
-      const traceResponse = await axios.get(`http://localhost:8000/api/trace/${id}`);
-      const traceSteps = traceResponse.data.trace_steps || [];
-
-      // Transform database data to UI format
-      const formattedSteps = traceSteps.map((step, index) => ({
-        label: step.stage,
-        location: step.location,
-        status: step.stage,
-        description: step.description || `${step.stage} at ${step.location}`,
-        date: new Date(step.timestamp).toLocaleString(),
-        timestamp: new Date(step.timestamp).getTime(),
-        stepNumber: index + 1,
-        index: index,
-        organization: step.organization,
-        blockchainHash: step.blockchain_hash,
-        blockNumber: step.block_number,
-        isBlockchainSynced: step.is_blockchain_synced,
-        isMarketStage: step.is_market_milestone || step.stage.toLowerCase().includes('market')
-      }));
-
-      setSteps(formattedSteps);
-      
-      // Check if any steps are blockchain verified
-      const hasBlockchainData = formattedSteps.some(step => step.isBlockchainSynced);
-      setBlockchainVerified(hasBlockchainData);
-
+      // Get trace data from blockchain
+      await fetchBlockchainData(id);
     } catch (error) {
-      console.error("Error fetching data:", error);
-      setError("Failed to fetch product or trace information");
+      setError("Failed to fetch product information.");
     } finally {
       setLoading(false);
     }
   };
 
-  const formatTxHash = (hash) => {
-    if (!hash) return '';
-    return `${hash.substring(0, 6)}...${hash.substring(hash.length - 4)}`;
+  // Fetch trace data from blockchain
+  const fetchBlockchainData = async (productId) => {
+    if (!contract) return;
+
+    try {
+      // Get trace count
+      const traceCount = await contract.getTraceCount(productId);
+      const count = Number(traceCount);
+
+      if (count === 0) {
+        setSteps([]);
+        return;
+      }
+
+      // Fetch all trace steps
+      const tracePromises = [];
+      for (let i = 0; i < count; i++) {
+        tracePromises.push(contract.getTraceStep(productId, i));
+      }
+
+      const traceResults = await Promise.all(tracePromises);
+
+      // Transform blockchain data to UI format
+      const formattedSteps = traceResults.map((result, index) => {
+        const [location, status, timestamp] = result;
+        const date = new Date(Number(timestamp) * 1000);
+
+        return {
+          label: status,
+          location: location,
+          status: status,
+          description: `${status} at ${location}`,
+          date: date.toLocaleString(),
+          timestamp: date.getTime(),
+          stepNumber: index + 1,
+          isBlockchainVerified: true,
+        };
+      });
+
+      setSteps(formattedSteps);
+    } catch (error) {
+      // Don't show error for products with no trace data
+      setSteps([]);
+    }
   };
 
-  const openBlockchainExplorer = (hash) => {
-    // Open blockchain explorer (adjust URL for your network)
-    const explorerUrl = `https://etherscan.io/tx/${hash}`; // Change for your network
-    window.open(explorerUrl, '_blank');
+  // Get transaction hash for blockchain explorer
+  const openBlockchainExplorer = async (stepIndex) => {
+    try {
+      const filter = contract.filters.TraceInfoAdded(id);
+      const events = await contract.queryFilter(filter);
+      
+      if (events[stepIndex]) {
+        const explorerUrl = `https://etherscan.io/tx/${events[stepIndex].transactionHash}`;
+        window.open(explorerUrl, '_blank');
+      }
+    } catch (error) {
+      console.error("Could not open blockchain explorer");
+    }
   };
 
   if (loading) {
@@ -172,11 +208,22 @@ export default function SupplyChainFlow() {
     );
   }
 
-  if (error || !item) {
+  if (error) {
+    return (
+      <Box sx={{ p: 10, textAlign: "center" }}>
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+        <BackButton sx={{ width: "auto", mt: 2 }} />
+      </Box>
+    );
+  }
+
+  if (!item) {
     return (
       <Box sx={{ p: 10, textAlign: "center" }}>
         <Typography fontSize={40} color="textSecondary">
-          {error || "Product not found."}
+          Product not found.
         </Typography>
         <BackButton sx={{ width: "auto", mt: 2 }} />
       </Box>
@@ -190,42 +237,22 @@ export default function SupplyChainFlow() {
       <BackButton sx={{ width: "auto" }} />
 
       <Typography
-        className="Title"
         variant="h4"
-        fontSize={40}
-        sx={{ textAlign: "center", mb: 2 }}
+        sx={{ textAlign: "center", mb: 4 }}
       >
         Product Journey Details
       </Typography>
 
-
       {/* Product Information */}
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 2,
-          margin: 2,
-        }}
-      >
-        {/* Big Central Image */}
-        <Box
-          maxWidth={250}
-          maxHeight={250}
-          p={1}
-          borderRadius={5}
-          border="1px solid #89B35C"
-          mx="auto"
-        >
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2, margin: 2, alignItems: "center" }}>
+        <Box maxWidth={250} maxHeight={250} p={1} borderRadius={5} border="1px solid #89B35C">
           <Img src={item.img || "/images/default-product.jpg"} alt={item.name} />
         </Box>
-
-        {/* Product Info */}
         <Box sx={{ textAlign: "center" }}>
-          <Typography variant="h5" fontSize={30}>
+          <Typography variant="h5" sx={{ mb: 1 }}>
             {item.name}
           </Typography>
-          <Typography variant="h6" fontSize={20}>
+          <Typography variant="h6" color="text.secondary">
             {item.type}
           </Typography>
           {item.origin && (
@@ -239,15 +266,16 @@ export default function SupplyChainFlow() {
       {/* Supply Chain Journey */}
       <Box sx={{ width: "100%", mt: 4 }}>
         {steps.length === 0 ? (
-          <Typography fontSize={30} color="textSecondary" sx={{ mt: 2, textAlign: "center" }}>
-            This product has no traceability information recorded yet.
-          </Typography>
+          <Box sx={{ textAlign: "center" }}>
+            <Alert severity="info">
+              This product has no traceability information recorded on the blockchain yet.
+            </Alert>
+          </Box>
         ) : (
           <Box sx={{ width: "100%" }}>
             <Typography variant="h5" sx={{ mb: 3, textAlign: "center" }}>
               Supply Chain Journey
             </Typography>
-
             <Stepper
               activeStep={currentStep}
               orientation={isSmallScreen ? "vertical" : "horizontal"}
@@ -265,33 +293,20 @@ export default function SupplyChainFlow() {
                       <Typography variant="h6" fontWeight="bold" color="primary">
                         {step.label}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
-                         {step.location}
-                      </Typography>
-                      {step.organization && (
-                        <Typography variant="body2" color="text.secondary">
-                         {step.organization}
+                      
+                      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: isSmallScreen ? 'flex-start' : 'center', mt: 1 }}>
+                        <LocationOn fontSize="small" color="action" />
+                        <Typography variant="body2" color="text.secondary" sx={{ ml: 0.5 }}>
+                          {step.location}
                         </Typography>
-                      )}
-                      <Typography variant="body2" sx={{ mt: 1 }}>
-                        {step.description}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary">
-                         {step.date}
-                      </Typography>
-                      {/* Transaction hash (if available) */}
-                      {step.blockchainHash && (
-                        <Box sx={{ mt: 0.5 }}>
-                          <Button
-                            size="small"
-                            variant="text"
-                            onClick={() => openBlockchainExplorer(step.blockchainHash)}
-                            sx={{ fontSize: '0.7rem', p: 0, minWidth: 'auto' }}
-                          >
-                             TX: {formatTxHash(step.blockchainHash)}
-                          </Button>
-                        </Box>
-                      )}
+                      </Box>
+
+                      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: isSmallScreen ? 'flex-start' : 'center', mt: 0.5 }}>
+                        <Schedule fontSize="small" color="action" />
+                        <Typography variant="caption" color="text.secondary" sx={{ ml: 0.5 }}>
+                          {step.date}
+                        </Typography>
+                      </Box>
                     </Box>
                   </StepLabel>
                 </Step>
@@ -299,7 +314,6 @@ export default function SupplyChainFlow() {
             </Stepper>
           </Box>
         )}
-        <div style={{ marginBottom: '5vh' }}/>
       </Box>
     </>
   );
