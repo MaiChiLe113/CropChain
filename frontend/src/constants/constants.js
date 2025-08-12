@@ -1,6 +1,6 @@
 // frontend/src/constants/constants.js
 // Auto-generated constants - DO NOT EDIT MANUALLY
-// Generated: 2025-08-12T06:47:34.875Z
+// Generated: 2025-08-12T08:47:48.599Z
 import contractJson from "./Trade.json";
 import traceJson from "./Trace.json";
 import { ethers } from "ethers";
@@ -31,6 +31,6 @@ export const BACKEND_API = "http://localhost:8000/api/products";
 export const DEPLOYMENT_INFO = {
     tradeContract: "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
     traceContract: "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
-    deployedAt: "2025-08-12T06:47:34.875Z",
+    deployedAt: "2025-08-12T08:47:48.599Z",
     network: "localhost"
 };

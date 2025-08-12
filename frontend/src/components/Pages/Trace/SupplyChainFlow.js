@@ -184,21 +184,6 @@ export default function SupplyChainFlow() {
     }
   };
 
-  // Get transaction hash for blockchain explorer
-  const openBlockchainExplorer = async (stepIndex) => {
-    try {
-      const filter = contract.filters.TraceInfoAdded(id);
-      const events = await contract.queryFilter(filter);
-      
-      if (events[stepIndex]) {
-        const explorerUrl = `https://etherscan.io/tx/${events[stepIndex].transactionHash}`;
-        window.open(explorerUrl, '_blank');
-      }
-    } catch (error) {
-      console.error("Could not open blockchain explorer");
-    }
-  };
-
   if (loading) {
     return (
       <Box sx={{ p: 10, textAlign: "center" }}>
